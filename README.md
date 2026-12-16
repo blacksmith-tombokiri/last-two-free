@@ -9,7 +9,7 @@ RM第1〜3戦 condition-v16、第4戦 rotation-v3.5（ROTATION CPU v3）。ゲ�
 4. `python -m pip install -r tests/requirements.txt`、`python -m playwright install chromium`。`python scripts/run-regression.py`（スモーク）、`python scripts/run-regression.py --full`（通常64対局・RM代表6シリーズ等の現行回帰）。ログは `.test-results/`。必要なら環境変数 `CHROMIUM_PATH` でChromium指定。
 
 ## PA-02 素材管理
-`docs/ASSET_MANAGEMENT.md` を参照。公開候補44素材、制限付き音源12素材を分離。旧overlayから `python scripts/manage-assets.py split-legacy`、分離素材から `python scripts/manage-assets.py stage`。公開版生成は未実装。
+`docs/ASSET_MANAGEMENT.md` を参照。公開候補44素材、制限付き音源12素材を分離。旧overlayから `python scripts/manage-assets.py split-legacy`、分離素材から `python scripts/manage-assets.py stage`。公開用ビルド機構はPA-05を参照（公開保留）。
 
 ## GitHub
 `docs/GITHUB_SETUP.md` を参照。生成HTML・研究結果・個人セーブ・素材は通常Git管理外。ソースCIはpush/PRで自動実行。素材付き全回帰はローカルで実行するか、許諾確認後に非公開リポジトリで素材を用意して手動実行。素材の供給は未設定。Pages公開・Release配布は再配布許諾確認後の別工程。
@@ -19,3 +19,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## 仕様・残課題
 `docs/ARCHITECTURE.md`、`docs/FEATURE_INDEX.md`、`docs/ROTATION-MATCH-requirements-v1.0.md`、`docs/RM-ROTATION-V35.md`。RMの未完了戦は戦頭から再開。実ブラウザ永続保存、512対局・8時間耐久、全特殊精算、素材許諾は残課題。
+
+## PA-05 公開専用ビルド
+`docs/PUBLIC_BUILD_SYSTEM.md` を参照。`python scripts/build-public.py candidate` はローカル専用、`check` / `public` は現状公開保留で終了コード2。成果物の公開やPagesへのデプロイは行わない。
