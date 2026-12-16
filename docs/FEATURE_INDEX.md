@@ -46,3 +46,6 @@
 
 ## PA-09.4 配信更新・復帰
 `scripts/pages-release.py` / `scripts/test-pages-release.py` / `docs/PAGES_UPDATE_ROLLBACK_PA094.md`。公開ゲート付きローカル配信コミット生成、実配信は別承認。
+
+## PA-09.4.1 ブランド・メニュー
+`src/styles/brand-menu.css` / `src/index.template.html` / `scripts/test-brand-menu.py` / `docs/BRAND_IDENTITY_PA0941.md`。メニュー限定CSS、正式ロゴ派生画像、ファビコン。PWA未実装。

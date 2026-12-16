@@ -58,3 +58,7 @@
 ## PA-09.4 UPDATE & ROLLBACK
 - 公開ゲート・候補復元・承認済みSHA256を確認し、index.html/.nojekyllのみの配信用Gitコミットをローカル生成。ref変更・pushなし。旧版復帰も現行承認と整合検査を要求。
 - 合成HTML・ローカルGitで10試験合格（初回、更新、復帰、古いpush拒否など）。実Pages・永続保存試験は残件。公開BLOCKED維持。
+
+## PA-09.4.1 BRAND IDENTITY
+- 正式STRATEGY GRIDロゴ（リーチ棒2本）・WebPファビコン・メニュー専用ネイビーCSSを追加。既存操作、対局JS、素材、保存形式は維持。
+- ローカルChromium 3解像度×9メニュー、通常対局・牌譜・RM第1戦試験合格。旧ベースライン素材付き試験、最新最終候補の再生成・実配信は残件。詳細 docs/BRAND_IDENTITY_PA0941.md。

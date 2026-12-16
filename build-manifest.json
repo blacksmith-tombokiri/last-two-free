@@ -320,6 +320,7 @@
     }
   },
   "css_parts": [
-    "src/styles/rotation-final.css"
+    "src/styles/rotation-final.css",
+    "src/styles/brand-menu.css"
   ]
 }
