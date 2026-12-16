@@ -28,6 +28,21 @@ class AudioOptimizationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.validate_peak_report(wrong)
 
+    def test_mix_bound_reversible(self):
+        row = {'derived_decode': {'peak': 0.78}, 'derived_true_peak_dbtp': -2.1, 'rms_delta_db': -5.0}
+        self.assertEqual(a.mix_bound_marker([row]*5), b'const LT_AUDIO_BGM_BOUND=0.81;')
+        loud = {**row, 'derived_true_peak_dbtp': -1.0}
+        self.assertEqual(a.mix_bound_marker([loud]*5), b'const LT_AUDIO_BGM_BOUND=0.92;')
+        old = b'x' + a.RAW_MIX_BOUND + b'y'
+        marker = a.mix_bound_marker([row]*5)
+        new = a.replace_mix_bound(old, a.RAW_MIX_BOUND, marker)
+        self.assertEqual(a.replace_mix_bound(new, marker, a.RAW_MIX_BOUND), old)
+        for data in (b'none', old+old, old+marker):
+            with self.assertRaises(ValueError):
+                a.replace_mix_bound(data, a.RAW_MIX_BOUND, marker)
+        with self.assertRaises(ValueError):
+            a.mix_bound_marker([row]*4)
+
     def test_payload(self):
         old = b'prefix data:audio/mpeg;base64,YWJj suffix'
         self.assertEqual(a.replace_payload(old, b'abc', b'def', 'data:audio/mpeg;base64,', 'data:audio/ogg;base64,'), b'prefix data:audio/ogg;base64,ZGVm suffix')
