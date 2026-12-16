@@ -34,3 +34,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-08.2 規約候補・権利報告
 `docs/RELEASE_TERMS_AND_REPORTING.md` と `docs/PROVIDER_REVIEW_PA082.md` を参照。非公開窓口メールは未設定。旧軽量化候補は規約変更後に再生成する。公開保留。
+
+## PA-08.3 / PA-08.4 品質検証
+`docs/QUALITY_VALIDATION_PA084.md`。専用メールは任意、GitHub Issuesを公開報告窓口とする。新規約付き8.50MBローカル候補の再生成・代表検証済み。`python scripts/test-quality-candidate.py --profile opus64` は素材付きChromium試験。正式公開保留。

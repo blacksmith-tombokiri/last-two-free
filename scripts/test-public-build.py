@@ -15,9 +15,9 @@ spec.loader.exec_module(b)
 
 class PublicBuildTests(unittest.TestCase):
     def setUp(self):
-        self.data = b'ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 contact@example.invalid'
+        self.data = b"ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 const rightsEmail=''; " + b.REPORT_URL.encode()
         self.inv = {f'src/assets/sound/{i}.ogg': {'bytes': i + 1, 'sha256': 'a' * 64} for i in range(12)}
-        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
+        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'report_url': b.REPORT_URL, 'private_contact': None, 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
         self.policy = {'publication': b.APPROVED}
         self.audit = {'status': b.APPROVED, 'tracks': [{'path': p, **r, 'storage': 'private', 'raw_publication': 'hold', 'artifact_publication': True, 'release_status': 'approved_for_game_artifact', 'approval_evidence': 'fixture review'} for p, r in self.inv.items()]}
 
@@ -53,8 +53,35 @@ class PublicBuildTests(unittest.TestCase):
         self.assertTrue(self.reasons())
 
     def test_no_contact(self):
+        self.assertEqual(self.reasons(), [])
+        b.verify_public(self.data, self.config['approval'])
+
+    def test_missing_report_url(self):
+        self.config['approval']['report_url'] = None
+        self.assertTrue(self.reasons())
+
+    def test_optional_email_mismatch(self):
+        self.config['approval']['private_contact'] = 'contact@example.invalid'
+        self.assertEqual(self.reasons(), [])
+        with self.assertRaises(ValueError):
+            b.verify_public(self.data, self.config['approval'])
+
+    def test_optional_email_valid(self):
+        self.config['approval']['private_contact'] = 'contact@example.invalid'
+        data = self.data.replace(b"const rightsEmail='';", b"const rightsEmail='contact@example.invalid';")
+        self.config['approval']['artifact_sha256'] = b.digest(data)
+        self.assertEqual(self.reasons(), [])
+        b.verify_public(data, self.config['approval'])
+
+    def test_invalid_optional_email(self):
         self.config['approval']['private_contact'] = 'pending'
         self.assertTrue(self.reasons())
+
+    def test_missing_report_link(self):
+        data = self.data.replace(b.REPORT_URL.encode(), b'')
+        self.config['approval']['artifact_sha256'] = b.digest(data)
+        with self.assertRaises(ValueError):
+            b.verify_public(data, self.config['approval'])
 
     def test_draft_terms(self):
         self.config['approval']['terms_version'] = 'PA-04-draft-1'

@@ -13,6 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 APPROVED = 'APPROVED_FOR_GAME_ARTIFACT_ONLY'
+REPORT_URL = 'https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report'
 CHECKS = {'asset_rights', 'audio_rights', 'terms_and_reporting', 'browser_regression', 'pa08_artifact_review'}
 
 
@@ -47,9 +48,14 @@ def blockers(config, policy, audit, inventory):
                 t.get('artifact_publication') is not True or
                 t.get('release_status') != 'approved_for_game_artifact' or not evidence(t.get('approval_evidence'))):
                 result.append('Audio not cleared: ' + t['path'])
-    for key in ('owner', 'evidence', 'terms_version', 'private_contact'):
+    for key in ('owner', 'evidence', 'terms_version'):
         if not evidence(approval.get(key)):
             result.append('Missing approval: ' + key)
+    if approval.get('report_url') != REPORT_URL:
+        result.append('Missing or invalid public reporting URL')
+    contact = approval.get('private_contact')
+    if contact is not None and (not isinstance(contact, str) or not re.fullmatch(r'[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', contact)):
+        result.append('Invalid optional reporting email')
     if 'draft' in str(approval.get('terms_version', '')).lower():
         result.append('Draft terms cannot be released')
     if not re.fullmatch(r'[0-9a-f]{64}', str(approval.get('artifact_sha256'))):
@@ -117,12 +123,16 @@ def digest(data):
 def verify_public(data, approval):
     if digest(data) != approval['artifact_sha256']:
         raise ValueError('Artifact differs from approved candidate')
-    for marker in ('PA-04-draft', '公開前確認版', '出典確認中', '非公開連絡先と対応体制は公開前に確定'):
+    for marker in ('PA-04-draft', 'PA-08.2-draft', 'PA-08.3-draft', '公開前確認版', '出典確認中', '非公開連絡先と対応体制は公開前に確定'):
         if marker.encode() in data:
             raise ValueError('Unresolved preview marker: ' + marker)
-    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink', approval['terms_version'], approval['private_contact']):
+    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink', approval['terms_version'], REPORT_URL):
         if marker.encode() not in data:
             raise ValueError('Missing required release content: ' + marker)
+    contact = approval.get('private_contact')
+    expected = ("const rightsEmail='" + (contact or '') + "';").encode()
+    if expected not in data:
+        raise ValueError('Optional reporting email differs from approval')
 
 
 def write_artifact(root, kind, data):
