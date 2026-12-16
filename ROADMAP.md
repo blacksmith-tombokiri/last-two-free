@@ -22,7 +22,7 @@
 | 0.10.11 / PA-09.3 | GITHUB PAGES HOSTING DESIGN | GitHub Pages・PostHog採用、配信未設定 |
 | 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | 配信用コミット生成・ローカルGit更新/復帰10試験合格、実配信待ち |
 | 0.10.11 / PA-09.4.1 | BRAND IDENTITY | STRATEGY GRID・メニュー刷新、ローカル検証合格、最終候補再生成待ち |
-| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL確定、既存repoのgh-pages設定待ち |
+| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL確定、独立試験履歴・ローカルGit合格、運営者pushとPages設定待ち |
 | 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
 | 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
