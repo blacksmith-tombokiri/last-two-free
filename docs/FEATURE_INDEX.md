@@ -40,3 +40,6 @@
 `src/ui/terms-preview.js` / `scripts/build-terms-preview.py` / `scripts/test-terms-preview.py` / `docs/RELEASE_TERMS_AND_REPORTING.md` / `docs/PROVIDER_REVIEW_PA082.md`。
 
 利用規約Ver.1.0を運営者確定。規約表示・同意版の厳密照合は scripts/build-public.py、回帰試験は scripts/test-public-build.py。公開承認は別。
+
+## PA-08.10 音源利用承認
+`audio-clearance.json` / `scripts/check-audio-clearance.py` / `docs/PROVIDER_REVIEW_PA082.md`。運営者承認と公式原本照合・公開承認を区別し、原音非公開を維持。
