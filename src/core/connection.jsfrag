@@ -1,0 +1,30 @@
+'./connection': function(module,exports,require){
+'use strict';
+module.exports=function createConnection(E,S){
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ // Observation seam: no action changes. A future policy implements its own TestAI subclass.
+ function observingCPU(scenario,series,onDecision){
+  if(typeof onDecision!=='function')throw Error('observer missing');
+  return new class extends E.TestAI {
+   observe(phase,trigger,reply,extra={},now=null){
+    const b=this._model,c=S.context(scenario,this._menfeng,{wind:b.zhuangfeng,round:b.jushu+1,honba:b.changbang,kyotaku:b.lizhibang,scores:b.player_id.map(id=>b.defen[id]),...now},series);
+    onDecision(copy({phase,trigger,context:c,ownHand:this.shoupai.toString(),remaining:this.shan.paishu,public:{rivers:b.he.map(h=>h._pai.slice()),melds:b.shoupai.map(h=>h._fulou.slice()),riichi:b.shoupai.map(h=>!!h.lizhi),dora:b.shan.baopai.slice()},basicReply:reply||{},...extra}));
+   }
+   action(msg,cb){const k=Object.keys(msg)[0],e=msg[k];const relevant=(k==='zimo'||k==='gangzimo'||k==='fulou')?e.l===this._menfeng&&(k!=='fulou'||!e.m.match(/^[mpsz]\d{4}/)):k==='dapai'||k==='gang'&&e.l!==this._menfeng;if(!relevant||!cb)return super.action(msg,cb);
+    return super.action(msg,reply=>{this.observe(k,e,reply);cb(reply);});}
+   declareTenpai(c){const r=super.declareTenpai(c);this.observe('tenpai',null,{declare:!!r},{priorDeclarations:c.publicDeclarations},{wind:c.wind,round:c.round,honba:c.honba,kyotaku:c.kyotaku,scores:c.scores});return r;}
+  }();
+ }
+ function runPair(test,{makeCandidate,audit,makeSeedRng}){
+  const c=S.context(test.scenario,test.seat,{},test.series??null);if(typeof makeCandidate!=='function'||typeof audit!=='function'||typeof makeSeedRng!=='function')throw Error('比較設定不正');
+  const out={caseId:test.caseId,seed:test.seed,context:c};try{
+   const baseline=E.simulate(c.scenario,{wallRandom:makeSeedRng(test.seed)});
+   let count=0;const candidate=E.simulate(c.scenario,{wallRandom:makeSeedRng(test.seed),playerFactory:({id,scenario})=>{if(id!==c.id)return new E.TestAI();count++;return makeCandidate({id,scenario,series:c.series});}});
+   if(count!==1)throw Error('対象CPU差替数不正');const a=audit(baseline),b=audit(candidate);if(a.failed.length||b.failed.length)throw Error('独立監査不合格 '+a.failed.concat(b.failed).join('; '));
+   return {...out,status:'pass',baseline:S.outcome(c,baseline.paipu),candidate:S.outcome(c,candidate.paipu),identical:JSON.stringify(baseline.paipu)===JSON.stringify(candidate.paipu),auditChecks:a.checks+b.checks,baselinePaipu:baseline.paipu,candidatePaipu:candidate.paipu};
+  }catch(e){return {...out,status:'fail',error:e.message,diagnostic:e.diagnostic??null};}
+ }
+ return {observingCPU,runPair};
+};
+
+},

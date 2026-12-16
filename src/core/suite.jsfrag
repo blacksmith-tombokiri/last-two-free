@@ -1,0 +1,25 @@
+'./suite': function(module,exports,require){
+'use strict';
+module.exports=function makeSuite(S,makeSeedRng){
+ const groups=[['network',25000,3],['network',25000,4],['network',30000,3],['network',30000,4],['m-league',25000,3],['m-league',25000,4]],out=[];
+ for(const [g,[rule,origin,round]] of groups.entries()){
+  const rng=makeSeedRng(0x4c548000+g),found=new Map();
+  for(let j=0;j<15000&&found.size<42;j++){
+   const honba=j%5===0?2:0,kyotaku=j%5===0?2:0,total=origin*4-1000*kyotaku;
+   // Uniform spacings for broad gaps, and near-equal starts for low thresholds.
+   let scores;if(j%3===0){const center=Math.floor(total/400)*100;const a=Array.from({length:3},()=>center+Math.floor((rng()-.5)*130)*100);scores=[...a,total-a.reduce((x,y)=>x+y,0)];}else{const cuts=[0,...Array.from({length:3},()=>Math.floor(rng()*total/100)*100).sort((a,b)=>a-b),total];scores=cuts.slice(1).map((x,i)=>x-cuts[i]);}
+   if(rule==='m-league'&&j%7===0){scores[0]-=5000;scores[1]+=5000;}
+   if(new Set(scores).size!==4||rule==='network'&&scores.some(v=>v<0))continue;scores.sort((a,b)=>b-a);
+   for(const rank of [2,3,4])for(const dealer of [true,false]){
+    const seat=dealer?0:1+(g+rank)%3,rotation=(rank-1-seat+4)%4,ss=scores.slice(rotation).concat(scores.slice(0,rotation)),scenario={rule,origin,round,scores:ss,honba,kyotaku,qijia:(g+rank)%4};
+    const c=S.context(scenario,seat),difficulty=S.difficulty(c),key=`${rank}/${dealer?'D':'C'}/${difficulty}`;if(found.has(key))continue;found.set(key,{caseId:`G${g}/${key}`,group:g,scenario,seat,startRank:rank,difficulty,seed:(0x4c549000+g*100+found.size)>>>0});
+   }
+  }
+  if(found.size!==42)throw Error(`G${g} 生成不足 ${found.size}/42`);
+  out.push(...[...found.values()].sort((a,b)=>a.startRank-b.startRank||a.seat-b.seat||S.levels.indexOf(a.difficulty)-S.levels.indexOf(b.difficulty)));
+  for(const seat of [0,1+(g%3)]){const scores=[origin+7000,origin+3000,origin-3000,origin-7000],rotation=(4-seat)%4,ss=scores.slice(rotation).concat(scores.slice(0,rotation));out.push({caseId:`G${g}/1/${seat===0?'D':'C'}/protect`,group:g,scenario:{rule,origin,round,scores:ss,qijia:g%4,honba:0,kyotaku:0},seat,startRank:1,difficulty:'below_mangan',seed:(0x4c549000+g*100+50+seat)>>>0});}
+ }
+ return out;
+};
+
+},

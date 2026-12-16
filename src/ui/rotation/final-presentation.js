@@ -1,0 +1,15 @@
+// Modal and intro lifecycle are independent of the game engine. Move existing nodes
+// to preserve all result action IDs; restore them before leaving the final result.
+const rmFinalDialog=el('dialog','rm-final-dialog');rmFinalDialog.id='rmFinalDialog';rmFinalDialog.setAttribute('aria-label','ROTATION MATCH / FINAL RESULT');document.body.append(rmFinalDialog);
+const rmFinalRoot=$('final'),rmFinalDock=$('progressDock'),rmFinalRootAnchor=document.createComment('RM final root home'),rmFinalDockAnchor=document.createComment('RM final dock home');rmFinalRoot.before(rmFinalRootAnchor);rmFinalDock.before(rmFinalDockAnchor);
+function rmCloseFinalWindow(){if(rmFinalDialog.open)rmFinalDialog.close();if(rmFinalRoot.parentNode===rmFinalDialog)rmFinalRootAnchor.after(rmFinalRoot);if(rmFinalDock.parentNode===rmFinalDialog)rmFinalDockAnchor.after(rmFinalDock);}
+function rmShowFinalWindow(){if(rmFinalDialog.open)return;rmFinalDialog.append(rmFinalRoot,rmFinalDock);try{rmFinalDialog.showModal();rmFinalDialog.scrollTop=0;}catch(e){rmCloseFinalWindow();console.warn('RM final dialog:',e.message);}}
+rmFinalDialog.addEventListener('cancel',e=>e.preventDefault()); // explicit navigation only
+function rmFinalSummary(sess){const wrap=el('section','rm-final-summary');if(!rmCommentaryPrefs.live&&!rmCommentaryPrefs.analysis)return wrap;const st=sess.standings,story=LTRotationFinalStory.summary(LTRotationCommentaryView.history(sess),rmDisplayName,st.leaders,st.ranksByPlayer.YOU,st.totals10ByPlayer.YOU);wrap.append(el('h3','','STORY COMMENTARY / 総括'));for(const [role,label] of [['live','実況'],['analysis','解説']])if(rmCommentaryPrefs[role]){const line=el('div','rm-commentary-line rm-heat-4');line.dataset.role=role;line.append(el('b',role==='live'?'rm-commentary-live':'rm-commentary-analysis',label),el('span','',story[role]));wrap.append(line);}return wrap;}
+let rmIntroJob=null;
+function rmFinishIntro(){rmIntroJob?.finish();}
+function rmFinalIntro(){if(document.hidden||!$('optMotion').checked||matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();if(rmIntroJob)return rmIntroJob.promise;
+ const dialog=el('dialog','rm-final-intro');dialog.setAttribute('aria-label','FINAL MATCH');dialog.append(el('div','rm-final-intro-kicker','ROTATION MATCH'),el('h2','','FINAL MATCH'),el('p','','最 終 決 戦'));const skip=rmButton('スキップ',()=>rmFinishIntro());dialog.append(skip);document.body.append(dialog);try{dialog.showModal();}catch(_){dialog.remove();return Promise.resolve();}
+ let resolve;const promise=new Promise(r=>resolve=r);const job={promise,timer:null,finish(){if(rmIntroJob!==job)return;rmIntroJob=null;clearTimeout(job.timer);dialog.close();dialog.remove();resolve();}};rmIntroJob=job;dialog.addEventListener('cancel',e=>{e.preventDefault();job.finish();});job.timer=setTimeout(job.finish,2000);return promise;
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rmFinishIntro();});window.addEventListener('pagehide',rmFinishIntro);matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches)rmFinishIntro();});

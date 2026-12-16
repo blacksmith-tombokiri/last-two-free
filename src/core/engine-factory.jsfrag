@@ -1,0 +1,206 @@
+'./engine-factory': function(module,exports,require){
+'use strict';
+const D=require('./diagnostics'), S=require('./scoring');
+// Dependency injection keeps the upstream modules unmodified on disk.
+module.exports=function createEngine(M,AI,R){
+    const {normalize,ruleParams,settle,shouldEnd,paoPayment}=R;
+    const U=M.Util, norm=p=>p.slice(0,2).replace('0','5');
+    function ownWaits(h,strict){
+        const waits=U.tingpai(h)||[];
+        if(!strict)return waits;
+        return waits.filter(p=>h._bingpai[p[0]][+p[1]]+h._fulou.reduce((sum,m)=>sum+(m[0]===p[0]?(m.slice(1).replace(/0/g,'5').split('').filter(x=>x===p[1]).length):0),0)<4);
+    }
+    function kokushi(h,p){return U.xiangting_guoshi(h)===0&&U.xiangting_guoshi(h.clone().zimo(norm(p)))===-1;}
+    function makeRule(s){return M.rule(ruleParams(s));}
+    function legalRiichi(rule,h,p,remaining,points,rinshan=false){
+        if(rule.ltMLeague&&remaining===0&&!rinshan)return false;
+        const raw=M.Game.allow_lizhi(rule,h,p,remaining,points);
+        if(!rule.ltMLeague||!raw)return raw;
+        const legal=x=>ownWaits(h.clone().dapai(x),true).length>0;
+        return p?legal(p):raw.filter(legal).length?raw.filter(legal):false;
+    }
+    // Use exact winning tile sets, not merely their cardinality.
+    function legalKan(rule,h,p,remaining,n){
+        const raw=M.Game.get_gang_mianzi(rule,h,p,remaining,n);
+        if(!h.lizhi||!raw?.length)return raw;
+        const before=h.clone().dapai(h._zimo), w1=ownWaits(before,rule.ltMLeague).sort();
+        return raw.filter(m=>{
+            if(norm(h._zimo)!==norm(m)||! /^[mpsz]\d{4}$/.test(m))return false;
+            const after=h.clone().gang(m), w2=ownWaits(after,rule.ltMLeague).sort();
+            if(!w2.length||w1.join(',')!==w2.join(','))return false;
+            if(!rule.ltMLeague)return true;
+            // For M league every winning decomposition must preserve the independent triplet.
+            const key=norm(m)[0]+norm(m)[1].repeat(3), quad=key+key[1];
+            const shapes=(hand,wait,afterKan)=>U.hule_mianzi(hand,wait+'+').map(shape=>{
+                if(!shape.includes(afterKan?quad:key))return null;
+                return shape.map(x=>x===quad?key:x).sort().join('|');
+            });
+            return w1.every(w=>{
+                const a=shapes(before,w,false), b=shapes(after,w,true);
+                return a.length>0&&!a.includes(null)&&!b.includes(null)&&a.sort().join(';')===b.sort().join(';');
+            });
+        });
+    }
+    // Dealer's initial fourteen tiles: evaluate each distinct possible final tile.
+    // Keep actual wall/draw history unchanged; only the scoring decomposition changes.
+    function bestHeavenly(h,param){
+        if(param.hupai.tianhu!==1||h._fulou.length||!h._zimo)return {result:U.hule(h,null,param),tile:h._zimo};
+        return S.chooseHeavenly(h._zimo,S.orderedTiles(h),candidate=>{
+            const alt=h.clone();alt._zimo=candidate;
+            return U.hule(alt,null,param);
+        });
+    }
+    class TestAI extends AI {
+        // Observation only: original select methods execute exactly once. No info-mode evaluations.
+        enableThoughtLog(sink){this.ltSink=sink;this.ltObserve=(kind,data)=>{if(this.ltDecision)this.ltDecision.steps.push({kind,...data});};}
+        ltSnapshot(){const b=this._model,h=this.shoupai;return {id:this._id,seat:this._menfeng,wind:b.zhuangfeng,round:b.jushu+1,honba:b.changbang,kyotaku:b.lizhibang,scores:b.player_id.map(id=>b.defen[id]),remaining:this.shan?.paishu,hand:h?.toString(),xiangting:h?U.xiangting(h):null,riichi:b.shoupai.map(x=>!!x.lizhi),furiten:!this._neng_rong};}
+        action(msg,cb){
+            const k=Object.keys(msg)[0],e=msg[k];
+            const relevant=(k==='zimo'||k==='gangzimo'||k==='fulou')?e.l===this._menfeng&&(k!=='fulou'||!e.m.match(/^[mpsz]\d{4}/)):k==='dapai'||(k==='gang'&&e.l!==this._menfeng);
+            if(!this.ltSink||!cb||!relevant)return super.action(msg,cb);
+            const d={...this.ltLocation,phase:k,trigger:JSON.parse(JSON.stringify(e)),steps:[]};this.ltDecision=d;
+            try{return super.action(msg,reply=>{d.context=this.ltSnapshot();d.reply=reply||{};this.ltSink(d);return cb(reply);});}finally{this.ltDecision=null;}
+        }
+        select_hule(...args){const r=super.select_hule(...args);this.ltObserve?.('hule',{allowed:!!r});return r;}
+        select_pingju(...args){const r=super.select_pingju(...args);this.ltObserve?.('abort',{selected:!!r});return r;}
+        select_daopai(...args){const r=super.select_daopai(...args);this.ltObserve?.('tenpai_check',{selected:!!r});return r;}
+        select_fulou(...args){const r=super.select_fulou(...args);this.ltObserve?.('fulou_result',{selected:r??null});return r;}
+        select_gang(...args){const r=super.select_gang(...args);this.ltObserve?.('gang_result',{selected:r??null});return r;}
+        select_dapai(...args){const r=super.select_dapai(...args);this.ltObserve?.('discard_result',{selected:r});return r;}
+        ltDeclaration(context,declare,reason){if(this.ltSink)this.ltSink({...this.ltLocation,phase:'tenpai',context:{...this.ltSnapshot(),...context},reply:{declare},steps:[{kind:'tenpai_declaration',reason}]});}
+        // Extension point for a future rank-aware AI. Only prior public declarations are supplied.
+        declareTenpai(context){const r=this.select_daopai();this.ltDeclaration(context,!!r,'basic_ai');return r;}
+        action_zimo(zimo,gangzimo){this.ltRinshan=!!gangzimo;return super.action_zimo(zimo,gangzimo);}
+        allow_lizhi(h,p){return legalRiichi(this._rule,h,p,this.shan.paishu,this._model.defen[this._id],this.ltRinshan);}
+        get_gang_mianzi(h,p){return legalKan(this._rule,h,p,this.shan.paishu,this._n_gang);}
+        action_gang(g){
+            if(g.l!==this._menfeng&&this._rule.ltKokushiAnkan&&/^[mpsz]\d{4}$/.test(g.m)){
+                const legal=kokushi(this.shoupai,g.m)&&this._neng_rong;
+                this.ltObserve?.('kokushi_ankan_ron',{allowed:!!legal});
+                this._callback(legal?{hule:'-'}:undefined);
+                if(legal)this._neng_rong=false;
+                return;
+            }
+            return super.action_gang(g);
+        }
+    }
+    class StartGame extends M.Game {
+        constructor(s,rule,players,callback,options={}){super(players,callback,rule,'LAST-TWO Freeplay v0.03');this.scenario=s;this.events=0;this.options=options;}
+        call_players(type,msg,timeout){if(this.options.thoughtLog){const loc={handIndex:this._paipu?.log?.length-1,eventIndex:this._paipu?.log?.at(-1)?.findLastIndex(e=>Object.hasOwn(e,type))??-1};for(const p of this._players)if(p.ltSink)p.ltLocation=loc;}return super.call_players(type,msg,timeout);}
+        // Same synchronous dispatch as upstream, plus transition-based checks.
+        do_sync(){
+            this._sync=true;
+            this.kaiju();
+            const steps={kaiju:'reply_kaiju',qipai:'reply_qipai',zimo:'reply_zimo',dapai:'reply_dapai',fulou:'reply_fulou',gang:'reply_gang',gangzimo:'reply_zimo',hule:'reply_hule',pingju:'reply_pingju'};
+            D.checkModel(this.model,this.scenario.origin);
+            while(this._status!=='jieju'){
+                const method=steps[this._status];
+                if(!method)throw Error('不明な対局状態: '+this._status);
+                const before={phase:this._status,events:this.events};
+                this[method]();
+                D.checkModel(this.model,this.scenario.origin);
+                D.checkProgress(before,{phase:this._status,events:this.events});
+            }
+            this._callback(this._paipu);return this;
+        }
+        kaiju(){const s=this.scenario,j=s.round-1;Object.assign(this.model,{zhuangfeng:1,jushu:j,changbang:s.honba,lizhibang:s.kyotaku,defen:[0,0,0,0]});for(let l=0;l<4;l++)this.model.defen[(s.qijia+j+l)%4]=s.scores[l];super.kaiju(s.qijia);}
+        qipai(shan){this.fourKan=[null,null,null,null];this.ltTenpai=null;if(!shan&&this.options.wallRandom)shan=seededWall(M,this._rule,this.options.wallRandom);return super.qipai(shan);}
+        fulou(m){
+            if(this._rule.ltMLeague&&/^[mpsz]\d{4}[+=-]$/.test(m)){
+                const giver=this.model.lunban, receiver=(giver+'_-=+'.indexOf(m.slice(-1)))%4;
+                if(this._n_gang[receiver]===3)this.fourKan[receiver]=giver;
+            }
+            return super.fulou(m);
+        }
+        allow_lizhi(p){const m=this.model,l=m.lunban;return legalRiichi(this._rule,m.shoupai[l],p,m.shan.paishu,m.defen[m.player_id[l]],this._status==='gangzimo');}
+        get_gang_mianzi(l){const m=this.model;if(l==null)return legalKan(this._rule,m.shoupai[m.lunban],null,m.shan.paishu,this._n_gang.reduce((a,b)=>a+b,0));return super.get_gang_mianzi(l);}
+        reply_gang(){
+            const concealed=/^[mpsz]\d{4}$/.test(this._gang);
+            if(concealed&&!this._rule.ltKokushiAnkan)return super.reply_gang();
+            const m=this.model,p=norm(this._gang[0]+this._gang.slice(-1));
+            for(let i=1;i<4;i++){
+                const l=(m.lunban+i)%4,h=m.shoupai[l];
+                const legal=concealed?kokushi(h,p)&&this._neng_rong[l]:this.allow_hule(l);
+                if(legal&&this.get_reply(l)?.hule){
+                    if(this._rule['最大同時和了数']===1&&this._hule.length)continue;
+                    this.say('rong',l);this._hule.push(l);
+                }else if(concealed?kokushi(h,p):U.xiangting(h.clone().zimo(p))===-1)this._neng_rong[l]=false;
+            }
+            if(this._hule.length===3&&this._rule['最大同時和了数']===2)return this.delay(()=>this.pingju('三家和',m.shoupai.map((h,l)=>this._hule.includes(l)?h.toString():'')));
+            return this.delay(()=>this._hule.length?this.hule():this.gangzimo(),0);
+        }
+        tenpaiLegal(l){const h=this.model.shoupai[l];return U.xiangting(h)===0&&ownWaits(h,true).length>0;}
+        tenpaiContext(l){const m=this.model,t=this.ltTenpai;return {seat:l,hand:m.shoupai[l].toString(),previous:t.declared.map(Boolean),publicDeclarations:t.public.map(x=>({...x})),scores:m.player_id.map(id=>m.defen[id]),round:m.jushu+1,wind:m.zhuangfeng,honba:m.changbang,kyotaku:m.lizhibang};}
+        stepTenpai(choice){
+            const t=this.ltTenpai,l=t?.cursor,m=this.model;
+            if(!t||l>=4)throw Error('聴牌宣言状態が不正');
+            const h=m.shoupai[l],legal=this.tenpaiLegal(l);
+            if(h.lizhi&&!legal)throw Error('リーチ者の聴牌不整合');
+            let declare=false;
+            if(h.lizhi)declare=true;
+            else if(legal){
+                if(typeof choice==='boolean')declare=choice;
+                else {const context=this.tenpaiContext(l),player=this._players[m.player_id[l]];
+                    declare=this.options.declareTenpai?this.options.declareTenpai(context)===true:typeof player?.declareTenpai==='function'?player.declareTenpai(context)===true:!!t.requested[l];}
+            }else if(choice===true)throw Error('ノーテンの聴牌宣言');
+            if(this.options.thoughtLog){const p=this._players[m.player_id[l]];if(p.ltSink){p.ltLocation={handIndex:this._paipu.log.length-1,eventIndex:this._paipu.log.at(-1).findLastIndex(e=>Object.hasOwn(e,'dapai'))};if(h.lizhi||!legal)p.ltDeclaration(this.tenpaiContext(l),declare,h.lizhi?'riichi_required':'not_tenpai');else if(this.options.declareTenpai||typeof choice==='boolean')p.ltDeclaration(this.tenpaiContext(l),declare,'external_override');}}
+            t.declared[l]=declare?h.toString():'';
+            t.public.push({seat:l,declared:declare,hand:declare?t.declared[l]:null});t.cursor++;
+            if(t.cursor===4)return super.pingju('',t.declared.slice());
+        }
+        pingju(name,shoupai){
+            if(!name&&this._rule.ltMLeague){
+                this.ltTenpai={cursor:0,declared:['','','',''],public:[],requested:(shoupai||[]).slice()};
+                if(this.options.sequentialTenpai){this._status='tenpai';return;}
+                while(this.ltTenpai.cursor<4)this.stepTenpai();return;
+            }
+            return super.pingju(name,shoupai);
+        }
+        add_paipu(event){
+            this.events++;
+            this.ltPendingEvent=event;
+            const h=event.hule;
+            if(h?.hupai?.some(y=>y.name==='天和')&&!this._rule.ltMLeague){
+                const m=this.model, hand=m.shoupai[h.l];
+                const param=U.hule_param({rule:this._rule,zhuangfeng:m.zhuangfeng,menfeng:h.l,tianhu:1,baopai:m.shan.baopai,changbang:m.changbang,lizhibang:m.lizhibang});
+                const {result,tile}=bestHeavenly(hand,param);
+                if(result.defen>h.defen){
+                    for(const k of ['hupai','fu','fanshu','damanguan','defen','fenpei']){
+                        if(result[k]==null)delete h[k];else h[k]=result[k];
+                    }
+                    h.scoringTile=tile;this._fenpei=h.fenpei;
+                }
+            }
+            if(h?.damanguan){const liabilities=[];for(const y of h.hupai){
+                if(y.baojia)liabilities.push({seat:(h.l+({'+':1,'=':2,'-':3}[String(y.baojia)]))%4,units:y.fanshu.length});
+                if(this._rule.ltMLeague&&y.name==='四槓子'&&this.fourKan[h.l]!=null){const seat=this.fourKan[h.l];y.baojia=['','+','=','-'][(seat-h.l+4)%4];liabilities.push({seat,units:1});}
+            }if(liabilities.length){h.fenpei=paoPayment({winner:h.l,discarder:h.baojia,units:h.damanguan,liabilities,honba:this.model.changbang,kyotaku:this.model.lizhibang,all:this._rule.ltPaoAll});this._fenpei=h.fenpei;}}
+            D.checkPayment(event,this.model.lizhibang);
+            const result=super.add_paipu(event);this.ltPendingEvent=null;return result;
+        }
+        last(){const m=this.model;m.lunban=-1;if(this._view)this._view.update();if(shouldEnd(this.scenario,m,this._lianzhuang,this._no_game))return this.delay(()=>this.jieju(),0);if(!this._lianzhuang){m.jushu++;m.zhuangfeng+=Math.floor(m.jushu/4);m.jushu%=4;}return this.delay(()=>this.qipai(),0);}
+        jieju(){const m=this.model, result=settle(this.scenario,m.defen,m.lizhibang);Object.assign(this._paipu,result);m.defen=result.defen;m.lizhibang=0;this.call_players('jieju',Array.from({length:4},()=>JSON.parse(JSON.stringify({jieju:this._paipu}))),this._wait);if(this._view)this._view.summary(this._paipu);if(this._handler)this._handler();}
+    }
+    function simulate(input,options={}){
+        // Invalid initial input is not a started match and is not a diagnostic incident.
+        const s=normalize(input),rule=makeRule(s);let paipu,g;
+        try{
+            const players=Array.from({length:4},(_,id)=>options.playerFactory?options.playerFactory({id,scenario:JSON.parse(JSON.stringify(s))}):new TestAI());if(new Set(players).size!==4||players.some(p=>typeof p?.action!=='function'))throw Error('CPUファクトリ不正');
+            g=new StartGame(s,rule,players,p=>{paipu=p},options);
+            g.do_sync();
+            if(!paipu?.log?.length)throw Error('終局牌譜なし');
+            const q=paipu.log[0][0].qipai,ids=s.scores.map((_,l)=>(s.qijia+s.round-1+l)%4);
+            if(q.zhuangfeng!==1||q.jushu!==s.round-1||q.changbang!==s.honba||q.lizhibang!==s.kyotaku||q.defen.some((x,i)=>x!==s.scores[i]))throw Error('開始状態の不一致');
+            if(paipu.defen.reduce((a,b)=>a+b,0)!==s.origin*4||!paipu.point.every(x=>Number.isFinite(Number(x)))||Math.abs(paipu.point.reduce((a,b)=>a+Number(b),0))>1e-7)throw Error('終局精算不整合');
+            return {status:'completed',recordEligible:true,scenario:s,ruleStatus:'V003_VALIDATION_CANDIDATE',first:q,playerIdsByStartingSeat:ids,finalScoresByStartingSeat:ids.map(id=>paipu.defen[id]),finalRanksByStartingSeat:ids.map(id=>paipu.rank[id]),matchPointsByStartingSeat:ids.map(id=>Number(paipu.point[id])),hands:paipu.log.length,events:g.events,paipu};
+        }catch(error){
+            const diagnostic=D.snapshot(g,error);if(!diagnostic.scenario)diagnostic.scenario=s;
+            const invalid=new D.InvalidMatchError(error,diagnostic);
+            if(typeof options.onDiagnostic==='function')try{options.onDiagnostic(diagnostic);}catch(saveError){invalid.diagnosticSaveError=String(saveError);}
+            throw invalid;
+        }
+    }
+    return {normalize,makeRule,StartGame,TestAI,simulate,ownWaits,kokushi,legalRiichi,legalKan,bestHeavenly};
+};
+
+},

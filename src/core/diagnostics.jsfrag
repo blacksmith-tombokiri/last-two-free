@@ -1,0 +1,52 @@
+'./diagnostics': function(module,exports,require){
+'use strict';
+// No total-event or honba limit. Detect contradictions at transition boundaries.
+const total = a=>a.reduce((x,y)=>x+y,0);
+function assertState(condition,message){if(!condition)throw new Error(message);}
+function checkModel(m,origin){
+    assertState(Array.isArray(m.defen)&&m.defen.length===4&&m.defen.every(x=>Number.isSafeInteger(x)&&x%100===0),'持ち点の形式異常');
+    assertState(Number.isSafeInteger(m.lizhibang)&&m.lizhibang>=0,'供託の形式異常');
+    assertState(Number.isSafeInteger(m.changbang)&&m.changbang>=0,'本場の形式異常');
+    assertState(total(m.defen)+m.lizhibang*1000===origin*4,'持ち点・供託の総額不整合');
+    for(const h of m.shoupai||[]){
+        if(!h)continue;
+        const counts=h._bingpai;
+        if(!counts)continue;
+        assertState(counts._===0,'実対局の手牌に未知牌が存在');
+        for(const s of ['m','p','s','z']){
+            const a=counts[s];
+            assertState(Array.isArray(a)&&a.length===(s==='z'?8:10)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=4),'手牌の枚数異常');
+            if(s!=='z')assertState(a[0]<=a[5],'赤牌の枚数異常');
+            const n=a.slice();
+            for(const meld of h._fulou||[])if(meld[0]===s)for(const d of meld.slice(1).match(/\d/g)||[])n[+d||5]++;
+            assertState(n.slice(1).every(x=>x<=4),'手牌と副露の同一牌が5枚以上');
+        }
+    }
+}
+function checkPayment(event,kyotaku){
+    const e=event.hule||event.pingju;
+    if(!e)return;
+    const f=e.fenpei;
+    assertState(Array.isArray(f)&&f.length===4&&f.every(x=>Number.isSafeInteger(x)&&x%100===0),'精算点の形式異常');
+    assertState(total(f)===(event.hule?kyotaku*1000:0),'局精算の収支不整合');
+}
+// A sync transition must advance phase or append an event. Every normal hand
+// records qipai, even if the same dealer continues indefinitely.
+function checkProgress(before,after){assertState(before.phase!==after.phase||before.events!==after.events,'対局進行停止（状態変化なし）');}
+function clone(value){try{return JSON.parse(JSON.stringify(value));}catch{return null;}}
+function snapshot(game,error){
+    const m=game?.model||{};
+    return {version:'0.03',status:'invalid',recordEligible:false,achievementEligible:false,
+        error:{name:error?.name||'Error',message:String(error?.message||error),stack:error?.stack||null},
+        scenario:clone(game?.scenario),phase:game?._status||null,events:game?.events||0,
+        state:clone({qijia:m.qijia,zhuangfeng:m.zhuangfeng,jushu:m.jushu,changbang:m.changbang,lizhibang:m.lizhibang,defen:m.defen,player_id:m.player_id,lunban:m.lunban,
+            shoupai:m.shoupai?.map(h=>h?.toString()),he:m.he?.map(h=>h?._pai),wall:m.shan?._pai,baopai:m.shan?.baopai,
+            pendingWin:game?._hule,pendingPayment:game?._fenpei,riichi:game?._lizhi,furiten:game?._neng_rong,kan:game?._gang,replies:game?._reply}),
+        tenpai:clone(game?.ltTenpai),pendingEvent:clone(game?.ltPendingEvent),partialPaipu:clone(game?._paipu)};
+}
+class InvalidMatchError extends Error {
+    constructor(error,diagnostic){super('無効試合: '+String(error?.message||error),{cause:error});this.name='InvalidMatchError';this.code='LT_INVALID_MATCH';this.diagnostic=diagnostic;}
+}
+module.exports={checkModel,checkPayment,checkProgress,snapshot,InvalidMatchError};
+
+},

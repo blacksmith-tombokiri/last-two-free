@@ -1,0 +1,45 @@
+'./rotation-v31': function(module,exports,require){
+'use strict';
+module.exports=function(E,R,M,P,RP,RV){
+ const Q=require('./rotation-conditions')(R),S=require('./strategy')(R),seats=[0,1,2,3];
+ const norm=p=>p[0]+(+p[1]||5);
+ const types=['m','p','s','z'].flatMap(s=>Array.from({length:s==='z'?7:10},(_,i)=>s+(s==='z'?i+1:i)));
+ const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v;};
+ // Exact distribution conditional on the hypothesized winning tile. Unknown
+ // tiles are exchangeable; no access to actual opponent hands or hidden wall.
+ // Group indicators by their contribution to the completed hand, retaining one
+ // legal representative multiset per total so the real scorer handles limits.
+ function distribution(count,winningTile,slots,contribution){
+  if(!Number.isInteger(slots)||slots<0||slots>5)throw Error('ura slot count');
+  const groups=new Map();let total=0;
+  for(const p of types){const n=Math.max(0,Math.floor(count(p)-(p===winningTile?1:0)));if(!n)continue;const h=contribution(p);if(!groups.has(h))groups.set(h,[]);for(let i=0;i<n;i++)groups.get(h).push(p);total+=n;}
+  if(total<slots)return null;
+  const dp=Array.from({length:slots+1},()=>new Map());dp[0].set(0,{weight:1,indicators:[]});
+  for(const [h,ps] of groups){const next=Array.from({length:slots+1},()=>new Map());for(let used=0;used<=slots;used++)for(const [han,row] of dp[used])for(let k=0;k<=Math.min(slots-used,ps.length);k++){const map=next[used+k],key=han+k*h,w=row.weight*choose(ps.length,k),old=map.get(key);if(old)old.weight+=w;else map.set(key,{weight:w,indicators:row.indicators.concat(ps.slice(0,k))});}for(let i=0;i<=slots;i++)dp[i]=next[i];}
+  const denominator=choose(total,slots);return [...dp[slots]].sort((a,b)=>a[0]-b[0]).map(([han,r])=>({han,prob:r.weight/denominator,indicators:r.indicators}));
+ }
+ function contribution(h){const parts=h.toString().match(/[mpsz][^mpsz,]*/g)||[];return p=>{const d=M.Shan.zhenbaopai(p);let n=0;for(const part of parts)if(part[0]===d[0])n+=(part.replace(/0/,'5').match(new RegExp(d[1],'g'))||[]).length;return n;};}
+ // Incremental unsuccessful-deposit/commitment proxy, in the same heuristic
+ // units as v2. Not a calibrated probability or a second successful deposit.
+ function commitment(current,afterDeposit,legalCopies,remaining){return .12+.18*(1-Math.min(1,legalCopies/8))+.12*Math.max(0,Math.min(1,remaining/70))+(afterDeposit.rank>current.rank?.20:0);}
+ class RotationV31AI extends RV.RotationV2AI{
+  rm2Observe(kind,basic,selected,reason,extra={}){this.ltObserve?.('strategy_rotation_v31_'+kind,{basic:basic??null,selected:selected??null,reason,...extra});return selected;}
+  rm2Coverage(c,h,river,reach,count,budget,canRon=true){
+   if(!reach)return super.rm2Coverage(c,h,river,reach,count,budget,canRon);
+   const current=Q.totals(c),ctx=S.context(c.scenario,c.seat,{wind:c.wind,round:c.round,honba:c.honba,kyotaku:c.kyotaku+1,scores:c.scores.map((v,l)=>v-(l===c.seat?1000:0))},c.series);
+   const baopai=this.shan.baopai,slots=this._rule['裏ドラあり']?(this._rule['カン裏あり']?Math.max(1,baopai.length):1):0;
+   const waits=this.rm2Waits(h,count),furiten=E.ownWaits(h,true).some(w=>river.has(norm(w)))||!canRon;let legalCopies=0,goalCopies=0,tsumoCopies=0,utility=0,bestRank=current.rank,terminalTopCopies=0,expectedTopCopies=0,expectedUra=0,uraWeight=0;
+   for(const {tile,n} of waits){const completed=h.clone().zimo(tile),dist=distribution(count,tile,slots,contribution(completed));if(!dist)return null;let legal=false,goal=false,top=false,v=0,t=0;
+    for(const l of [null,...(furiten?[]:seats.filter(l=>l!==c.seat))]){if(++budget.n>budget.max)return null;const ron=l===null?null:tile+['','+','=','-'][(l-c.seat+4)%4],hand=l===null?completed:h,weight=l===null?.4:.2;let hasRoute=false;
+     for(const u of dist){if((budget.ura=(budget.ura||0)+1)>1200)return null;const r=M.Util.hule(hand,ron,M.Util.hule_param({rule:this._rule,zhuangfeng:c.wind,menfeng:c.seat,lizhi:1,baopai,fubaopai:u.indicators,changbang:c.honba,lizhibang:ctx.kyotaku}));if(!r?.defen||r.damanguan)continue;const o=Q.project(ctx,r.fenpei,c.ownDealer);hasRoute=true;legal=true;goal||=o.overall.rank<current.rank;top||=o.terminal&&o.overall.rank===1;bestRank=Math.min(bestRank,o.overall.rank);v+=weight*u.prob*Math.max(.10,.48+RV.value(o,current));if(o.terminal&&o.overall.rank===1)t+=weight*u.prob;expectedUra+=n*weight*u.prob*u.han;uraWeight+=n*weight*u.prob;}
+     if(l===null&&hasRoute)tsumoCopies+=n;
+    }
+    if(legal)legalCopies+=n;if(goal)goalCopies+=n;if(top)terminalTopCopies+=n;utility+=n*v;expectedTopCopies+=n*t;
+   }
+   const penalty=commitment(current,Q.totals(ctx),legalCopies,this.shan.paishu);utility-=penalty;
+   return {legalCopies,goalCopies,tsumoCopies,utility,bestRank,terminalTopCopies,expectedTopCopies,expectedUra:uraWeight?expectedUra/uraWeight:0,riichiPenalty:penalty,uraSlots:slots};
+  }
+ }
+ return {RotationV31AI,distribution,contribution,commitment};
+};
+},

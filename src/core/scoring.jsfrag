@@ -1,0 +1,15 @@
+'./scoring': function(module,exports,require){
+'use strict';
+// Same policy as majiang-core for ordinary hands. Preserve first candidate
+// if all three keys are equal. Heavenly-tile ties are decided separately.
+function compareScore(a,b){return (a.defen-b.defen)||((a.fanshu||0)-(b.fanshu||0))||((a.fu||0)-(b.fu||0));}
+function chooseHighPoint(candidates){return candidates.reduce((best,c)=>!best||compareScore(c,best)>0?c:best,null);}
+// Natural tile order: ordinary five then red five (both rank five).
+function orderedTiles(h){const tiles=[];for(const s of ['m','p','s','z'])for(let n=1;n<h._bingpai[s].length;n++){
+    const a=h._bingpai[s];if(a[n]-(s!=='z'&&n===5?a[0]:0)>0)tiles.push(s+n);
+    if(s!=='z'&&n===5&&a[0]>0)tiles.push(s+'0');
+}return tiles;}
+function chooseHeavenly(actual,candidates,evaluate){let tile=actual,result=evaluate(actual);for(const p of candidates){if(p===actual)continue;const v=evaluate(p);if(v&&(!result||v.defen>result.defen)){tile=p;result=v;}}return {tile,result};}
+module.exports={compareScore,chooseHighPoint,orderedTiles,chooseHeavenly};
+
+},

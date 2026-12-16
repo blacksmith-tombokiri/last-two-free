@@ -1,0 +1,46 @@
+'./rotation-v33': function(module,exports,require){
+'use strict';
+module.exports=function(E,R,M,P,RP,RV,V31,V32){
+ const Q=require('./rotation-conditions')(R),S=require('./strategy')(R);
+ const norm=p=>p[0]+(+p[1]||5),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const types=['m','p','s','z'].flatMap(s=>Array.from({length:s==='z'?7:9},(_,i)=>s+(i+1)));
+ // All weights are uncalibrated utility proxies, not actual deal-in/win probabilities.
+ function policy(c,current,n,threatCount){const p=V32.profile(c,current,n),r=current.rank;
+  return {...p,cap:[0,0,6,8,10][r]+2*p.pressure,combinedCap:([0,0,6,8,10][r]+2*p.pressure)*1.25,margin:[0,0,.09,.065,.04][r],minWait:r===4&&p.urgency>.65?1:2,threatCount};}
+ function loss(c,current,l,p){return [ [1000,.25],[2000,.50],[3000,.20],[4000,.05] ].reduce((a,[base,w])=>{const o=Q.outcome(c,S.win(c,l,c.seat,base));const v=o.overall;return a+w*(Math.max(0,-V32.value(o,current,p))+.15+Math.min(.55,Math.max(0,(current.own10-v.own10)/500)));},0);}
+ // Use upstream public suanpai shape/suji/genbutsu information separately per rival.
+ // No dealer multiplier here: dealer payments are already reflected in loss().
+ function dangerMaps(suanpai,h,threats){return threats.map(l=>{const raw=Object.fromEntries(types.map(t=>[t,Math.max(0,suanpai.suan_weixian(t,l,h._bingpai[t[0]][+t[1]])||0)]));const total=sum(Object.values(raw));return {l,raw,total};});}
+ function risk(tile,maps,losses){const parts=maps.map(({l,raw,total})=>{const index=total?100*raw[norm(tile)]/total:0;return {l,index,loss:losses[l],cost:Math.min(.20,index/100*1.2)*losses[l]};});return {parts,max:Math.max(0,...parts.map(x=>x.index)),combined:sum(parts.map(x=>x.index)),cost:sum(parts.map(x=>x.cost))};}
+ // Attack value of the known tenpai routes, discounted for limited opportunities
+ // and opponents already committed to riichi. Not a predicted win rate.
+ function attack(coverage,unknown,n){return coverage?Math.max(0,coverage.utility)*Math.min(7,1+Math.floor(n/4)*.65)*.70/Math.max(1,unknown):0;}
+ function pick(rows,basic,p){const base=rows.find(x=>x.action===basic),rejections={no_base:0,not_tenpai:0,unsafe:0,no_goal:0,wait_floor:0,no_gain:0};if(!base){rejections.no_base++;return {action:basic,rejections};}if(p.mode==='PROTECT')return {action:basic,rejections};const good=[];
+  for(const r of rows){if(r===base)continue;if(r.sh!==0){rejections.not_tenpai++;continue;}
+   const riskUp=r.risk.cost>base.risk.cost+1e-9||r.risk.max>base.risk.max+1e-9||r.risk.combined>base.risk.combined+1e-9;
+   if(riskUp&&(r.risk.max>p.cap||r.risk.combined>p.combinedCap)){rejections.unsafe++;continue;}
+   if(riskUp&&!(r.coverage.goalCopies>0)){rejections.no_goal++;continue;}
+   if(r.coverage.legalCopies<p.minWait){rejections.wait_floor++;continue;}
+   // A lower-risk tenpai may be selected without a rank-up route, but never
+   // trade more risk for a hand that cannot improve the current rank.
+   if(r.score<base.score+p.margin){rejections.no_gain++;continue;}good.push(r);
+  }
+  good.sort((a,b)=>b.score-a.score||a.risk.cost-b.risk.cost||b.coverage.legalCopies-a.coverage.legalCopies||a.action.localeCompare(b.action));return {action:good[0]?.action??basic,rejections};
+ }
+ class RotationV33AI extends V32.RotationV32AI{
+  rm2Observe(kind,basic,selected,reason,extra={}){this.ltObserve?.('strategy_rotation_v33_'+kind,{basic:basic??null,selected:selected??null,reason,...extra});return selected;}
+  rm2Defense(c,h,legal,basic,threats,count){const baseline=super.rm2Defense(c,h,legal,basic,threats,count),current=Q.totals(c),n=this.shan.paishu;
+   const finish=(action,reason,extra={})=>{this.ltObserve?.('strategy_rotation_v33_pushfold',{basic:baseline,selected:action,reason,...extra});return action;};
+   if(current.rank===1||h.lizhi||!h._zimo||M.Util.xiangting(h)!==0||n<4||!threats.length)return finish(baseline,'scope_preserved');
+   const p=policy(c,current,n,threats.length),maps=dangerMaps(this._suanpai,h,threats),losses=Object.fromEntries(threats.map(l=>[l,loss(c,current,l,p)])),unknown=sum(types.map(t=>count(t)+(t[0]!=='z'&&t[1]==='5'?count(t[0]+'0'):0)));
+   if(maps.some(m=>m.total<=0))return finish(baseline,'danger_unavailable');
+   const river=new Set(this.he._pai.map(norm)),budget={n:0,max:320},rows=[];
+   for(const tile of legal){const a=h.clone().dapai(tile),sh=M.Util.xiangting(a),r=risk(tile,maps,losses);if(sh!==0){if(tile===baseline)rows.push({action:tile,sh,risk:r,coverage:null,attack:0,score:-r.cost});continue;}
+    for(const reach of [false,...(this.allow_lizhi(h,tile)?[true]:[])]){const action=tile+(reach?'*':''),coverage=this.rm2Coverage(c,a,new Set([...river,norm(tile)]),reach,count,budget,true);if(!coverage)return finish(baseline,'budget_preserved',{nodes:budget.n,ura:budget.ura||0});const aValue=attack(coverage,unknown,n);rows.push({action,sh,risk:r,coverage,attack:aValue,score:aValue-r.cost});}
+   }
+   const decision=pick(rows,baseline,p);return finish(decision.action,decision.action===baseline?'no_clear_gain':'rank_adjusted_pushfold',{policy:p,losses,nodes:budget.n,ura:budget.ura||0,rejections:decision.rejections,rows});
+  }
+ }
+ return {RotationV33AI,policy,loss,dangerMaps,risk,attack,pick};
+};
+},

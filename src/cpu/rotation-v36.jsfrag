@@ -1,0 +1,13 @@
+'./rotation-v36': function(module,exports,require){
+'use strict';
+const base=Object.freeze({riichi:true,rankStrategy:true,pushfold:true,call:true,pass:true,kan:true,yakuman:true,riichiPenalty:1,waitRelax:0,gainScale:1,topScale:1,buildCandidates:2,buildDraws:4,buildBudget:480,tenpaiBudget:320,buildRemaining:24,uraBudget:1200,riskExtra:0,pushMargin:1,callMargin:1,callRelax:0,callGoalScale:1,callBudget:420,callBuildBudget:100});
+const profiles=Object.freeze({conservative:base,balanced:Object.freeze({...base,waitRelax:.04,gainScale:.8,topScale:1.15,buildCandidates:3,buildDraws:5,buildBudget:700,tenpaiBudget:480,uraBudget:1800,buildRemaining:22,riskExtra:1,pushMargin:.8,callMargin:.8,callRelax:.04,callGoalScale:.85,callBudget:650,callBuildBudget:140}),aggressive:Object.freeze({...base,waitRelax:.09,gainScale:.55,topScale:1.35,buildCandidates:4,buildDraws:6,buildBudget:960,tenpaiBudget:640,uraBudget:2400,buildRemaining:20,riskExtra:2,pushMargin:.55,callMargin:.55,callRelax:.08,callGoalScale:.70,callBudget:900,callBuildBudget:180})});
+const switches=Object.freeze(['riichi','rankStrategy','pushfold','call','pass','kan','yakuman']);
+function config(name,disabled=[]){if(!Object.hasOwn(profiles,name)||!Array.isArray(disabled)||disabled.some(k=>!switches.includes(k))||new Set(disabled).size!==disabled.length)throw Error('v3.6 configuration');return Object.freeze({...profiles[name],...Object.fromEntries(disabled.map(k=>[k,false]))});}
+function create(E,R,M,P,RP,RV,name,disabled=[]){const cfg=config(name,disabled);
+ const V31=require('./rotation-v36-stage31')(cfg,E,R,M,P,RP,RV),V32=require('./rotation-v36-stage32')(cfg,E,R,M,P,RP,RV,V31),V33=require('./rotation-v36-stage33')(cfg,E,R,M,P,RP,RV,V31,V32),V34=require('./rotation-v36-stage34')(cfg,E,R,M,P,RP,RV,V31,V32,V33),V35=require('./rotation-v36-stage35')(cfg,E,R,M,P,RP,RV,V31,V32,V33,V34);
+ class RotationV36AI extends V35.RotationV35AI{}
+ return {RotationV36AI,cfg,V31,V32,V33,V34,V35};
+}
+module.exports={profiles,switches,config,create};
+},

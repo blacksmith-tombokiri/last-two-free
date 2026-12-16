@@ -1,0 +1,66 @@
+'./rotation-v35': function(module,exports,require){
+'use strict';
+module.exports=function(E,R,M,P,RP,RV,V31,V32,V33,V34){
+ const Q=require('./rotation-conditions')(R),S=require('./strategy')(R),seats=[0,1,2,3];
+ const {distribution,contribution,commitment}=V31;
+ const norm=p=>p[0]+(+p[1]||5),types=['m','p','s','z'].flatMap(s=>Array.from({length:s==='z'?7:10},(_,i)=>s+(s==='z'?i+1:i)));
+ // Pao and four-kan responsibility are deliberately excluded from hypothetical routes.
+ function supported(r){return !r.damanguan||!r.hupai?.some(y=>y.baojia||y.name==='四槓子');}
+ function passPolicy({current,now,remaining,riichi,threats,dealer,topCopies,betterCopies}){
+  if(current.rank<3||riichi||threats||dealer||remaining<24)return 'scope_preserved';
+  if(!now||!now.terminal||now.overall.rank!==current.rank)return 'win_preserved';
+  if(topCopies<2||betterCopies<4)return 'insufficient_tsumo_routes';
+  return 'pass_terminal_for_top_tsumo';
+ }
+ function kanPolicy(base,row){return !!base&&row.legalCopies>=Math.max(2,base.legalCopies*.75)&&row.expectedTopCopies>=base.expectedTopCopies+.5&&row.utility>=base.utility+.5;}
+ class RotationV35AI extends V34.RotationV34AI{
+  rm2Coverage(c,h,river,reach,count,budget,canRon=true){
+   // Preserve all upstream call and leader choices. Ordinary nonleader search uses identical v3.2 math with yakuman inclusion.
+   if(this.rm32Call||Q.totals(c).rank===1)return super.rm2Coverage(c,h,river,reach,count,budget,canRon);
+   return this.rm35Coverage(c,h,river,reach,count,budget,canRon);
+  }
+  rm35Coverage(c,h,river,reach,count,budget,canRon=true,indicators=this.shan.baopai){
+   
+   const current=Q.totals(c),ctx=reach?S.context(c.scenario,c.seat,{wind:c.wind,round:c.round,honba:c.honba,kyotaku:c.kyotaku+1,scores:c.scores.map((v,l)=>v-(l===c.seat?1000:0))},c.series):c,p=V32.profile(c,current,this.shan.paishu);
+   const baopai=indicators,slots=reach&&this._rule['裏ドラあり']?(this._rule['カン裏あり']?Math.max(1,baopai.length):1):0;
+   const waits=this.rm2Waits(h,count),furiten=E.ownWaits(h,true).some(w=>river.has(norm(w)))||!canRon;let legalCopies=0,goalCopies=0,tsumoCopies=0,utility=0,bestRank=current.rank,terminalTopCopies=0,expectedTopCopies=0,expectedUra=0,uraWeight=0;
+   for(const {tile,n} of waits){const completed=h.clone().zimo(tile),dist=reach?distribution(count,tile,slots,contribution(completed)):[{han:0,prob:1,indicators:[]}];if(!dist)return null;let legal=false,goal=false,top=false,v=0,t=0;
+    for(const l of [null,...(furiten?[]:seats.filter(l=>l!==c.seat))]){if(++budget.n>budget.max)return null;const ron=l===null?null:tile+['','+','=','-'][(l-c.seat+4)%4],hand=l===null?completed:h,weight=l===null?.4:.2;let hasRoute=false;
+     for(const u of dist){if(reach&&(budget.ura=(budget.ura||0)+1)>1200)return null;const r=M.Util.hule(hand,ron,M.Util.hule_param({rule:this._rule,zhuangfeng:c.wind,menfeng:c.seat,lizhi:reach?1:0,baopai,fubaopai:u.indicators,changbang:c.honba,lizhibang:ctx.kyotaku}));if(!r?.defen||!supported(r))continue;const o=Q.project(ctx,r.fenpei,c.ownDealer);hasRoute=true;legal=true;goal||=o.overall.rank<current.rank;top||=o.terminal&&o.overall.rank===1;bestRank=Math.min(bestRank,o.overall.rank);v+=weight*u.prob*Math.max(.10,.48+(V32.value(o,current,p)));if(o.terminal&&o.overall.rank===1)t+=weight*u.prob;expectedUra+=n*weight*u.prob*u.han;uraWeight+=n*weight*u.prob;}
+     if(l===null&&hasRoute)tsumoCopies+=n;
+    }
+    if(legal)legalCopies+=n;if(goal)goalCopies+=n;if(top)terminalTopCopies+=n;utility+=n*v;expectedTopCopies+=n*t;
+   }
+   const penalty=reach?commitment(current,Q.totals(ctx),legalCopies,this.shan.paishu):0;utility-=penalty;
+   return {legalCopies,goalCopies,tsumoCopies,utility,bestRank,terminalTopCopies,expectedTopCopies,expectedUra:uraWeight?expectedUra/uraWeight:0,riichiPenalty:penalty,uraSlots:slots};
+  }
+
+  ronDecision(d){const c=this.context(),current=Q.totals(c),h=this.shoupai,remaining=this.shan.paishu,prior=super.ronDecision(d);
+   const finish=(reason,extra={})=>{this.ltObserve?.('strategy_rotation_v35_ron',{basic:true,selected:reason!=='pass_terminal_for_top_tsumo',reason,...extra});return {...prior,accept:reason!=='pass_terminal_for_top_tsumo',reason,...extra};};
+   if(current.rank<3||h.lizhi||this.rm2Threats(c).length||d.p.endsWith('*')||c.ownDealer||remaining<24||c.wind<1||c.round!==4)return finish('scope_preserved');
+   const score=(hand,ron)=>M.Util.hule(hand,ron,M.Util.hule_param({rule:this._rule,zhuangfeng:c.wind,menfeng:c.seat,baopai:this.shan.baopai,changbang:c.honba,lizhibang:c.kyotaku}));
+   const tile=d.p.slice(0,2),r=score(h,tile+['','+','=','-'][(d.l-c.seat+4)%4]);
+   if(!r?.defen||r.damanguan)return finish('actual_win_preserved');
+   const now=Q.project(c,r.fenpei,false);if(!now.terminal||now.overall.rank!==current.rank)return finish('win_preserved',{now});
+   // Only count tsumo after passing: no assumed immediate ron through temporary furiten.
+   // The offered tile is already in public discard bookkeeping.
+   const count=this.rm2Count(),routes=[];let topCopies=0,betterCopies=0;
+   for(const {tile,n} of this.rm2Waits(h,count)){const v=score(h.clone().zimo(tile),null);if(!v?.defen||!supported(v))continue;const o=Q.project(c,v.fenpei,false);if(!o.terminal||o.overall.rank>=now.overall.rank)continue;betterCopies+=n;if(o.overall.rank===1)topCopies+=n;routes.push({tile,n,rank:o.overall.rank,strictTop:o.overall.strictTop,defen:v.defen});}
+   return finish(passPolicy({current,now,remaining,riichi:!!h.lizhi,threats:0,dealer:c.ownDealer,topCopies,betterCopies}),{now,topCopies,betterCopies,routes,temporaryFuriten:true});
+  }
+  select_gang(...args){const basic=super.select_gang(...args),c=this.context(),current=Q.totals(c),h=this.shoupai,remaining=this.shan.paishu;
+   const finish=(selected,reason,extra={})=>{this.ltObserve?.('strategy_rotation_v35_kan',{basic:basic??null,selected:selected??null,reason,...extra});return selected||undefined;};
+   if(basic||current.rank<3||h.lizhi||c.ownDealer||c.wind<1||c.round!==4||remaining<20||this.rm2Threats(c).length||!this._rule['カンドラあり']||this.shan.baopai.length!==1||M.Util.xiangting(h)!==0)return finish(basic,'scope_preserved');
+   const legal=this.get_gang_mianzi(h).filter(m=>/^[mpsz]\d{4}$/.test(m));if(!legal.length)return finish(basic,'no_legal_ankan');
+   const count=this.rm2Count(),river=new Set(this.he._pai.map(norm)),budget={n:0,max:1800},bases=[];
+   for(const p of this.get_dapai(h)){const a=h.clone().dapai(p);if(M.Util.xiangting(a)!==0)continue;for(const reach of [false,...(this.allow_lizhi(h,p)?[true]:[])]){const v=this.rm35Coverage(c,a,new Set([...river,norm(p)]),reach,count,budget);if(!v)return finish(basic,'budget_preserved');bases.push(v);}}
+   if(!bases.length)return finish(basic,'no_baseline');const base={utility:Math.max(...bases.map(x=>x.utility)),legalCopies:Math.max(...bases.map(x=>x.legalCopies)),expectedTopCopies:Math.max(...bases.map(x=>x.expectedTopCopies))};
+   const rows=[];for(const m of legal){const a=h.clone().gang(m);if(M.Util.xiangting(a)!==0)continue;let weight=0;const row={m,legalCopies:0,utility:0,expectedTopCopies:0};
+    for(const p of types){const n=count(p);if(!n)continue;const v=this.rm35Coverage(c,a,river,false,t=>Math.max(0,count(t)-(t===p?1:0)),budget,true,[...this.shan.baopai,p]);if(!v)return finish(basic,'budget_preserved');weight+=n;for(const k of ['legalCopies','utility','expectedTopCopies'])row[k]+=n*v[k];}
+    if(weight){for(const k of ['legalCopies','utility','expectedTopCopies'])row[k]/=weight;rows.push(row);}}
+   const best=rows.filter(r=>kanPolicy(base,r)).sort((a,b)=>b.expectedTopCopies-a.expectedTopCopies||b.utility-a.utility||a.m.localeCompare(b.m))[0];return finish(best?.m??basic,best?'ankan_top_dora_upside':'no_clear_kan_gain',{base,rows,nodes:budget.n,model:'public_unknown_indicator_dama_only; no rinshan bonus; no calibrated opponent risk'});
+  }
+ }
+ return {RotationV35AI,supported,passPolicy,kanPolicy};
+};
+},

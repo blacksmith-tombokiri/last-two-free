@@ -1,0 +1,6 @@
+const strategy48=localRequire('./strategy')(localRequire('./rules'));let strategyResult48=null;
+$('strategyAnalyze').onclick=()=>{try{const c=strategy48.context(config(),+$('seat').value);strategyResult48=strategy48.analyze(c);const fmt=x=>x?`${x.name}（受取 ${format(x.receipt)}点${x.terminal?'・終局':'・続行'}）`:'単一役満以内では不可';const rows=[`開始順位 ${c.rank}位 ／ ${strategy48.labels[strategy48.levels.indexOf(strategyResult48.difficulty)]}（ツモで単独首位になる条件）`];for(const r of strategyResult48.routes){rows.push((r.discarder===null?'ツモ':winds[r.discarder]+'家からロン')+'：'+r.targetRanks.slice(0,3).map(t=>`${t.rank}位以内 ${fmt(t.minimum)}`).join(' / '));rows.push('  単独首位 '+fmt(r.strictTop)+' ／ 単独首位かつ終局 '+fmt(r.terminalStrictTop));}$('strategyOutput').textContent=rows.join('\n');$('strategySave').disabled=false;}catch(e){strategyResult48=null;$('strategySave').disabled=true;$('strategyOutput').textContent=e.message;}};
+$('strategySave').onclick=()=>{if(strategyResult48)saveJSON(strategyResult48,'LAST-TWO-v0.04.8-condition.json');};
+$('strategySuite').onclick=()=>{try{const cases=localRequire('./suite')(strategy48,makeSeedRng);saveJSON({schema:'lt-strategy-suite-v1',cases},'LAST-TWO-v0.04.8-strategy-suite.json');}catch(e){$('strategyOutput').textContent=e.message;}};
+
+

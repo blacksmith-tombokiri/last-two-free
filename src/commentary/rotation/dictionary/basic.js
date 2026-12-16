@@ -1,0 +1,14 @@
+// Wording variants are selected only after event predicates have been checked.
+const LTRotationCommentaryWords=(()=>{
+ const names={pon:'ポン',chi:'チー',ankan:'暗カン',kakan:'加カン',daiminkan:'カン',kan:'カン'};
+ const yakuNames={'立直':'リーチ','ダブル立直':'ダブルリーチ','断幺九':'タンヤオ','平和':'ピンフ','槍槓':'搶槓','門前清自摸和':'ツモ','門前清自摸':'ツモ'};
+ const special={'一発':'一発','海底摸月':'最後のツモ、海底摸月','河底撈魚':'最後の打牌、河底撈魚','嶺上開花':'カンからの和了、嶺上開花','槍槓':'カンの牌でロン、搶槓','搶槓':'カンの牌でロン、搶槓'};
+ const fmt=n=>Number(n).toLocaleString('ja-JP');
+ function tileLabel(m){const a=String(m??'').match(/^([mpsz])(.*)$/);if(!a)return '';const digit=(a[2].match(/(\d)[+=-]/)??a[2].match(/(\d)/))?.[1];if(!digit)return '';if(a[1]==='z')return ['','東','南','西','北','白','發','中'][+digit]??'';const t=['','一','二','三','四','五','六','七','八','九'][+digit||5]+({m:'萬',p:'筒',s:'索'}[a[1]]);return digit==='0'?'赤'+t:t;}
+ function call(n,k,p={}){const label=names[k],tile=tileLabel(p.m);if(k==='ankan'&&p.riichi)return [`リーチ中の${n}が暗カン！`,`リーチ中ですが、${n}がカンしました！`,`${n}、リーチ後の暗カンです！`];return [`${n}が${label}しました！`,`ここで${n}、${tile?tile+'を':''}${label}！`,`${n}、${label}です！`];}
+ const riichi=(n,before,double)=>double?[`${n}、ダブルリーチ！`,`いきなり${n}がダブルリーチ！`,`${n}がダブルリーチを宣言！`]:before?[`${n}もリーチ！`,`${n}、追いかけリーチ！`,`ここで${n}も勝負に出た！ リーチ！`]:[`${n}がリーチ！`,`先制リーチは${n}！`,`${n}、ここでリーチを宣言！`];
+ function hand(f){const s=LTRotationCommentaryEvents.roundName(f),h=f.honba?`、${f.honba}本場`:'';if(f.wind===1&&f.round===4)return f.honba?[`南4局${h}です！`,`オーラスも${f.honba}本場に突入しました！`,`南4局${h}、スタート！`]:['オーラスを迎えました！','さあ、南4局です！','南4局、勝負の行方は！'];return [`さあ、${s}${h}です！`,`${s}${h}、スタート！`,`${s}${h}を迎えました。`];}
+ function win(w,n){const y=w.yaku??[],level=LTRotationCommentaryEvents.level(w),target=w.ron&&w.discarder?`${n(w.discarder)}からロン`:(w.ron?'ロン':'ツモ'),who=n(w.id);const specialRole=y.find(x=>special[x]);const labels=y.filter(x=>!['ドラ','赤ドラ','裏ドラ','門前清自摸和','門前清自摸'].includes(x)).map(x=>yakuNames[x]??x);const core=[...new Set(labels)].slice(0,5).join('・');const score=`${level?level+'、':''}${fmt(w.points)}点${!w.ron?'（合計）':''}`;const hot=!!level||!!specialRole;const tail=core?` ${core}。`:'';const ex=hot?'！':'。';return [`${who}、${target}！ ${score}${ex}${tail}`,`${target}！ ${who}、${score}${ex}${tail}`,`${who}が${target}！ ${score}${ex}${tail}`];}
+ function draw(f,n){const d=f.draw;if(typeof d==='string')return [d==='流局'||d==='荒牌平局'?'流局となりました。':`${d}で局終了。`];if(d.kind!=='荒牌平局')return [`${d.kind}で局終了です。`];const yes=d.tenpai??[],no=d.noten??[],delta=d.delta??[];let text=yes.length===4?'全員聴牌で流局です！':no.length===4?(d.declaredOnly?'全員ノーテン扱いで流局です。':'全員ノーテンで流局です。'):yes.length?`流局。${yes.map(n).join('・')}が聴牌を公開しました。`:'流局です。';const moved=delta.filter(x=>x>0);if(moved.length)text+=` 聴牌者は${fmt(moved[0])}点${moved.length>1?'ずつ':''}獲得します。`;else if(delta.length===4&&delta.every(x=>x===0))text+=' 点数移動はありません。';if(d.continues&&yes.includes(d.dealer))text+=' 親が聴牌、連荘です！';return [text];}
+ return Object.freeze({names,call,riichi,hand,win,draw,special,fmt});
+})();

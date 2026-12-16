@@ -1,0 +1,83 @@
+'./rules': function(module,exports,require){
+'use strict';
+// LAST-TWO: score units are points; final match points are in thousands.
+const NETWORK_DEFAULTS=Object.freeze({uma:'5-15',tripleRon:true,doubleYakuman:true,kokushiAnkan:true,paoAll:false});
+function normalize(input) {
+    const {round,scores,honba=0,kyotaku=0,qijia=0,origin=25000,rule='network',network={},miracle=false}=input;
+    if(typeof miracle!=='boolean'||miracle&&(round!==4||origin!==25000||rule!=='m-league'||honba!==0||kyotaku!==0||!Array.isArray(scores)||scores.join(',')!=='33000,25100,36900,5000'))throw Error('MIRACLE CHALLENGE 開始条件不正');
+    if(!['network','m-league'].includes(rule)) throw Error('rule: network または m-league');
+    if(![3,4].includes(round)) throw Error('round: 3 または 4');
+    if(![25000,30000].includes(origin)||(rule==='m-league'&&origin!==25000)) throw Error('配給原点が不正です（Mリーグは25000固定）');
+    if(!Array.isArray(scores)||scores.length!==4||scores.some(x=>!Number.isSafeInteger(x)||x%100||Math.abs(x)>1000000)) throw Error('scores: 東南西北の100点単位の整数4個');
+    if(rule==='network'&&scores.some(x=>x<0)) throw Error('ネット麻雀の開始点は0点以上');
+    for(const [k,v,max] of [['honba',honba,10],['kyotaku',kyotaku,10],['qijia',qijia,3]]) if(!Number.isInteger(v)||v<0||v>max) throw Error(k+' が不正です');
+    if(scores.reduce((a,b)=>a+b,0)+kyotaku*1000!==origin*4) throw Error('持ち点＋供託の合計が配給原点×4と一致しません');
+    if(!network||typeof network!=='object'||Array.isArray(network)) throw Error('network が不正です');
+    if(rule==='m-league'&&Object.keys(network).length) throw Error('Mリーグは固定設定です');
+    for(const [k,v] of Object.entries(network)) if(!Object.hasOwn(NETWORK_DEFAULTS,k)||(k==='uma'?!['5-15','10-20'].includes(v):typeof v!=='boolean')) throw Error('ネット麻雀設定が不正: '+k);
+    return {round,scores:[...scores],honba,kyotaku,qijia,origin,rule,network:rule==='network'?{...NETWORK_DEFAULTS,...network}:{},...(miracle?{miracle:true}:{})};
+}
+function ruleParams(s) {
+    const m=s.rule==='m-league', n=s.network;
+    return {'配給原点':s.origin,'順位点':m?['30.0','10.0','-10.0','-30.0']:n.uma==='10-20'?['20.0','10.0','-10.0','-20.0']:['15.0','5.0','-5.0','-15.0'],
+        '赤牌':{m:1,p:1,s:1},'クイタンあり':true,'喰い替え許可レベル':0,'場数':2,'連荘方式':2,
+        'ノーテン罰あり':true,'ノーテン宣言あり':m,'トビ終了あり':!m,'途中流局あり':!m,
+        '延長戦方式':m?0:2,'オーラス止めあり':!m,'最大同時和了数':m?1:n.tripleRon?3:2,
+        '流し満貫あり':!m,'切り上げ満貫あり':m,'数え役満あり':!m,'ダブル役満あり':!m&&n.doubleYakuman,
+        '役満の複合あり':true,'役満パオあり':true,'連風牌は2符':m,'一発あり':true,'裏ドラあり':true,
+        'カンドラあり':true,'カン裏あり':true,'カンドラ後乗せ':!m,'ツモ番なしリーチあり':m,'リーチ後暗槓許可レベル':m?1:2,
+        ltMLeague:m,ltKokushiAnkan:!m&&n.kokushiAnkan,ltPaoAll:!m&&n.paoAll};
+}
+function rankedIds(scores,qijia){return [0,1,2,3].map(i=>(qijia+i)%4).sort((a,b)=>scores[b]-scores[a]);}
+function settle(s,scores,kyotaku) {
+    const m=s.rule==='m-league', ids=rankedIds(scores,s.qijia), defen=[...scores], rank=[0,0,0,0], tenths=[0,0,0,0];
+    const uma=m?[30,10,-10,-30]:s.network.uma==='10-20'?[20,10,-10,-20]:[15,5,-5,-15];
+    uma[0]+=s.origin===25000?20:0;
+    const top=m?ids.filter(id=>scores[id]===scores[ids[0]]):ids.slice(0,1);
+    // M league: three tied leaders split each stick 400/300/300.
+    top.forEach((id,i)=>defen[id]+=kyotaku*(top.length===3?(i===0?400:300):1000/top.length));
+    for(let i=0;i<4;){let j=i+1;while(m&&j<4&&scores[ids[j]]===scores[ids[i]])j++;
+        const sum=uma.slice(i,j).reduce((a,b)=>a+b,0)*10, n=j-i, low=Math.floor(sum/n), remainder=sum-low*n;
+        for(let k=i;k<j;k++){const id=ids[k];rank[id]=i+1;tenths[id]=(defen[id]-30000)/100+low+(k-i<remainder?1:0);}i=j;
+    }
+    return {defen,rank,point:tenths.map(x=>(x/10).toFixed(1))};
+}
+// End decision AFTER settlement of the hand, BEFORE moving dealer.
+function shouldEnd(s,model,renchan,noGame=false){
+    if(s.miracle)return true; // special one-hand mode, including dealer win and all draws
+    const hand=model.zhuangfeng*4+model.jushu;
+    if(s.rule==='m-league') return hand>=7&&!renchan;
+    if(model.defen.some(x=>x<0))return true;
+    if(hand<7)return false;
+    const top=rankedIds(model.defen,model.qijia)[0], qualifies=model.defen[top]>=30000;
+    if(renchan)return !noGame&&qualifies&&top===model.player_id[0];
+    return hand>=11||qualifies;
+}
+// Recalculate only responsibility payments. Each item is {seat, units}.
+// Honba is borne by the responsible player (M league, Tenhou, Soul).
+function paoPayment({winner,discarder=null,units,liabilities,honba=0,kyotaku=0,all=false}){
+    const bySeat=new Map();
+    for(const x of liabilities){
+        if(!Number.isInteger(x.seat)||x.seat<0||x.seat>3||x.seat===winner||!Number.isInteger(x.units)||x.units<1)throw Error('パオ責任者・役満数が不正');
+        bySeat.set(x.seat,(bySeat.get(x.seat)||0)+x.units);
+    }
+    if(!bySeat.size)throw Error('パオ対象なし');
+    // Winner's kamicha, toimen, shimocha (seat order is East/South/West/North).
+    const priority=[(winner+3)%4,(winner+2)%4,(winner+1)%4].filter(l=>bySeat.has(l));
+    const liableUnits=[...bySeat.values()].reduce((a,b)=>a+b,0);
+    if(liableUnits>units)throw Error('パオ役満数が和了役満数を超過');
+    if(all)bySeat.set(priority[0],bySeat.get(priority[0])+units-liableUnits);
+    const rate=winner===0?48000:32000, normal=(all?0:units-liableUnits)*rate;
+    const f=[0,0,0,0]; f[winner]=units*rate+honba*300+kyotaku*1000;
+    f[priority[0]]-=honba*300;
+    for(const [seat,n] of bySeat){const portion=n*rate;
+        if(discarder!==null){f[seat]-=portion/2;f[discarder]-=portion/2;}
+        else f[seat]-=portion;
+    }
+    if(discarder!==null)f[discarder]-=normal;
+    else for(let l=0;l<4;l++)if(l!==winner)f[l]-=normal*(winner===0?1/3:l===0?1/2:1/4);
+    return f;
+}
+module.exports={NETWORK_DEFAULTS,normalize,ruleParams,rankedIds,settle,shouldEnd,paoPayment};
+
+},

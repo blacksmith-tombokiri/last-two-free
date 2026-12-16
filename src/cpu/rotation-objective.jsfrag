@@ -1,0 +1,10 @@
+'./rotation-objective': function(module,exports,require){
+'use strict';
+module.exports=function(Q){
+ function goal(c,shanten,remaining,routes=Q.requiredWins(c)){const current=routes.current,draws=Math.floor(remaining/4),ceiling=shanten<=0&&draws>=3||shanten===1&&draws>=5?3000:2000;let target=current.rank;for(let rank=1;rank<current.rank;rank++){if(routes.routes.some(r=>[r.targets[rank-1].terminal,r.targets[rank-1].provisional].some(x=>x&&x.base<=ceiling))){target=rank;break;}}return {target,mode:current.rank===1?'protect_top':target===1?'take_top':target<current.rank?'improve_rank':'maintain_rank',current,ceiling,heuristic:true};}
+ function value(o,g){const v=o.overall,rank=v.rank;return (5-rank)*1000+(rank<=g.target?400:0)+(o.terminal?60:0)+(v.strictTop?10:0)+Math.max(-50,Math.min(50,v.own10/100));}
+ function declaration(branches,basic){const a=branches.filter(b=>b.outcomes.length&&b.outcomes.every(o=>o.terminal));const winner=a.find(b=>b.outcomes.every(o=>o.overall.rank===1));if(winner)return winner.declare;if(a.length===2){const worst=b=>Math.max(...b.outcomes.map(o=>o.overall.rank));if(worst(a[0])!==worst(a[1]))return worst(a[0])<worst(a[1])?a[0].declare:a[1].declare;}return basic;}
+ function pick(rows,basic){const base=rows.find(r=>r.action===basic);if(!base)return basic;let best=base;for(const r of rows){if(r.goalCopies>=Math.max(2,base.goalCopies+1)&&r.legalCopies>=Math.max(2,base.legalCopies*.6)&&r.value>best.value+1)best=r;}return best.action;}
+ return {goal,value,declaration,pick};
+};
+},

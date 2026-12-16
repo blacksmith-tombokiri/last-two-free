@@ -1,0 +1,45 @@
+'./rotation-v34': function(module,exports,require){
+'use strict';
+module.exports=function(E,R,M,P,RP,RV,V31,V32,V33){
+ const Q=require('./rotation-conditions')(R),norm=p=>p[0]+(+p[1]||5),variants=p=>p[0]!=='z'&&p[1]==='5'?[p,p[0]+'0']:[p],sum=a=>a.reduce((x,y)=>x+y,0);
+ const types=['m','p','s','z'].flatMap(s=>Array.from({length:s==='z'?7:10},(_,i)=>s+(s==='z'?i+1:i)));
+ const isKan=m=>/^[mpsz]\d{4}/.test(m||'');
+ function yakuhai(h,c){return h._fulou.some(m=>m[0]==='z'&&/^(\d)\1\1/.test(m.slice(1).replace(/[^0-9]/g,''))&&(+m[1]>=5||+m[1]===c.wind+1||+m[1]===c.seat+1));}
+ // Bounded, public-information route proxies, NOT actual win probabilities.
+ // A one-draw progression factor uses the full effective-tile count;
+ // sampled routes estimate their conditional quality. Additional draws are discounted.
+ function progress(uke,unknown,remaining){const turns=Math.max(1,Math.min(5,Math.floor(remaining/4)));return 1-Math.pow(1-Math.min(1,uke/Math.max(1,unknown)),turns);}
+ function policy(c,cur,n){const p=V32.profile(c,cur,n);return {...p,margin:[0,0,.18,.12,.08][cur.rank],ratio:[0,1,.90,.82,.75][cur.rank],minGoal:[0,0,2,1.5,1][cur.rank],minLegal:2};}
+ function pick(rows,basic,p,sh){const pass=rows.find(x=>x.m===null),base=basic?rows.filter(x=>x.m===basic).sort(compare)[0]:pass;const rejects={no_base:0,legal:0,no_goal:0,wait:0,gain:0,closed:0};if(!base||!pass){rejects.no_base++;return {row:null,rejects};}
+  if(basic&&sh===1&&rows.filter(x=>x.m===basic).every(x=>x.goalCopies===0)&&pass.goalCopies>=p.minGoal&&pass.score>=base.score+p.margin&&pass.legalCopies>=p.minLegal)return {row:pass,rejects};
+  const good=[];for(const r of rows){if(!r.m||r.m===basic)continue;if(r.legalCopies<p.minLegal||r.tsumoCopies<=0){rejects.legal++;continue;}if(r.goalCopies<p.minGoal){rejects.no_goal++;continue;}if(r.legalCopies<base.legalCopies*p.ratio&&r.top<=base.top+1e-9){rejects.wait++;continue;}if(r.score<Math.max(pass.score,base.score)+p.margin){rejects.gain++;continue;}if(r.top+1e-9<pass.top&&r.goalCopies<=pass.goalCopies){rejects.closed++;continue;}good.push(r);}
+  return {row:good.sort(compare)[0]??null,rejects};}
+ function compare(a,b){return b.score-a.score||b.top-a.top||b.legalCopies-a.legalCopies||String(a.m).localeCompare(String(b.m))||String(a.p).localeCompare(String(b.p));}
+ class RotationV34AI extends V33.RotationV33AI{
+  // Keep inherited discard/defense policies unchanged. Call analysis has its own log.
+  rm34Tenpai(c,h,river,count,budget){let best=null;const n=this.shan.paishu;for(const reach of [false,...(h.menqian&&n>=8&&c.scores[c.seat]>=1000?[true]:[])]){const v=this.rm2Coverage(c,h,river,reach,count,budget);if(!v)return null;const row={score:Math.max(0,v.utility),legalCopies:v.legalCopies,goalCopies:v.goalCopies,tsumoCopies:v.tsumoCopies,top:v.expectedTopCopies??v.terminalTopCopies??0};if(!best||row.score>best.score)best=row;}return best;}
+  rm34Route(c,h,river,count,budget,sh){if(sh===0)return this.rm34Tenpai(c,h,river,count,budget);
+   const draws=(M.Util.tingpai(h)||[]).flatMap(variants).map(tile=>({tile,n:count(tile)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.tile.localeCompare(b.tile)),uke=sum(draws.map(x=>x.n)),unknown=sum(types.map(count));
+   const result={score:0,legalCopies:0,goalCopies:0,tsumoCopies:0,top:0,uke,sampledWeight:0};if(!uke)return result;
+   for(const {tile,n} of draws.slice(0,sh===2?2:3)){const a=h.clone().zimo(tile),reduced=t=>Math.max(0,count(t)-(t===tile?1:0));const ds=this.get_dapai(a).map(p=>({p,h:a.clone().dapai(p)})).filter(x=>M.Util.xiangting(x.h)===sh-1).map(x=>({...x,uke:sum((M.Util.tingpai(x.h)||[]).flatMap(variants).map(reduced))})).sort((a,b)=>b.uke-a.uke||a.p.localeCompare(b.p)).slice(0,sh===2?1:2);let best=null;
+    for(const x of ds){if(++budget.build>100)return null;const v=this.rm34Route(c,x.h,new Set([...river,norm(x.p)]),reduced,budget,sh-1);if(!v)return null;if(!best||v.score>best.score)best=v;}
+    result.sampledWeight+=n;if(best)for(const k of ['score','legalCopies','goalCopies','tsumoCopies','top'])result[k]+=n*best[k];}
+   if(!result.sampledWeight)return result;const f=progress(uke,unknown,this.shan.paishu);for(const k of ['score','top'])result[k]*=f/result.sampledWeight;for(const k of ['legalCopies','goalCopies','tsumoCopies'])result[k]/=result.sampledWeight;return result;
+  }
+  select_fulou(d,...args){const basic=super.select_fulou(d,...args),h=this.shoupai,c=this.context(),cur=Q.totals(c),remaining=this.shan.paishu,sh=M.Util.xiangting(h),finish=(action,reason,extra={})=>{this.ltObserve?.('strategy_rotation_v34_call_compare',{basic:basic??null,selected:action??null,reason,sh,remaining,...extra});return action;};
+   if(cur.rank===1||h.lizhi||sh<1||sh>2||remaining<(sh===2?28:16)||d.p.endsWith('*')||this.rm2Threats(c).length||isKan(basic))return finish(basic,'scope_preserved');
+   const tile=d.p.slice(0,2)+['','+','=','-'][(4+d.l-c.seat)%4],melds=[...this.get_peng_mianzi(h,tile),...this.get_chi_mianzi(h,tile)];if(!melds.length)return finish(basic,'no_legal_call');
+   const count=this.rm2Count(),river=new Set(this.he._pai.map(norm)),budget={n:0,max:420,build:0},p=policy(c,cur,remaining),candidates=[];
+   for(const m of melds){const a=h.clone().fulou(m);const ds=this.get_dapai(a).map(q=>({p:q,h:a.clone().dapai(q)})).filter(x=>M.Util.xiangting(x.h)===sh-1).map(x=>({...x,uke:sum((M.Util.tingpai(x.h)||[]).flatMap(variants).map(count))})).sort((a,b)=>b.uke-a.uke||a.p.localeCompare(b.p));for(const x of (sh===2?ds.slice(0,2):ds))candidates.push({m,...x,yakuhai:yakuhai(x.h,c)});}
+   if(!candidates.length)return finish(basic,'no_progressing_call');
+   // Do not cancel a preexisting call that cannot be compared on this horizon.
+   if(basic&&!candidates.some(x=>x.m===basic))return finish(basic,'upstream_outside_horizon');
+   const v=this.rm34Route(c,h,river,count,budget,sh);if(!v)return finish(basic,'budget_preserved',{nodes:budget.n,build:budget.build,ura:budget.ura||0});const rows=[{m:null,p:null,...v}];
+   for(const x of candidates){const route=this.rm34Route(c,x.h,new Set([...river,norm(x.p)]),count,budget,sh-1);if(!route)return finish(basic,'budget_preserved',{nodes:budget.n,build:budget.build,ura:budget.ura||0});rows.push({m:x.m,p:x.p,yakuhai:x.yakuhai,...route});}
+   const decision=pick(rows,basic,p,sh);if(!decision.row)return finish(basic,'no_clear_gain',{nodes:budget.n,build:budget.build,ura:budget.ura||0,policy:p,rejections:decision.rejects,rows});
+   const chosen=decision.row;this.rm2Plan=chosen.m?{m:chosen.m,p:chosen.p}:null;this.ltCallPlan=null;return finish(chosen.m||undefined,chosen.m?(sh===2?'two_shanten_goal_call':'tenpai_goal_call'):'preserve_closed_goal',{nodes:budget.n,build:budget.build,ura:budget.ura||0,policy:p,rejections:decision.rejects,rows,chosen});
+  }
+ }
+ return {RotationV34AI,yakuhai,progress,policy,pick};
+};
+},

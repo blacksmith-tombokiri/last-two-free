@@ -1,0 +1,16 @@
+'./rotation-v37': function(module,exports,require){
+'use strict';
+const V36=require('./rotation-v36');
+const base=V36.profiles.conservative;
+// Independent stage settings. No modification of old policies or user default.
+const configs=Object.freeze({riichi:base,rank:Object.freeze({...base,buildBudget:1600,tenpaiBudget:480,uraBudget:3600}),pushfold:base,call:Object.freeze({...base,callMargin:.8,callRelax:.04,callGoalScale:.85,callBudget:650,callBuildBudget:140}),special:base});
+// Coverage is supplied by stage35 for ordinary nonleader routes, so its ura
+// budget must cover the new bounded full-draw build search too. The special
+// adoption thresholds remain the old ones.
+function create(E,R,M,P,RP,RV){
+ const V31=require('./rotation-v36-stage31')(configs.riichi,E,R,M,P,RP,RV),V32=require('./rotation-v37-stage32')(configs.rank,E,R,M,P,RP,RV,V31),V33=require('./rotation-v37-stage33')(configs.pushfold,E,R,M,P,RP,RV,V31,V32),V34=require('./rotation-v36-stage34')(configs.call,E,R,M,P,RP,RV,V31,V32,V33),V35=require('./rotation-v36-stage35')(Object.freeze({...configs.special,uraBudget:configs.rank.uraBudget}),E,R,M,P,RP,RV,V31,V32,V33,V34);
+ class RotationV37AI extends V35.RotationV35AI{}
+ return {RotationV37AI,V31,V32,V33,V34,V35,configs};
+}
+module.exports={create,configs};
+},

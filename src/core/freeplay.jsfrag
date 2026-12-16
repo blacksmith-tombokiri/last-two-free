@@ -1,0 +1,106 @@
+'./freeplay': function(module,exports,require){
+'use strict';
+const D=require('./diagnostics');
+// Synchronous upstream game, advanced one transition at a time. No CPU reply is
+// ever exposed to the browser. Human responses go through the same Game checks.
+function createFreeplay(E,R,M){
+ return class Freeplay {
+  constructor(input,seat=0,settings={}){
+   if(!Number.isInteger(seat)||seat<0||seat>3)throw Error('開始席が不正です');
+   this.s=E.normalize(input);if(this.s.miracle&&seat!==3)throw Error('MIRACLE CHALLENGE は北家固定');this.id=(this.s.qijia+this.s.round-1+seat)%4;
+   this.serial=0;this.pending=null;this.invalid=null;this.final=null;this.seed=settings.seed;this.startSeat=seat;this.trace=[];const rng=this.seed===undefined?undefined:makeSeedRng(this.seed);
+   const human={action:(msg,cb)=>{if(cb)this.pending=cb;}};
+   this.thoughtLog=settings.thoughtLog?[]:null;
+   this.cpuPolicy=settings.cpuPolicy??'basic';if(!['basic','condition-v1','condition-v2','condition-v3','condition-v4','condition-v5','condition-v6','condition-v7','condition-v8','condition-v9','condition-v10','condition-v11','condition-v12','condition-v13','condition-v14','condition-v15','condition-v16','rotation-v1','rotation-v2','rotation-v3.1','rotation-v3.2','rotation-v3.3','rotation-v3.4','rotation-v3.5','rotation-v3.6-balanced','rotation-v3.7-hybrid'].includes(this.cpuPolicy))throw Error('未対応CPUポリシー');
+   const P=localRequire('./policy')(E,R,M);const RP=this.cpuPolicy.startsWith('rotation-')?localRequire('./rotation-policy')(E,R,M,P):null;if(RP)localRequire('./rotation-conditions')(R).series(settings.cumulative10);else if(settings.cumulative10!==undefined)throw Error('RM文脈は専用CPUのみ');const players=Array.from({length:4},(_,i)=>i===this.id?human:RP?(this.cpuPolicy==='rotation-v3.7-hybrid'?new (localRequire('./rotation-v37').create(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)).RotationV37AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.6-balanced'?new (localRequire('./rotation-v36').create(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),'balanced').RotationV36AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.5'?new (localRequire('./rotation-v35')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP))),localRequire('./rotation-v33')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)))),localRequire('./rotation-v34')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP))),localRequire('./rotation-v33')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)))))).RotationV35AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.4'?new (localRequire('./rotation-v34')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP))),localRequire('./rotation-v33')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP))) )).RotationV34AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.3'?new (localRequire('./rotation-v33')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)),localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)))).RotationV33AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.2'?new (localRequire('./rotation-v32')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP),localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP))).RotationV32AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v3.1'?new (localRequire('./rotation-v31')(E,R,M,P,RP,localRequire('./rotation-v2')(E,R,M,P,RP)).RotationV31AI)(this.s,settings.cumulative10):this.cpuPolicy==='rotation-v2'?new (localRequire('./rotation-v2')(E,R,M,P,RP).RotationV2AI)(this.s,settings.cumulative10):new RP.RotationAI(this.s,settings.cumulative10)):this.cpuPolicy==='condition-v16'?new P.ReviewedStrategyAI(this.s):this.cpuPolicy==='condition-v15'?new P.RouteValueStrategyAI(this.s):this.cpuPolicy==='condition-v14'?new P.AlignedWinStrategyAI(this.s):this.cpuPolicy==='condition-v13'?new P.HorizonStrategyAI(this.s):this.cpuPolicy==='condition-v12'?new P.CallFixStrategyAI(this.s):this.cpuPolicy==='condition-v11'?new P.ValueStrategyAI(this.s):this.cpuPolicy==='condition-v10'?new P.TunedStrategyAI(this.s):this.cpuPolicy==='condition-v9'?new P.StrategyAI(this.s):this.cpuPolicy==='condition-v8'?new P.AssistanceStrategyAI(this.s):this.cpuPolicy==='condition-v7'?new P.DefenseStrategyAI(this.s):this.cpuPolicy==='condition-v6'?new P.CallStrategyAI(this.s):this.cpuPolicy==='condition-v5'?new P.RiichiStrategyAI(this.s):this.cpuPolicy==='condition-v4'?new P.HandStrategyAI(this.s):this.cpuPolicy==='condition-v3'?new P.DeclarationStrategyAI(this.s):this.cpuPolicy==='condition-v2'?new P.WinStrategyAI(this.s):this.cpuPolicy==='condition-v1'?new P.LegacyStrategyAI(this.s):new E.TestAI());
+   if(this.thoughtLog)for(const p of players)if(p instanceof E.TestAI)p.enableThoughtLog(d=>this.thoughtLog.push({seq:this.thoughtLog.length,...d}));
+   this.g=new E.StartGame(this.s,E.makeRule(this.s),players,p=>{this.final=p;},{sequentialTenpai:true,wallRandom:rng,thoughtLog:!!this.thoughtLog});
+   this.g.model.title='LAST-TWO Freeplay v0.04.5';
+   if(settings.playerNames!==undefined){const n=settings.playerNames;if(!Array.isArray(n)||n.length!==4||new Set(n).size!==4||n[this.id]!=='YOU'||!n.every(x=>['YOU','CPU A','CPU B','CPU C'].includes(x)))throw Error('RM参加者名不正');this.g.model.player=[...n];}else this.g.model.player=players.map((_,i)=>i===this.id?'YOU':`CPU ${i+1}`);
+   this.g._sync=true;
+   this.guard(()=>{this.g.kaiju();this.prepare();});this.initialSignature=signature(this.state());
+  }
+  guard(fn){try{return fn();}catch(e){this.invalid=D.snapshot(this.g,e);this.invalid.version='0.04.5';this.pending=null;throw new D.InvalidMatchError(e,this.invalid);}}
+  prepare(){
+   const g=this.g,m=g.model,l=m.player_id.indexOf(this.id),p=g._status;
+   this.options=[];this.serial++;
+   const add=(label,reply,kind,tile)=>this.options.push({label,reply,kind,tile});
+   const discard=()=>{for(const t of g.get_dapai()||[])add('打牌 '+t,{dapai:t},'discard',t);};
+   if(p==='tenpai'){
+    if(g.ltTenpai.cursor===l&&!m.shoupai[l].lizhi&&g.tenpaiLegal(l)){
+     add('聴牌宣言（公開）',{declare:true},'tenpai');
+     add('ノーテン宣言（伏せる）',{declare:false},'pass');
+    }
+    D.checkModel(m,this.s.origin);return;
+   }
+   if(p==='jieju') {this.final=g._paipu;this.respond({});}
+   else if(p==='hule'||p==='pingju')add('次へ',{},'continue');
+   else if((p==='zimo'||p==='gangzimo')&&m.lunban===l){
+    discard();if(g.allow_hule())add('ツモ',{hule:'-'},'win');
+    for(const t of g.allow_lizhi()||[])add('リーチ '+t,{dapai:t+'*'},'riichi',t);
+    for(const t of g.get_gang_mianzi()||[])add('カン '+t,{gang:t},'kan',t);
+    if(g.allow_pingju())add('九種九牌',{daopai:'-'},'abort');
+    if(!this.options.length)throw Error('打牌選択肢なし');
+   }else if(p==='fulou'&&m.lunban===l&&!g._gang){discard();if(!this.options.length)throw Error('副露後の打牌選択肢なし');}
+   else if(p==='dapai'){
+    if(m.lunban!==l){
+     if(g.allow_hule(l))add('ロン',{hule:'-'},'win');
+     if(m.shan.paishu>0){
+      for(const t of g.get_peng_mianzi(l)||[])add('ポン '+t,{fulou:t},'pon',t);
+      for(const t of g.get_gang_mianzi(l)||[])add('カン '+t,{fulou:t},'kan',t);
+      if(l===(m.lunban+1)%4)for(const t of g.get_chi_mianzi(l)||[])add('チー '+t,{fulou:t},'chi',t);
+     }
+    }
+    if(this.options.length)add('パス',{},'pass');
+   }else if(p==='gang'&&m.lunban!==l){
+    const concealed=/^[mpsz]\d{4}$/.test(g._gang);
+    const legal=concealed?g._rule.ltKokushiAnkan&&g._neng_rong[l]&&E.kokushi(m.shoupai[l],g._gang):g.allow_hule(l);
+    if(legal){add('ロン（搶槓）',{hule:'-'},'win');add('パス',{},'pass');}
+   }
+   if(!this.options.length&&this.pending)this.respond({});
+   if(this.options.length&&!this.pending)throw Error('操作待ちの応答なし');
+   D.checkModel(m,this.s.origin);
+  }
+  respond(reply){const cb=this.pending;if(!cb)throw Error('応答待ちではありません');this.pending=null;cb(reply);}
+  advance(serial,index){
+   if(this.invalid||this.final)throw Error('対局は終了しています');
+   if(serial!==this.serial)throw Error('古い操作です');
+   if(this.options.length){if(!Number.isInteger(index)||!this.options[index])throw Error('不正な選択です');}
+   else if(index!==null)throw Error('自動進行中です');
+   const action=this.seed===undefined?null:{serial,phase:this.g._status,reply:index===null?null:JSON.parse(JSON.stringify(this.options[index].reply))};
+   this.guard(()=>{
+    if(this.g._status==='tenpai'){
+     const before=this.g.ltTenpai.cursor;
+     this.g.stepTenpai(this.options.length?this.options[index].reply.declare:undefined);
+     if(this.g.ltTenpai.cursor!==before+1)throw Error('聴牌宣言進行停止');
+     this.prepare();return;
+    }
+    if(this.options.length)this.respond(this.options[index].reply);
+    if(this.g._reply.filter(Boolean).length!==4)throw Error('応答不足');
+    const before={phase:this.g._status,events:this.g.events};this.g.next();
+    D.checkProgress(before,{phase:this.g._status,events:this.g.events});this.prepare();
+   });const next=this.state();if(action)this.trace.push({...action,after:signature(next)});return next;
+  }
+  state(){
+   const g=this.g,m=g.model,seat=m.player_id.indexOf(this.id),h=m.shoupai[seat];
+   const hand=h?tiles(h):[];
+   const events=g._paipu?.log?.at(-1)||[];
+   const result=['hule','pingju'].includes(g._status)?events.at(-1):null;
+   return {serial:this.serial,phase:g._status,seat,round:m.jushu+1,wind:m.zhuangfeng,honba:m.changbang,kyotaku:m.lizhibang,remaining:m.shan?.paishu??null,dora:m.shan?.baopai||[],turn:g._status==='tenpai'?g.ltTenpai.cursor:m.lunban,
+    tenpaiSeat:g._status==='tenpai'?g.ltTenpai.cursor:null,tenpaiDeclarations:(g.ltTenpai?.public||[]).map(x=>({...x})),
+    players:m.player_id.map((id,l)=>({id,name:m.player[id],score:m.defen[id],river:[...(m.he[l]?._pai||[])],melds:[...(m.shoupai[l]?._fulou||[])],riichi:!!m.shoupai[l]?.lizhi,count:m.shoupai[l]?tiles(m.shoupai[l]).length:0})),
+    hand,draw:h?._zimo?.length===2?h._zimo:null,
+    last:publicEvent(events.at(-1)),result:result?JSON.parse(JSON.stringify(result)):null,
+    choices:this.options.map(({label,kind,tile},index)=>({index,label,kind,tile})),
+    final:this.final?{scores:[...this.final.defen],rank:[...this.final.rank],point:[...this.final.point]}:null};
+  }
+  record(){if(!this.final)throw Error('完了対局のみ牌譜を出力できます');return this.final;}
+ };
+}
+function tiles(h){const out=[];for(const s of ['m','p','s','z']){const a=h._bingpai[s];for(let n=1;n<=(s==='z'?7:9);n++){if(s!=='z'&&n===5)for(let i=0;i<a[0];i++)out.push(s+'0');for(let i=0;i<a[n]-(s!=='z'&&n===5?a[0]:0);i++)out.push(s+n);}}return out;}
+function publicEvent(e){if(!e)return null;for(const k of ['dapai','fulou','gang','kaigang'])if(e[k])return {[k]:{...e[k]}};if(e.zimo||e.gangzimo){const k=e.zimo?'zimo':'gangzimo';return {[k]:{l:e[k].l}};}return null;}
+module.exports={createFreeplay,tiles,publicEvent};
+
+}
+};
+

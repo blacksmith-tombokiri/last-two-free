@@ -1,0 +1,45 @@
+'./strategy': function(module,exports,require){
+'use strict';
+// Pure public-information calculations. No opponent concealed tiles, wall, or future draws.
+module.exports=function createStrategy(R){
+ const levels=['below_mangan','mangan','haneman','baiman','sanbaiman','yakuman','above_single_yakuman'];
+ const labels=['満貫未満','満貫','跳満','倍満','三倍満','役満','単一役満超'];
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const round100=x=>Math.ceil(x/100)*100;
+ const rankOf=(s,ids,scores)=>{const byid=[0,0,0,0];ids.forEach((id,i)=>byid[id]=scores[i]);return ids.map(id=>R.settle(s,byid,0).rank[id]);};
+ function context(input,seat,now={},series=null){
+  const s=R.normalize(input);const wind=now.wind??1,round=now.round??s.round,honba=now.honba??s.honba,kyotaku=now.kyotaku??s.kyotaku,scores=[...(now.scores??s.scores)];
+  if(!Number.isInteger(seat)||seat<0||seat>3||!Number.isInteger(wind)||wind<1||wind>2||(wind===2&&s.rule==='m-league')||!Number.isInteger(round)||round<1||round>4||!Number.isInteger(honba)||honba<0||!Number.isInteger(kyotaku)||kyotaku<0||scores.length!==4||scores.some(x=>!Number.isSafeInteger(x)||x%100!==0)||sum(scores)+kyotaku*1000!==s.origin*4)throw Error('条件戦コンテキスト不正');
+  const ids=scores.map((_,l)=>(s.qijia+round-1+l)%4),ranks=rankOf(s,ids,scores);
+  let match=null;if(series!==null){const {game,totalGames=4,cumulative}=series;if(!Number.isInteger(game)||game<1||!Number.isInteger(totalGames)||totalGames<game||!Array.isArray(cumulative)||cumulative.length!==4||cumulative.some(x=>!Number.isFinite(x)))throw Error('シリーズ情報不正');match={game,totalGames,remainingGames:totalGames-game,cumulative:[...cumulative]};}
+  return {schema:'lt-strategy-context-v1',scenario:s,seat,id:ids[seat],wind,round,honba,kyotaku,scores,ids,ranks,rank:ranks[seat],ownDealer:seat===0,scheduledDealerAhead:seat>0&&round-1+seat<=3,series:match};
+ }
+ function payment(c,winner,discarder,base){
+  if(!Number.isInteger(winner)||winner<0||winner>3||discarder!==null&&(!Number.isInteger(discarder)||discarder<0||discarder>3||discarder===winner)||!Number.isSafeInteger(base)||base<=0)throw Error('和了条件不正');
+  const f=[0,0,0,0];if(discarder!==null){f[discarder]=-(round100(base*(winner===0?6:4))+300*c.honba);}else for(let l=0;l<4;l++)if(l!==winner)f[l]=-(round100(base*(winner===0||l===0?2:1))+100*c.honba);
+  f[winner]=-sum(f)+1000*c.kyotaku;return f;
+ }
+ function projection(c,f,renchan,remainingKyotaku,abortive=false){
+  if(!Array.isArray(f)||f.length!==4||f.some(x=>!Number.isSafeInteger(x)||x%100)||!Number.isInteger(remainingKyotaku)||remainingKyotaku<0||sum(f)+(remainingKyotaku-c.kyotaku)*1000!==0)throw Error('精算投影の収支不正');
+  const scores=c.scores.map((x,i)=>x+f[i]),defen=[0,0,0,0];c.ids.forEach((id,l)=>defen[id]=scores[l]);const terminal=R.shouldEnd(c.scenario,{zhuangfeng:c.wind,jushu:c.round-1,qijia:c.scenario.qijia,player_id:c.ids,defen},renchan,abortive);
+  const ranks=rankOf(c.scenario,c.ids,scores),result=terminal?R.settle(c.scenario,defen,remainingKyotaku):null,rank=ranks[c.seat],strictTop=scores.every((x,l)=>l===c.seat||scores[c.seat]>x),terminalPoints=result?Number(result.point[c.id]):null;
+  const total=result&&c.series?c.series.cumulative.map((v,id)=>Math.round((v+Number(result.point[id]))*10)/10):null;
+  return {payment:f.slice(),scores,ranks,rank,strictTop,topCredit:rank===1?1/ranks.filter(x=>x===1).length:0,terminal,renchan,remainingKyotaku,terminalPoints,terminalScore:result?result.defen[c.id]:null,seriesTotals:total,seriesRank:total?1+total.filter(x=>x>total[c.id]).length:null,seriesFinal:!!(total&&c.series.remainingGames===0),next:terminal?null:{wind:c.wind+(!renchan&&c.round===4?1:0),round:renchan?c.round:c.round%4+1}};
+ }
+ function win(c,winner,discarder,base){return projection(c,payment(c,winner,discarder,base),winner===0,0);}
+ function draw(c,mask){if(!Array.isArray(mask)||mask.length!==4||mask.some(x=>typeof x!=='boolean'))throw Error('宣言マスク不正');const n=mask.filter(Boolean).length,f=mask.map(x=>n===0||n===4?0:x?3000/n:-3000/(4-n));return projection(c,f,mask[0],c.kyotaku);}
+ function declarationBranches(c,previous,ownRiichi=false,ownTenpai=true){if(!Array.isArray(previous)||previous.length!==c.seat||previous.some(x=>typeof x!=='boolean')||ownRiichi&&!ownTenpai)throw Error('先行宣言情報不正');if(c.scenario.rule!=='m-league')throw Error('Mリーグ専用');const a=[];for(const own of ownRiichi?[true]:ownTenpai?[true,false]:[false]){const outcomes=[];for(let mask=0;mask<1<<(3-c.seat);mask++){const flags=[...previous,own,...Array.from({length:3-c.seat},(_,i)=>!!(mask&(1<<i)))];outcomes.push({flags,...draw(c,flags)});}a.push({declare:own,outcomes});}return a;}
+ function baseTable(rule,tsumo){const map=new Map(),put=(base,name,level)=>{if(!map.has(base))map.set(base,{base,name,level});};for(let han=1;han<=4;han++)for(const fu of [20,25,30,40,50,60,70,80,90,100,110]){if(fu===20&&(!tsumo||han<2)||fu===25&&han<(tsumo?3:2))continue;let b=fu*2**(han+2);if(b>=2000||rule==='m-league'&&b===1920)continue;put(b,`${han}翻${fu}符`,levels[0]);}for(const [b,n,i] of [[2000,'満貫',1],[3000,'跳満',2],[4000,'倍満',3],[6000,'三倍満',4],[8000,'役満',5]])put(b,n,levels[i]);return [...map.values()].sort((a,b)=>a.base-b.base);}
+ function requirements(c){const result=[];for(const discarder of [null,...[0,1,2,3].filter(l=>l!==c.seat)]){const entries=baseTable(c.scenario.rule,discarder===null).map(t=>({...t,...win(c,c.seat,discarder,t.base)}));const compact=e=>e?{base:e.base,name:e.name,level:e.level,receipt:e.payment[c.seat],handPoints:e.payment[c.seat]-c.honba*300-c.kyotaku*1000,rank:e.rank,strictTop:e.strictTop,terminal:e.terminal,scores:e.scores}:null;const find=fn=>compact(entries.find(fn));result.push({discarder,method:discarder===null?'tsumo':'ron',targetRanks:[1,2,3,4].map(rank=>({rank,minimum:find(e=>e.rank<=rank),terminalMinimum:find(e=>e.rank<=rank&&e.terminal)})),strictTop:find(e=>e.strictTop),terminalStrictTop:find(e=>e.strictTop&&e.terminal)});}return result;}
+ // Classification is single-hand strict point lead by tsumo, not terminal feasibility.
+ function difficulty(c){const maxBelow=c.scenario.rule==='m-league'?1760:1920;const bs=[maxBelow,2000,3000,4000,6000,8000];const k=bs.findIndex(b=>{const f=payment(c,c.seat,null,b),v=c.scores.map((x,i)=>x+f[i]);return v.every((x,i)=>i===c.seat||v[c.seat]>x);});return levels[k<0?6:k];}
+ function analyze(c){return {context:c,difficulty:difficulty(c),routes:requirements(c),modeCandidates:c.rank===1?['protect_top','secure_top','continue']:['take_top','improve_rank','recover_score','continue_or_defend'],note:'必要打点は単独和了の理論条件。役・手牌・残り牌・同時和了・パオ・実現確率は未評価。終局と暫定順位を区別。'};}
+ function outcome(c,p){const rk=p.rank[c.id],n=p.rank.filter(x=>x===1).length;return {rank:rk,top:rk===1?1:0,topShare:rk===1?1/n:0,improved:rk<c.rank?1:0,rankGain:c.rank-rk,scoreDelta:p.defen[c.id]-c.scores[c.seat],point:Number(p.point[c.id])};}
+ function pairedSummary(pairs){const keys=['top','topShare','improved','rankGain','scoreDelta','point','rank'];const groups={};const failures=[];let valid=0;function add(key,a,b){const g=groups[key]??={n:0,baseline:Object.fromEntries(keys.map(k=>[k,0])),candidate:Object.fromEntries(keys.map(k=>[k,0])),delta:Object.fromEntries(keys.map(k=>[k,0])),topWins:0,topLosses:0};g.n++;for(const k of keys){g.baseline[k]+=a[k];g.candidate[k]+=b[k];g.delta[k]+=b[k]-a[k];}g.topWins+=+(b.top>a.top);g.topLosses+=+(b.top<a.top);}
+  const seen=new Set();for(const p of pairs){if(seen.has(p.caseId))throw Error('比較ケース重複');seen.add(p.caseId);if(p.status!=='pass'){failures.push({caseId:p.caseId,error:p.error});continue;}valid++;const c=p.context;for(const k of ['overall',`rank/${c.rank}`,`difficulty/${difficulty(c)}`,`rank/${c.rank}/difficulty/${difficulty(c)}`,`${c.scenario.rule}/${c.scenario.origin}/S${c.round}/${c.ownDealer?'dealer':'child'}`])add(k,p.baseline,p.candidate);}
+  for(const g of Object.values(groups))for(const side of ['baseline','candidate','delta'])for(const k of keys)g[side][k]/=g.n;return {planned:pairs.length,valid,failures,groups};}
+ return {levels,labels,context,payment,projection,win,draw,declarationBranches,requirements,difficulty,analyze,outcome,pairedSummary,baseTable};
+};
+
+},
