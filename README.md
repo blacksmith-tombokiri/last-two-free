@@ -34,3 +34,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-08.2 規約候補・権利報告
 `docs/RELEASE_TERMS_AND_REPORTING.md` と `docs/PROVIDER_REVIEW_PA082.md` を参照。非公開窓口メールは未設定。旧軽量化候補は規約変更後に再生成する。公開保留。
+
+## PA-09 公開後の更新・候補管理
+`docs/PUBLIC_RELEASE_INFRASTRUCTURE.md`。`python scripts/prepare-release.py prepare rc-0-10-12` で隔離ビルド・復元監査・版別保管、`python scripts/prepare-release.py verify rc-0-10-12` で保管候補の整合性確認。公開承認・デプロイは別。生成HTMLと原音はGitに登録しない。
