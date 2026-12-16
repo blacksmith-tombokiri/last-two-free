@@ -1,0 +1,2 @@
+* -text
+# Preserve original source bytes on Windows; binary assets are not line-ending converted.

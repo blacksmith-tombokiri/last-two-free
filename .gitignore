@@ -1,0 +1,13 @@
+/dist/
+/.test-results/
+/benchmark-output/
+/tests/results/
+__pycache__/
+*.pyc
+.venv/
+*.zip
+.env
+.env.*
+# Private local asset overlay; distribution clearance pending.
+/src/assets/
+/.research/
