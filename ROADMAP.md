@@ -18,6 +18,12 @@
 | 0.10.11 / PA-08.8 | AUDIO MIX SAFETY | 共通音量予算・実HTML音量制御合格、実機・公開承認待ち |
 | 0.10.11 / PA-08.10 | AUDIO LICENSE FINAL CLEARANCE | 音源12件のゲーム内利用を運営者承認、原音非公開、公式原本未照合、最終公開別 |
 | 0.10.11 / PA-08.11 | FINAL RELEASE CANDIDATE | 規約1.0・8.505MB・Chromium回帰合格、実ブラウザ・公開承認待ち |
+| 0.10.11 / PA-09.1-2 | RELEASE INFRASTRUCTURE | 保守性監査・候補管理main統合済み |
+| 0.10.11 / PA-09.3 | GITHUB PAGES HOSTING DESIGN | GitHub Pages・PostHog採用、配信未設定 |
+| 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | ローカル合格、実配信試験待ち |
+| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL確定、既存repoのgh-pages設定待ち |
+| 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
+| 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |
@@ -26,3 +32,5 @@
 | 0.11.0 | SYSTEM POLISH | 必須ゲート確認 |
 | 0.12以降 | PLAY EXPERIENCE / DRAMATIC / REPLAYABILITY / PRODUCT PACKAGE | 計画 |
 SP-10（素材利用許諾）は公開前必須。今版は容量削減のうち開発資産整理のみ。素材圧縮・Pages公開・実機検証は次工程。版番号は提案。
+
+将来構想：LAST-TWO PRO（有料版）はZIP販売。FREEとの共通コアは方針案。PRO専用ソース・販売用ZIPは公開FREE repoに登録しない。販売チャネル・素材許諾・配布設計は別途。
