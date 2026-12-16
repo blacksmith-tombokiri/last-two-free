@@ -4,6 +4,7 @@
 | 0.10.10 | CPU正式統合・監査 | 完了 |
 | 0.10.11 | GITHUB MIGRATION FOUNDATION | main登録済・source CI合格 |
 | 0.10.11 / PA-02.1 | PUBLIC / PRIVATE ASSET MANAGEMENT | 分類・分離・復元・検証、公開未承認 |
+| 0.10.11 / PA-03.1 | AUDIO LICENSE CLEARANCE | 規約・個別判定・公開条件整理、公開保留 |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |

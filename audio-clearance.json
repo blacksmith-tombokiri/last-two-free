@@ -1,0 +1,273 @@
+{
+  "version": "PA-03.1",
+  "reviewed_on": "2026-12-16",
+  "status": "BLOCKED",
+  "scope": "Game use only; no legal warranty or provider-specific approval. No audio uploaded.",
+  "providers": {
+    "MusMus": {
+      "terms": [
+        "https://musmus.main.jp/info.html",
+        "https://musmus.main.jp/faq.html"
+      ],
+      "game": "conditional",
+      "raw": "hold",
+      "requirements": [
+        "credit_musmus",
+        "no_standalone_distribution",
+        "official_source",
+        "ordinary_audio_processing_only"
+      ]
+    },
+    "OpenTracks": {
+      "terms": [
+        "https://opentracks.com/help/articles/license/",
+        "https://opentracks.com/help/articles/game_trpg/",
+        "https://opentracks.com/news/detail/20",
+        "https://opentracks.com/news/detail/15"
+      ],
+      "game": "conditional",
+      "raw": "hold",
+      "requirements": [
+        "official_source",
+        "document_browser_protection_limits",
+        "ban_extraction_and_external_use",
+        "request_terms_compliance",
+        "respond_to_violations",
+        "no_standalone_distribution",
+        "credit_title_author_project_policy"
+      ]
+    },
+    "SoundEffectLab": {
+      "terms": [
+        "https://soundeffect-lab.info/agreement/",
+        "https://soundeffect-lab.info/faq/"
+      ],
+      "game": "allowed_subject_to_terms",
+      "raw": "hold_project_policy",
+      "requirements": [
+        "official_source",
+        "game_not_sound_collection",
+        "reasonable_concealment",
+        "no_standalone_distribution",
+        "credit_project_policy"
+      ]
+    },
+    "Tsta": {
+      "terms": [
+        "https://tnosite.com/agreement/",
+        "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/"
+      ],
+      "game": "allowed_subject_to_terms",
+      "raw": "hold",
+      "requirements": [
+        "verify_individual_source",
+        "no_material_site_registration_or_standalone_sale",
+        "no_false_authorship",
+        "credit_project_policy"
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "path": "src/assets/sound/rotation/opening.ogg",
+      "provider": "MusMus",
+      "title": "The entrance of Queen of fate",
+      "author": "watson",
+      "url": "https://musmus.main.jp/bgm_15.html",
+      "evidence": "user_and_metadata",
+      "use": "opening/menu/finished",
+      "sha256": "6173e287585c66f2e483641f86b6061fa192df8a05c6ad6f901164b17731c0e4",
+      "bytes": 1322582,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/musmus-051.ogg",
+      "provider": "MusMus",
+      "title": "予兆",
+      "author": "watson",
+      "url": "https://musmus.main.jp/bgm_15.html",
+      "evidence": "metadata",
+      "use": "RM match playlist",
+      "sha256": "971a119448089fbe5eeb666b99ac90c5a7e014284bcbee97a0e243d7db8a1056",
+      "bytes": 1479089,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/katana.mp3",
+      "provider": "OpenTracks",
+      "title": "KATANA",
+      "author": "shimtone",
+      "url": "https://opentracks.com/bgm/detail/11143",
+      "evidence": "user_and_catalog",
+      "use": "RM match playlist",
+      "sha256": "849d4e171ba9e3267a55b25a8b13abe922ac7eedfc10157eb1b7817ed80db540",
+      "bytes": 3172626,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/routine.mp3",
+      "provider": "OpenTracks",
+      "title": "Routine",
+      "author": "gooset",
+      "url": "https://opentracks.com/bgm/detail/17689",
+      "evidence": "user_and_catalog",
+      "use": "RM match playlist",
+      "sha256": "407b8c5c2c08427867971f3856617103854826f04a83d3956e58e6762b247fb9",
+      "bytes": 2705051,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/final.mp3",
+      "provider": "OpenTracks",
+      "title": "合戦の時",
+      "author": "shimtone",
+      "url": "https://opentracks.com/bgm/detail/12430",
+      "evidence": "user_and_catalog",
+      "use": "RM match playlist",
+      "sha256": "855e1ece2796bd184d850bc3498bb8a260fd671a2560b15557c2249bc8dd2b21",
+      "bytes": 2256251,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/drumroll.mp3",
+      "provider": "SoundEffectLab",
+      "title": "ティンパニロール",
+      "author": "効果音ラボ",
+      "url": "https://soundeffect-lab.info/sound/anime/",
+      "evidence": "user_confirmed_title",
+      "use": "ura drama",
+      "sha256": "bee2c37ea80f604e17c3541c37a221a9b2df04e546f79f001539d6d61af4d163",
+      "bytes": 146075,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/rotation/cymbal.mp3",
+      "provider": "SoundEffectLab",
+      "title": "ロールの閉め",
+      "author": "効果音ラボ",
+      "url": "https://soundeffect-lab.info/sound/anime/",
+      "evidence": "user_confirmed_title",
+      "use": "ura drama",
+      "sha256": "e85fbc28a05ac56002dae02a3e504f6ec4e8e225033d68dccbf67a042b4f3758",
+      "bytes": 108459,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "conditional_pending_implementation",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/draw.ogg",
+      "provider": "Tsta",
+      "title": null,
+      "author": "Tスタ",
+      "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+      "evidence": "user_confirmed_collection",
+      "use": "draw",
+      "sha256": "d8f3b7219961aea8434e72503156e823c4fd822615d18da0e71de4af93de705a",
+      "bytes": 26966,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "hold_provenance",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/discard.ogg",
+      "provider": "Tsta",
+      "title": null,
+      "author": "Tスタ",
+      "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+      "evidence": "user_confirmed_collection",
+      "use": "discard",
+      "sha256": "b2d2779d02e85f795a6e6fb793547c2e260bf6a31940681bab5725638b010772",
+      "bytes": 18460,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "hold_provenance",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/riichi.ogg",
+      "provider": "Tsta",
+      "title": null,
+      "author": "Tスタ",
+      "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+      "evidence": "user_confirmed_collection",
+      "use": "riichi discard",
+      "sha256": "ea05a13691ccae9a633584963e68d2ebb7de0531b4fcb0d29424ab0efccaa9fa",
+      "bytes": 18257,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "hold_provenance",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/call.ogg",
+      "provider": "Tsta",
+      "title": null,
+      "author": "Tスタ",
+      "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+      "evidence": "user_confirmed_collection",
+      "use": "call",
+      "sha256": "df2bff8e6d7842ee17de1f55370252fac1ec05b405af304dd77b025bd13bc10d",
+      "bytes": 62518,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "hold_provenance",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    },
+    {
+      "path": "src/assets/sound/win.ogg",
+      "provider": "Tsta",
+      "title": null,
+      "author": null,
+      "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+      "evidence": "conflicting_legacy_credit",
+      "use": "win",
+      "sha256": "1620616bba5cd930a280a33d456bf16aad0496c42761d7661a8cb6d56249a39e",
+      "bytes": 51775,
+      "upstream_binary_verified": false,
+      "storage": "private",
+      "release_status": "hold_provenance",
+      "raw_publication": "hold",
+      "artifact_publication": false
+    }
+  ],
+  "release_requirements": [
+    "PA-04 credits and terms including affirmative compliance request and operational report response",
+    "PA-05 public artifact-only build; no raw audio or downloadable sound collection",
+    "Resolve five Tsta file-level identifications, especially legacy win credit discrepancy, or replace with cleared files",
+    "Verify official original evidence or document user-provided provenance with approval; recheck provider rules before release",
+    "PA-06 permitted non-AI compression and listen/loop/timing checks; derivative hashes trace to originals",
+    "PA-08 verify actual artifact and no raw private assets in public source or release",
+    "Explicit owner approval of publication"
+  ]
+}

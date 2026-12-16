@@ -34,3 +34,6 @@ python scripts/build-offline.py --verify-baseline
 欠落、未知ファイル、分類重複、改変、音源の公開分類、symlinkを拒否。既存の異なる素材を上書きしない。`check-tracked` はGit index内の禁止パス・音声拡張子・既知の制限付き素材の同一ハッシュを検査する。CIでも実行する。公開素材が未登録でもソースCIは動く。全44素材の存在確認は `check-public` を使用。これは任意の転載・別形式・埋め込み・過去Git履歴の完全な検出や公開権限の保証ではない。
 
 PA-02では公開用HTML生成・Pages設定・公開Releaseを実施しない。既存 `build-offline.py` の出力は全音源を含むローカル用であり公開不可。素材の登録・配布は別途承認。PA-04/05で公開ビルドとクレジット／規約、PA-08で公開ゲートを実装する。
+
+## PA-03
+`audio-clearance.json` と `docs/AUDIO_LICENSE_CLEARANCE.md` を参照。全12音源をprivateのまま保持。`python scripts/check-audio-clearance.py` は台帳整合と公開保留を検証する。公開用成果物の許諾判定ではない。
