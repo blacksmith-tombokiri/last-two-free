@@ -1,0 +1,17 @@
+{
+  "version": "PA-02.1",
+  "inventory": "asset-inventory.json",
+  "public_root": "assets/public",
+  "private_root": "assets/private",
+  "working_root": "src/assets",
+  "publication": "BLOCKED: PA-04/PA-05 and explicit release approval required",
+  "groups": [
+    {"prefix":"tiles/","count":40,"storage":"public","provider":"FluffyStuff","license":"CC0-1.0","url":"https://github.com/FluffyStuff/riichi-mahjong-tiles","evidence":"39 upstream blob matches; back.svg three color substitutions; PA-01"},
+    {"prefix":"fonts/","count":3,"storage":"public","provider":"Morisawa / BIZ UDPGothic Project Authors","license":"OFL-1.1","url":"https://github.com/googlefonts/morisawa-biz-ud-gothic/blob/main/OFL.txt","evidence":"Embedded font names and OFL; retain LICENSE.txt; upstream binary identity unverified"},
+    {"paths":["images/fabric.jpg"],"count":1,"storage":"public","provider":"ambientCG","license":"CC0-1.0","url":"https://ambientcg.com/view?id=Fabric081A","evidence":"User confirmed source; original binary not compared"},
+    {"paths":["sound/rotation/opening.ogg","sound/rotation/musmus-051.ogg"],"count":2,"storage":"private","provider":"MusMus","license":"provider terms","url":"https://musmus.main.jp/bgm_15.html","terms":"https://musmus.main.jp/info.html","titles":["The entrance of Queen of fate","予兆"],"evidence":"Metadata and source confirmation; game credit required; standalone redistribution held"},
+    {"paths":["sound/rotation/katana.mp3","sound/rotation/routine.mp3","sound/rotation/final.mp3"],"count":3,"storage":"private","provider":"OpenTracks","license":"provider terms","urls":["https://opentracks.com/bgm/detail/11143","https://opentracks.com/bgm/detail/17689","https://opentracks.com/bgm/detail/12430"],"titles":["KATANA / shimtone","Routine / gooset","合戦の時 / shimtone"],"evidence":"User confirmed sources; game embedding conditions pending; raw redistribution held"},
+    {"paths":["sound/rotation/drumroll.mp3","sound/rotation/cymbal.mp3"],"count":2,"storage":"private","provider":"効果音ラボ","license":"provider terms","url":"https://soundeffect-lab.info/sound/anime/","terms":"https://soundeffect-lab.info/agreement/","titles":["ティンパニロール","ロールの閉め"],"evidence":"User confirmed titles; official binary not compared; keep private pending embedding review"},
+    {"paths":["sound/draw.ogg","sound/discard.ogg","sound/riichi.ogg","sound/call.ogg","sound/win.ogg"],"count":5,"storage":"private","provider":"Tスタ","license":"provider terms","url":"https://tnosite.com/board-game_casino_mahjong_sound-effects-2/","terms":"https://tnosite.com/agreement/","evidence":"User confirmed source collection; individual titles and original binary comparison pending"}
+  ]
+}

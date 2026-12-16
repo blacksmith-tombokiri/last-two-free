@@ -8,6 +8,9 @@ RM第1〜3戦 condition-v16、第4戦 rotation-v3.5（ROTATION CPU v3）。ゲ�
 3. ASSETS ZIPを同じディレクトリへ展開（`src/assets/`）。`python scripts/check-assets.py` で照合し `python scripts/build-offline.py` → `dist/LAST-TWO-v0.10.11-offline.html`。
 4. `python -m pip install -r tests/requirements.txt`、`python -m playwright install chromium`。`python scripts/run-regression.py`（スモーク）、`python scripts/run-regression.py --full`（通常64対局・RM代表6シリーズ等の現行回帰）。ログは `.test-results/`。必要なら環境変数 `CHROMIUM_PATH` でChromium指定。
 
+## PA-02 素材管理
+`docs/ASSET_MANAGEMENT.md` を参照。公開候補44素材、制限付き音源12素材を分離。旧overlayから `python scripts/manage-assets.py split-legacy`、分離素材から `python scripts/manage-assets.py stage`。公開版生成は未実装。
+
 ## GitHub
 `docs/GITHUB_SETUP.md` を参照。生成HTML・研究結果・個人セーブ・素材は通常Git管理外。ソースCIはpush/PRで自動実行。素材付き全回帰はローカルで実行するか、許諾確認後に非公開リポジトリで素材を用意して手動実行。素材の供給は未設定。Pages公開・Release配布は再配布許諾確認後の別工程。
 

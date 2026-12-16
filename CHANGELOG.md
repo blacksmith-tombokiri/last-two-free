@@ -1,4 +1,7 @@
 # Changelog
+## 0.10.11 / PA-02.1 — PUBLIC / PRIVATE ASSET MANAGEMENT
+- 56素材の分類・出典台帳、分離・復元CLI、Git index検査を追加。公開候補44・制限付き音源12。
+- ゲーム版数、既存素材ハッシュ、CPU・ゲームソース・ビルド結果は維持。公開版ビルド・配布は後工程。
 ## 0.10.11 — GITHUB MIGRATION FOUNDATION
 - 0.10.10の全ゲームソース・素材を維持。製品版数のみmanifestで更新。
 - CORE / ASSETS / RESEARCH / RELEASEを分離。生成物・研究結果を通常のGit管理外に。
