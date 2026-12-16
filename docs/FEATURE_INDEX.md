@@ -29,3 +29,6 @@
 
 ## PA-06 音源軽量化
 `scripts/optimize-audio.py` / `scripts/test-audio-optimization.py` / `docs/AUDIO_OPTIMIZATION.md`。ローカル候補専用。
+
+## PA-07 画像・フォント軽量化
+`scripts/optimize-visual.py` / `scripts/test-visual-optimization.py` / `scripts/test-visual-candidate.py` / `docs/VISUAL_ASSET_OPTIMIZATION.md`。ローカル候補専用。
