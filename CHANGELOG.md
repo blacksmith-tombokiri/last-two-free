@@ -30,3 +30,8 @@
 - 4条件の固定v3.5再現fixtureを旧実測から抽出。元の研究記録を保管。
 ## 0.10.10 — ROTATION CPU v3
 - rotation-v3.5正式採用。旧CPU ID維持。詳細 docs/RELEASE-0.10.10.md。
+
+## PA-08.5 QUALITY FIX & FINAL VALIDATION
+- メール窓口は任意、未設定時の確定予告を削除。設定する場合の承認値・HTML一致を検査する。
+- 規約候補版更新、公開ビルドの回帰試験追加。素材・ゲーム・旧HTMLは変更せず公開BLOCKED維持。
+- 原本復元・軽量候補再生成・実素材の最終検証は残件。

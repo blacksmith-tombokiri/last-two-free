@@ -15,16 +15,16 @@ with sync_playwright() as w:
     page=b.new_page();page.set_default_timeout(12000);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.evaluate("Object.defineProperty(window,'localStorage',{value:{map:{},getItem(k){return this.map[k]??null},setItem(k,v){this.map[k]=String(v)},removeItem(k){delete this.map[k]}}})")
     page.set_content(html,wait_until='domcontentloaded',timeout=30000)
-    page.wait_for_selector('#ltTerms[open]');assert page.locator('#ltPrivateReportBox').is_hidden();assert page.locator('#ltPrivateReportPending').is_visible();assert page.locator('#ltPrivateReportLink').get_attribute('href') is None;assert '出典確認中' not in html and 'ボイス・BGMは未実装' not in html;assert page.locator('#ltAgree').is_disabled();assert not page.evaluate('document.documentElement.dataset.ltTermsStarted')
+    page.wait_for_selector('#ltTerms[open]');assert page.locator('#ltPrivateReportBox').is_hidden();assert page.locator('#ltPrivateReportPending').count()==0;assert page.locator('#ltPrivateReportLink').get_attribute('href') is None;assert '出典確認中' not in html and 'ボイス・BGMは未実装' not in html;assert page.locator('#ltAgree').is_disabled();assert not page.evaluate('document.documentElement.dataset.ltTermsStarted')
     page.keyboard.press('Escape');assert page.locator('#ltTerms').evaluate('(d)=>d.open')
     page.click('#ltDecline');assert not page.evaluate('document.documentElement.dataset.ltTermsStarted')
     page.check('#ltAgreeCheck');page.click('#ltAgree');page.wait_for_selector('html[data-lt-terms-started="1"]');assert page.evaluate('typeof api')=='function'
     page.click('.header-actions [data-lt-terms]');assert page.locator('#ltTerms').evaluate('(d)=>d.open')
     assert 'MIT License' in page.locator('#ltLicenseText').text_content() and 'SIL OPEN FONT LICENSE' in page.locator('#ltLicenseText').text_content()
     assert page.locator('#ltReportLink').get_attribute('href').startswith('https://github.com/blacksmith-tombokiri/last-two-free/issues/new')
-    page.click('#ltTermsClose');assert page.evaluate("localStorage.getItem('last-two.terms.accepted')")=='PA-08.2-draft-1';assert not errors,errors
+    page.click('#ltTermsClose');assert page.evaluate("localStorage.getItem('last-two.terms.accepted')")=='PA-08.5-draft-2';assert not errors,errors
     print('Full HTML: gate, decline, Escape, startup, reopening, notices, report, saved version PASS');page.close()
-    for mode,stored,expected in [('same','PA-08.2-draft-1',True),('old','PA-04-draft-1',False),('blocked',None,False)]:
+    for mode,stored,expected in [('same','PA-08.5-draft-2',True),('old','PA-04-draft-1',False),('blocked',None,False)]:
         p=b.new_page();p.set_default_timeout(6000)
         if mode=='blocked':p.evaluate("Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}})")
         else:p.evaluate('(v)=>Object.defineProperty(window,"localStorage",{value:{getItem(){return v},setItem(){}}})',stored)
@@ -35,5 +35,5 @@ with sync_playwright() as w:
         print(mode,'PASS');p.close()
     # Synthetic address only: validate generated link without sending or opening mail.
     p=b.new_page();p.evaluate("Object.defineProperty(window,'localStorage',{value:{getItem(){return null},setItem(){}}})")
-    p.set_content(fixture.replace("const rightsEmail='';", "const rightsEmail='rights@example.invalid';"));assert p.locator('#ltPrivateReportBox').is_visible();assert p.locator('#ltPrivateReportPending').is_hidden();assert p.locator('#ltPrivateReportLink').get_attribute('href').startswith('mailto:rights@example.invalid?subject=');print('Configured contact fixture PASS (not sent)');p.close()
+    p.set_content(fixture.replace("const rightsEmail='';", "const rightsEmail='rights@example.invalid';"));assert p.locator('#ltPrivateReportBox').is_visible();assert p.locator('#ltPrivateReportPending').count()==0;assert p.locator('#ltPrivateReportLink').get_attribute('href').startswith('mailto:rights@example.invalid?subject=');print('Configured contact fixture PASS (not sent)');p.close()
     b.close()

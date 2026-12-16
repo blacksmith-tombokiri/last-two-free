@@ -13,6 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 APPROVED = 'APPROVED_FOR_GAME_ARTIFACT_ONLY'
+CONTACT_RE = re.compile(r'[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 CHECKS = {'asset_rights', 'audio_rights', 'terms_and_reporting', 'browser_regression', 'pa08_artifact_review'}
 
 
@@ -47,9 +48,12 @@ def blockers(config, policy, audit, inventory):
                 t.get('artifact_publication') is not True or
                 t.get('release_status') != 'approved_for_game_artifact' or not evidence(t.get('approval_evidence'))):
                 result.append('Audio not cleared: ' + t['path'])
-    for key in ('owner', 'evidence', 'terms_version', 'private_contact'):
+    for key in ('owner', 'evidence', 'terms_version'):
         if not evidence(approval.get(key)):
             result.append('Missing approval: ' + key)
+    contact = approval.get('private_contact')
+    if contact is not None and contact != '' and (not isinstance(contact, str) or not CONTACT_RE.fullmatch(contact)):
+        result.append('Invalid optional private contact')
     if 'draft' in str(approval.get('terms_version', '')).lower():
         result.append('Draft terms cannot be released')
     if not re.fullmatch(r'[0-9a-f]{64}', str(approval.get('artifact_sha256'))):
@@ -120,9 +124,16 @@ def verify_public(data, approval):
     for marker in ('PA-04-draft', '公開前確認版', '出典確認中', '非公開連絡先と対応体制は公開前に確定'):
         if marker.encode() in data:
             raise ValueError('Unresolved preview marker: ' + marker)
-    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink', approval['terms_version'], approval['private_contact']):
+    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink', approval['terms_version']):
         if marker.encode() not in data:
             raise ValueError('Missing required release content: ' + marker)
+    # Bind the actual configured UI address to the approved optional contact.
+    contact = approval.get('private_contact')
+    if contact is not None and contact != '' and (not isinstance(contact, str) or not CONTACT_RE.fullmatch(contact)):
+        raise ValueError('Invalid optional private contact')
+    configured = re.findall(rb"const rightsEmail='([^']*)';", data)
+    if configured != [(contact or '').encode('ascii')]:
+        raise ValueError('Optional private contact does not match approved configuration')
 
 
 def write_artifact(root, kind, data):
