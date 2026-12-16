@@ -11,6 +11,7 @@
 | 0.10.11 / PA-07.1 | VISUAL ASSET OPTIMIZATION | 8.49MB候補・原本維持、実機・正式採用未確定 |
 | 0.10.11 / PA-08.1 | PUBLIC RELEASE VALIDATION | 候補整合性・代表5対局合格、公開保留・正式条件未完了 |
 | 0.10.11 / PA-08.2 | TERMS & RIGHTS REPORTING | 規約候補・メール窓口UI、連絡先と正式承認待ち |
+| 0.10.11 / PA-08.3–08.4 | OPTIONAL CONTACT / QUALITY VALIDATION | 8.50MB再生成完了、Chromium代表試験合格、実機・聴感・公開承認残り |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |

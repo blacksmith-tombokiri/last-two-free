@@ -39,3 +39,6 @@ python scripts/build-public.py check
 
 ## PA-08.2 後続
 規約候補と報告運用を `docs/RELEASE_TERMS_AND_REPORTING.md`、再監査・照会状況を `docs/PROVIDER_REVIEW_PA082.md` に記録。旧8.49MB候補の数値は過去の成果物についての実測。規約更新後の成果物を改めて生成・検証する。公開BLOCKED維持。
+
+## PA-08.3 / PA-08.4 後続
+専用メールを任意化し、GitHub Issues報告経路を必須とする。新規約付き8,499,315 bytesの候補を生成・復元照合し、代表5対局と追加のループ・画面サイズ試験に合格。実機・実origin保存・聴感と最大音量・素材条件・正式承認は残る。旧候補の試験と区別する。詳細 `docs/QUALITY_VALIDATION_PA084.md`。

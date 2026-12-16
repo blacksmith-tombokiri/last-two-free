@@ -38,3 +38,6 @@
 
 ## PA-08.2 規約と権利報告
 `src/ui/terms-preview.js` / `scripts/build-terms-preview.py` / `scripts/test-terms-preview.py` / `docs/RELEASE_TERMS_AND_REPORTING.md` / `docs/PROVIDER_REVIEW_PA082.md`。
+
+## PA-08.3 / PA-08.4 報告・品質検証
+`public-build-policy.json` / `scripts/test-quality-candidate.py` / `docs/QUALITY_VALIDATION_PA084.md`。専用メールは任意、実機・聴感・公開承認は別。

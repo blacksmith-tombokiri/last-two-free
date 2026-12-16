@@ -380,14 +380,14 @@
   },
   "pa04_preview": {
     "status": "local_only",
-    "consent_version": "PA-08.2-draft-1",
-    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Bug%20report",
+    "consent_version": "PA-08.3-draft-1",
+    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report",
     "public_issue_privacy_warning": true,
-    "private_contact": "pending",
+    "private_contact": null,
     "release_gate": "BLOCKED",
     "official_binary_verification": "unavailable",
-    "public_issues_scope": "general_bug_reports_only",
-    "private_report_ui": "mailto_implemented_disabled_until_operator_approved_address",
+    "public_issues_scope": "rights_violations_and_general_bug_reports_non_sensitive_only",
+    "private_report_ui": "optional_mailto_hidden_until_operator_approved_address",
     "terms_approval": "pending"
   },
   "pa082_review": {
@@ -399,6 +399,18 @@
     "inquiries_sent": 0,
     "open_tracks_contact_note": "Official contact index says individual use-permission/questions not supported; evaluate under current published terms.",
     "private_report_delivery_test": "pending",
+    "release": "BLOCKED"
+  },
+  "pa083_reporting": {
+    "reviewed_on": "2026-12-16",
+    "owner_decision": "Dedicated email is optional and may be added later as a common app contact.",
+    "required_channel": "public_github_issues",
+    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report",
+    "repository_issues_enabled": true,
+    "actual_issue_submission_test": "pending",
+    "private_email_required": false,
+    "private_email_receipt_test": "not_applicable_until_enabled",
+    "operational_response_review": "pending",
     "release": "BLOCKED"
   }
 }

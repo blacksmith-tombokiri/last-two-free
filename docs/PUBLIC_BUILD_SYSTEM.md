@@ -30,3 +30,6 @@
 
 ## PA-08.1（後続変更）
 publicモードは承認ゲートを通過後、`public-build-policy.json` の `candidate_profile` で選択されたPA-07候補を `scripts/validate-release.py` で復元照合し、承認済みSHA256・規約等を検証する。candidateモードは引き続き旧PA-05ローカル候補。詳細 `docs/PUBLIC_RELEASE_VALIDATION.md`。現状BLOCKED、正式public成功経路は未試験。
+
+## PA-08.3（公開ゲート更新）
+従来の専用非公開連絡先必須条件は撤回。`approval.report_url` は指定されたGitHub Issues報告URLを要求し、`approval.private_contact` はnull可。メール設定時は妥当な形式とHTML内設定の一致を検査。規約・許諾・報告対応・承認済みSHA256等の要件は維持。正式公開保留。
