@@ -15,7 +15,7 @@ spec.loader.exec_module(b)
 
 class PublicBuildTests(unittest.TestCase):
     def setUp(self):
-        self.data = b'ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 contact@example.invalid'
+        self.data = b"ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 const rightsEmail='contact@example.invalid';"
         self.inv = {f'src/assets/sound/{i}.ogg': {'bytes': i + 1, 'sha256': 'a' * 64} for i in range(12)}
         self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
         self.policy = {'publication': b.APPROVED}
@@ -53,7 +53,44 @@ class PublicBuildTests(unittest.TestCase):
         self.assertTrue(self.reasons())
 
     def test_no_contact(self):
-        self.config['approval']['private_contact'] = 'pending'
+        for value in (None, ''):
+            with self.subTest(value=value):
+                self.config['approval']['private_contact'] = value
+                data = self.data.replace(b'contact@example.invalid', b'')
+                self.config['approval']['artifact_sha256'] = b.digest(data)
+                self.assertEqual(self.reasons(), [])
+                b.verify_public(data, self.config['approval'])
+        del self.config['approval']['private_contact']
+        self.assertEqual(self.reasons(), [])
+        b.verify_public(data, self.config['approval'])
+
+    def test_invalid_contact(self):
+        for value in ('pending', 'bad address', 123):
+            with self.subTest(value=value):
+                self.config['approval']['private_contact'] = value
+                self.assertIn('Invalid optional private contact', self.reasons())
+                with self.assertRaises(ValueError):
+                    b.verify_public(self.data, self.config['approval'])
+
+    def test_contact_mismatch(self):
+        for value in (None, 'other@example.invalid'):
+            with self.subTest(value=value):
+                self.config['approval']['private_contact'] = value
+                self.assertEqual(self.reasons(), [])
+                with self.assertRaises(ValueError):
+                    b.verify_public(self.data, self.config['approval'])
+
+    def test_contact_marker_missing_or_duplicate(self):
+        for data in (self.data.replace(b"const rightsEmail='contact@example.invalid';", b'contact@example.invalid'),
+                     self.data + b" const rightsEmail='contact@example.invalid';"):
+            with self.subTest(data=data):
+                self.config['approval']['artifact_sha256'] = b.digest(data)
+                with self.assertRaises(ValueError):
+                    b.verify_public(data, self.config['approval'])
+
+    def test_no_contact_does_not_bypass_audio_hold(self):
+        self.config['approval']['private_contact'] = None
+        self.audit['tracks'][0]['artifact_publication'] = False
         self.assertTrue(self.reasons())
 
     def test_draft_terms(self):
