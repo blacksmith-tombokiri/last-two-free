@@ -124,9 +124,17 @@ def verify_public(data, approval):
     for marker in ('PA-04-draft', '公開前確認版', '出典確認中', '非公開連絡先と対応体制は公開前に確定'):
         if marker.encode() in data:
             raise ValueError('Unresolved preview marker: ' + marker)
-    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink', approval['terms_version']):
+    for marker in ('ltGatedGame', 'ltAgreeCheck', 'ltTermsLicenses', 'ltReportLink'):
         if marker.encode() not in data:
             raise ValueError('Missing required release content: ' + marker)
+    # Match both the saved consent version and the version shown in the dialog.
+    version = approval['terms_version']
+    if not isinstance(version, str) or not re.fullmatch(r'[0-9]+(?:\.[0-9]+)+', version):
+        raise ValueError('Invalid formal terms version')
+    configured_version = re.findall(rb"const version='([^']*)', key='last-two\.terms\.accepted'", data)
+    shown_version = re.findall('規約バージョン：'.encode('utf-8') + rb'([^<]+)</p>', data)
+    if configured_version != [version.encode('ascii')] or shown_version != [version.encode('ascii')]:
+        raise ValueError('Terms version does not match approved configuration')
     # Bind the actual configured UI address to the approved optional contact.
     contact = approval.get('private_contact')
     if contact is not None and contact != '' and (not isinstance(contact, str) or not CONTACT_RE.fullmatch(contact)):
