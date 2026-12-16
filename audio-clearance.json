@@ -1,8 +1,8 @@
 {
-  "version": "PA-03.1",
+  "version": "PA-08.10",
   "reviewed_on": "2026-12-16",
-  "status": "BLOCKED",
-  "scope": "Game use only; no legal warranty or provider-specific approval. No audio uploaded.",
+  "status": "APPROVED_FOR_GAME_ARTIFACT_ONLY",
+  "scope": "Internal operator approval for the embedded LAST-TWO FREE game artifact only, subject to provider terms and separate final release approval. Not individual provider permission or legal warranty. Raw audio held.",
   "providers": {
     "MusMus": {
       "terms": [
@@ -80,15 +80,22 @@
       "bytes": 1322582,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "RM開始前.ogg",
         "sha256": "6173e287585c66f2e483641f86b6061fa192df8a05c6ad6f901164b17731c0e4",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -103,15 +110,22 @@
       "bytes": 1479089,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "第1-3ゲーム.zip / MusMus-BGM-051.ogg",
         "sha256": "971a119448089fbe5eeb666b99ac90c5a7e014284bcbee97a0e243d7db8a1056",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -126,15 +140,22 @@
       "bytes": 3172626,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "第1-3ゲーム.zip / KATANA.mp3",
         "sha256": "849d4e171ba9e3267a55b25a8b13abe922ac7eedfc10157eb1b7817ed80db540",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -149,15 +170,22 @@
       "bytes": 2705051,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "第1-3ゲーム.zip / Routine.mp3",
         "sha256": "407b8c5c2c08427867971f3856617103854826f04a83d3956e58e6762b247fb9",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -172,15 +200,22 @@
       "bytes": 2256251,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "第4戦.mp3",
         "sha256": "855e1ece2796bd184d850bc3498bb8a260fd671a2560b15557c2249bc8dd2b21",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -195,15 +230,22 @@
       "bytes": 146075,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "ドラムロール.mp3",
         "sha256": "bee2c37ea80f604e17c3541c37a221a9b2df04e546f79f001539d6d61af4d163",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -218,15 +260,22 @@
       "bytes": 108459,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "conditional_pending_implementation",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "sha256_match",
         "source": "prior user-supplied file",
         "name": "シンバルクラッシュ.mp3",
         "sha256": "e85fbc28a05ac56002dae02a3e504f6ec4e8e225033d68dccbf67a042b4f3758",
         "checked_on": "2026-12-16"
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-supplied SHA256 match record and catalog/metadata accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_supplied_hash_record",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -241,9 +290,9 @@
       "bytes": 26966,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "hold_provenance",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "unavailable"
       },
@@ -251,6 +300,13 @@
         "date": "2026-12-16",
         "url": "https://tnosite.com/embed/",
         "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-confirmed individual source title and official catalog record accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_declared_source",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -265,9 +321,9 @@
       "bytes": 18460,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "hold_provenance",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "unavailable"
       },
@@ -275,6 +331,13 @@
         "date": "2026-12-16",
         "url": "https://tnosite.com/embed/",
         "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-confirmed individual source title and official catalog record accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_declared_source",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -289,9 +352,9 @@
       "bytes": 18257,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "hold_provenance",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "unavailable"
       },
@@ -299,6 +362,13 @@
         "date": "2026-12-16",
         "url": "https://tnosite.com/embed/",
         "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-confirmed individual source title and official catalog record accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_declared_source",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -313,9 +383,9 @@
       "bytes": 62518,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "hold_provenance",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "unavailable"
       },
@@ -323,6 +393,13 @@
         "date": "2026-12-16",
         "url": "https://tnosite.com/embed/",
         "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-confirmed individual source title and official catalog record accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_declared_source",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     },
     {
@@ -337,9 +414,9 @@
       "bytes": 51775,
       "upstream_binary_verified": false,
       "storage": "private",
-      "release_status": "hold_provenance",
+      "release_status": "approved_for_game_artifact",
       "raw_publication": "hold",
-      "artifact_publication": false,
+      "artifact_publication": true,
       "provided_original_check": {
         "status": "unavailable"
       },
@@ -348,17 +425,24 @@
         "date": "2026-12-16",
         "url": "https://tnosite.com/embed/",
         "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      },
+      "approval_evidence": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。 Existing user-confirmed individual source title and official catalog record accepted as project provenance; official binary identity not verified. Embedded game use only, subject to provider terms and final release gate.",
+      "provenance_review": {
+        "basis": "approved_user_declared_source",
+        "reviewed_on": "2026-12-16",
+        "local_sha256_match": true,
+        "official_binary_verified": false
       }
     }
   ],
   "release_requirements": [
-    "PA-04 credits and terms including affirmative compliance request and operational report response",
-    "PA-05 public artifact-only build; no raw audio or downloadable sound collection",
-    "Verify five Tsta files against official originals or document approved user provenance; legacy win credit noted; individual titles identified",
-    "Verify official original evidence or document user-provided provenance with approval; recheck provider rules before release",
-    "PA-06 permitted non-AI compression and listen/loop/timing checks; derivative hashes trace to originals",
-    "PA-08 verify actual artifact and no raw private assets in public source or release",
-    "Explicit owner approval of publication"
+    "Maintain Terms 1.0 credits, explicit compliance request and actual violation response.",
+    "PA-05 public artifact-only build; no raw audio or downloadable sound collection.",
+    "PA-08.10 alternate project provenance accepted by operator; Tsta individual names and prior win credit retained; official binary verification remains unavailable, not passed.",
+    "Use only copies lawfully acquired under provider terms; investigate contrary provenance evidence, recheck provider rules before release.",
+    "PA-06 permitted non-AI compression and listen/loop/timing checks; derivative hashes trace to originals.",
+    "PA-08 verify actual artifact and no raw private assets in public source or release.",
+    "Explicit separate owner approval of publication."
   ],
   "provider_inquiries": {
     "MusMus": {
@@ -400,5 +484,62 @@
     "open_tracks_contact_note": "Official contact index says individual use-permission/questions not supported; evaluate under current published terms.",
     "private_report_delivery_test": "pending",
     "release": "BLOCKED"
+  },
+  "pa0810_review": {
+    "reviewed_on": "2026-12-16",
+    "operator_decision": "運営者指示（2026-12-16）: 音源利用承認は承認してよい。法律専門家による審査はスキップする。",
+    "legal_specialist_review": "skipped_by_operator",
+    "approval_scope": "game-artifact-only",
+    "owner_public_release_approval": false,
+    "official_binary_verified_count": 0,
+    "local_audio_sha256_match": 12,
+    "inventory_git_blob": "8dc20b4349e62a2cfdcb0b78cc92826ec890d644",
+    "official_binary_retrieval": "Direct HTTPS attempt to Tsta failed with DNS resolution error; official audio bytes unavailable in this review.",
+    "provider_specific_permission_obtained": false,
+    "provenance_basis": "Existing user-supplied file match records for seven tracks; prior user-confirmed individual source titles for five Tsta tracks. Operator accepts these records as alternate project provenance evidence; not independent proof of official download.",
+    "terms_version": "1.0",
+    "terms_source_commit": "6915a0aef84b4f44b37b97296690bf9792466ed2",
+    "raw_distribution": "prohibited",
+    "public_release": "BLOCKED",
+    "provider_rules_review": {
+      "MusMus": {
+        "urls": [
+          "https://musmus.main.jp/info.html",
+          "https://musmus.main.jp/bgm_15.html"
+        ],
+        "finding": "Official site download required; BGM and ordinary processing permitted, credit required, no standalone redistribution."
+      },
+      "OpenTracks": {
+        "urls": [
+          "https://opentracks.com/help/articles/game_trpg/",
+          "https://opentracks.com/help/articles/license/",
+          "https://opentracks.com/news/detail/15",
+          "https://opentracks.com/news/detail/20"
+        ],
+        "finding": "Official search-index excerpts retrieved (direct help page opening unavailable); game embedding exception where extraction protection is difficult requires prohibition, compliance request and appropriate violation response; format and volume adjustment allowed."
+      },
+      "SoundEffectLab": {
+        "urls": [
+          "https://soundeffect-lab.info/agreement/",
+          "https://soundeffect-lab.info/faq/"
+        ],
+        "finding": "Incidental game use allowed, concealment where feasible, not a sound collection or standalone redistribution."
+      },
+      "Tsta": {
+        "urls": [
+          "https://tnosite.com/agreement/",
+          "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
+          "https://tnosite.com/embed/"
+        ],
+        "finding": "Commercial/noncommercial use allowed; no standalone sale, material-site registration or false authorship. Individual names rely on existing catalog and user declaration records."
+      }
+    },
+    "browser_embedding": "Standalone client-side HTML contains Base64 audio; not encryption; extraction cannot be reliably prevented by this architecture. BGM is converted to Opus64; game has no raw-audio download/export feature.",
+    "ongoing_conditions": [
+      "Use only lawfully obtained copies from permitted sources; resolve any contrary evidence or changes before release.",
+      "Keep credits, Terms 1.0 consent and prohibition, no raw audio publication or standalone collection.",
+      "Operator must actually monitor and respond appropriately to discovered violations. No private email currently installed; ability to receive private reports remains limited.",
+      "Recheck terms and verify final artifact, browser regression and final explicit publication approval separately."
+    ]
   }
 }
