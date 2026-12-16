@@ -29,5 +29,7 @@ for t in tracks:
     require(t["storage"] == "private" and t["raw_publication"] == "hold" and t["artifact_publication"] is False, "unapproved publication: " + t["path"])
     require(t["release_status"] in ("hold_provenance", "conditional_pending_implementation"), "invalid pending state")
     require(t["provider"] != "Tsta" or t["release_status"] == "hold_provenance", "Tsta provenance unresolved")
+tsta = {t["path"].rsplit("/", 1)[-1]: t["title"] for t in tracks if t["provider"] == "Tsta"}
+require(tsta == {"draw.ogg":"麻雀牌を一つ倒す音","discard.ogg":"牌を置く・その４","riichi.ogg":"点棒を置く・その１","call.ogg":"麻雀牌の塊を置く音・その２","win.ogg":"麻雀牌を倒す音"}, "Tsta individual titles")
 require(len(audit["release_requirements"]) >= 7, "missing release requirements")
 print("PA-03 audit PASS: 12/12 covered; 12/12 publication blocked; inventory unchanged")
