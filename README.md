@@ -25,3 +25,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-06 音源軽量化
 `docs/AUDIO_OPTIMIZATION.md`。`python scripts/optimize-audio.py --profile opus64` はローカル候補専用。BGM5曲を変換し全SE・原本・既存ビルドを維持。公開保留。
+
+## PA-07 画像・フォント軽量化
+`docs/VISUAL_ASSET_OPTIMIZATION.md`。PA-06候補生成後 `python scripts/optimize-visual.py --profile opus64`。原本と公開ゲートを維持。未収録文字は端末書体にフォールバック。
