@@ -22,3 +22,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-05 公開専用ビルド
 `docs/PUBLIC_BUILD_SYSTEM.md` を参照。`python scripts/build-public.py candidate` はローカル専用、`check` / `public` は現状公開保留で終了コード2。成果物の公開やPagesへのデプロイは行わない。
+
+## PA-06 音源軽量化
+`docs/AUDIO_OPTIMIZATION.md`。`python scripts/optimize-audio.py --profile opus64` はローカル候補専用。BGM5曲を変換し全SE・原本・既存ビルドを維持。公開保留。
