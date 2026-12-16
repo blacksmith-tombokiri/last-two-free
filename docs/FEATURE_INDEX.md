@@ -1,0 +1,22 @@
+# 機能索引（Ver.0.10.11）
+必要な実装と試験だけを開く。
+
+| 機能 | 主な実装 | 検証 |
+|---|---|---|
+| ビルド・起動 | build-manifest.json, scripts/build-offline.py, src/index.template.html, src/ui/bootstrap.js, src/core/init.js | scripts/check-source.py, scripts/check-syntax.py |
+| 麻雀ルール・精算 | src/core/rules.jsfrag, src/core/scoring.jsfrag, src/core/engine-factory.jsfrag | tests/compatibility/match.js, tests/rotation/conditions.js |
+| 通常対局・トレーニング | src/modes/normal.js, src/modes/training.js, src/core/freeplay.jsfrag | scripts/test-compatibility.py |
+| CPU | src/cpu/policy.jsfrag, src/cpu/rotation-policy.jsfrag, src/cpu/rotation-v2.jsfrag, src/cpu/rotation-v31.jsfrag〜rotation-v35.jsfrag | scripts/benchmark/rotation-v35-test.cjs, test-current-v35.cjs（同ディレクトリ） |
+| 研究CPU | src/cpu/rotation-v36*.jsfrag, src/cpu/rotation-v37*.jsfrag | 研究用スクリプト・アーカイブ |
+| RM条件生成・座席 | src/modes/rotation/scenario.js, constants.js | tests/rotation/unit.js, scripts/test-rotation.py |
+| RM全4戦・総合精算 | src/modes/rotation/session.js, match-bridge.js, standings.js | tests/rotation/integration.js, scripts/test-rotation.py |
+| 条件ナビ | src/modes/rotation/conditions.jsfrag, src/ui/rotation/live.js | tests/rotation/conditions.js, scripts/test-rotation-ui.py |
+| RM UI | src/ui/rotation/controller.js, setup.js, live.js, results.js | scripts/test-rotation-ui.py |
+| 保存・コード | src/modes/rotation/save-store.js, scenario-code.js, src/ui/rotation/persistence.js | scripts/test-rotation-persistence.py, scripts/test-rotation-persistence-long.py |
+| 牌譜 | src/replay/codec.js, rotation-adapter.js, viewer.js | scripts/test-rotation-persistence-long.py, 旧HTML明示の互換試験 |
+| 戦績 | src/modes/rotation/career.js, career-store.js, src/ui/rotation/career-view.js | scripts/test-rotation-career.py |
+| 実況 | src/commentary/rotation/, src/ui/rotation/commentary.js | scripts/test-rotation-commentary.py, scripts/test-rotation-commentary2.py |
+| 音響 | src/effects/sound.js, rotation-bgm.js, src/ui/rotation/bgm.js | scripts/test-rotation-bgm.py |
+| 裏ドラ・最終演出 | src/ui/rotation/ura-drama.js, final-presentation.js, src/styles/rotation-final.css | scripts/test-rotation-ura.py, scripts/test-rotation-final.py |
+| OPTIONS・操作 | src/ui/config-options.js, live-controls.js, navigation.js, render.js | scripts/test-compatibility.py |
+| 耐久・診断 | src/diagnostics/, scripts/test-endurance.py, tests/endurance/ | scripts/test-endurance.py lifecycle/regression |

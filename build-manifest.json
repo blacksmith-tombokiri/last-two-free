@@ -1,0 +1,325 @@
+{
+  "source_version": "0.10.11",
+  "foundation_version": "0.10.8.5-foundation-1",
+  "baseline_sha256": "5f7a1d1e4672b6988367f256554c0187eefe9fcc2555ecc247c02f32805e4b76",
+  "output": "dist/LAST-TWO-v0.10.11-offline.html",
+  "template": "src/index.template.html",
+  "css": "src/styles/game.css",
+  "script_parts": [
+    "src/ui/bootstrap.js",
+    "src/core/registry/00-header.jsfrag",
+    "src/cpu/policy.jsfrag",
+    "src/modes/rotation/conditions.jsfrag",
+    "src/cpu/rotation-objective.jsfrag",
+    "src/cpu/rotation-policy.jsfrag",
+    "src/cpu/rotation-v2.jsfrag",
+    "src/cpu/rotation-v31.jsfrag",
+    "src/cpu/rotation-v32.jsfrag",
+    "src/cpu/rotation-v33.jsfrag",
+    "src/cpu/rotation-v34.jsfrag",
+    "src/cpu/rotation-v35.jsfrag",
+    "src/cpu/rotation-v36-stages.jsfrag",
+    "src/cpu/rotation-v36.jsfrag",
+    "src/cpu/rotation-v37-stages.jsfrag",
+    "src/cpu/rotation-v37.jsfrag",
+    "src/core/suite.jsfrag",
+    "src/core/connection.jsfrag",
+    "src/core/strategy.jsfrag",
+    "src/core/diagnostics.jsfrag",
+    "src/core/scoring.jsfrag",
+    "src/core/rules.jsfrag",
+    "src/core/engine-factory.jsfrag",
+    "src/core/freeplay.jsfrag",
+    "src/core/loader.js",
+    "src/modes/normal.js",
+    "src/modes/training.js",
+    "src/modes/rotation/constants.js",
+    "src/modes/rotation/scenario.js",
+    "src/modes/rotation/standings.js",
+    "src/commentary/rotation/final-story.js",
+    "src/commentary/rotation/event-detector.js",
+    "src/commentary/rotation/dictionary/basic.js",
+    "src/commentary/rotation/context-analyzer.js",
+    "src/commentary/rotation/story-memory.js",
+    "src/commentary/rotation/story-analyzer.js",
+    "src/commentary/rotation/dialogue-director.js",
+    "src/commentary/rotation/engine.js",
+    "src/modes/rotation/session.js",
+    "src/modes/rotation/match-bridge.js",
+    "src/modes/rotation/scenario-code.js",
+    "src/modes/rotation/save-store.js",
+    "src/modes/rotation/career.js",
+    "src/modes/rotation/career-store.js",
+    "src/vendor/registry/00-header.jsfrag",
+    "src/vendor/registry/core-lib-board.js.jsfrag",
+    "src/vendor/registry/core-lib-game.js.jsfrag",
+    "src/vendor/registry/core-lib-he.js.jsfrag",
+    "src/vendor/registry/core-lib-hule.js.jsfrag",
+    "src/vendor/registry/core-lib-index.js.jsfrag",
+    "src/vendor/registry/core-lib-player.js.jsfrag",
+    "src/vendor/registry/core-lib-rule.js.jsfrag",
+    "src/vendor/registry/core-lib-shan.js.jsfrag",
+    "src/vendor/registry/core-lib-shoupai.js.jsfrag",
+    "src/vendor/registry/core-lib-xiangting.js.jsfrag",
+    "src/vendor/registry/ai-lib-index.js.jsfrag",
+    "src/vendor/registry/ai-lib-minipaipu.js.jsfrag",
+    "src/vendor/registry/ai-lib-player.js.jsfrag",
+    "src/vendor/registry/ai-lib-suanpai.js.jsfrag",
+    "src/replay/codec.js",
+    "src/replay/rotation-adapter.js",
+    "src/core/init.js",
+    "src/diagnostics/verification.js",
+    "src/core/api.js",
+    "src/ui/config-options.js",
+    "src/ui/live-controls.js",
+    "src/effects/motion.js",
+    "src/effects/sound.js",
+    "src/effects/rotation-bgm.js",
+    "src/ui/live-flow.js",
+    "src/ui/table-review.js",
+    "src/ui/player-assist.js",
+    "src/ui/render.js",
+    "src/diagnostics/endurance.js",
+    "src/diagnostics/debug-config.js",
+    "src/replay/viewer.js",
+    "src/diagnostics/comparison.js",
+    "src/diagnostics/strategy.js",
+    "src/commentary/rotation/public-view.js",
+    "src/ui/rotation/controller.js",
+    "src/ui/navigation.js",
+    "src/ui/rotation/setup.js",
+    "src/ui/rotation/live.js",
+    "src/ui/rotation/results.js",
+    "src/ui/rotation/persistence.js",
+    "src/ui/rotation/career-view.js",
+    "src/ui/rotation/commentary.js",
+    "src/ui/rotation/bgm.js",
+    "src/ui/rotation/ura-drama.js",
+    "src/ui/rotation/final-presentation.js"
+  ],
+  "assets": {
+    "__LT_ASSET_00__": {
+      "path": "src/assets/tiles/front.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_01__": {
+      "path": "src/assets/tiles/back.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_02__": {
+      "path": "src/assets/tiles/m1.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_03__": {
+      "path": "src/assets/tiles/m2.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_04__": {
+      "path": "src/assets/tiles/m3.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_05__": {
+      "path": "src/assets/tiles/m4.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_06__": {
+      "path": "src/assets/tiles/m5.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_07__": {
+      "path": "src/assets/tiles/m6.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_08__": {
+      "path": "src/assets/tiles/m7.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_09__": {
+      "path": "src/assets/tiles/m8.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_10__": {
+      "path": "src/assets/tiles/m9.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_11__": {
+      "path": "src/assets/tiles/p1.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_12__": {
+      "path": "src/assets/tiles/p2.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_13__": {
+      "path": "src/assets/tiles/p3.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_14__": {
+      "path": "src/assets/tiles/p4.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_15__": {
+      "path": "src/assets/tiles/p5.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_16__": {
+      "path": "src/assets/tiles/p6.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_17__": {
+      "path": "src/assets/tiles/p7.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_18__": {
+      "path": "src/assets/tiles/p8.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_19__": {
+      "path": "src/assets/tiles/p9.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_20__": {
+      "path": "src/assets/tiles/s1.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_21__": {
+      "path": "src/assets/tiles/s2.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_22__": {
+      "path": "src/assets/tiles/s3.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_23__": {
+      "path": "src/assets/tiles/s4.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_24__": {
+      "path": "src/assets/tiles/s5.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_25__": {
+      "path": "src/assets/tiles/s6.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_26__": {
+      "path": "src/assets/tiles/s7.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_27__": {
+      "path": "src/assets/tiles/s8.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_28__": {
+      "path": "src/assets/tiles/s9.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_29__": {
+      "path": "src/assets/tiles/m0.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_30__": {
+      "path": "src/assets/tiles/p0.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_31__": {
+      "path": "src/assets/tiles/s0.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_32__": {
+      "path": "src/assets/tiles/z1.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_33__": {
+      "path": "src/assets/tiles/z2.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_34__": {
+      "path": "src/assets/tiles/z3.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_35__": {
+      "path": "src/assets/tiles/z4.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_36__": {
+      "path": "src/assets/tiles/z5.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_37__": {
+      "path": "src/assets/tiles/z6.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_38__": {
+      "path": "src/assets/tiles/z7.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_39__": {
+      "path": "src/assets/tiles/unknown.svg",
+      "prefix": "data:image/svg+xml;base64,"
+    },
+    "__LT_ASSET_40__": {
+      "path": "src/assets/images/fabric.jpg",
+      "prefix": "data:image/jpeg;base64,"
+    },
+    "__LT_ASSET_41__": {
+      "path": "src/assets/fonts/biz-udpgothic-regular.woff2",
+      "prefix": "data:font/woff2;base64,"
+    },
+    "__LT_ASSET_42__": {
+      "path": "src/assets/fonts/biz-udpgothic-bold.woff2",
+      "prefix": "data:font/woff2;base64,"
+    },
+    "__LT_ASSET_43__": {
+      "path": "src/assets/sound/draw.ogg",
+      "prefix": ""
+    },
+    "__LT_ASSET_44__": {
+      "path": "src/assets/sound/riichi.ogg",
+      "prefix": ""
+    },
+    "__LT_ASSET_45__": {
+      "path": "src/assets/sound/call.ogg",
+      "prefix": ""
+    },
+    "__LT_ASSET_46__": {
+      "path": "src/assets/sound/discard.ogg",
+      "prefix": ""
+    },
+    "__LT_ASSET_47__": {
+      "path": "src/assets/sound/win.ogg",
+      "prefix": ""
+    },
+    "__LT_ASSET_48__": {
+      "path": "src/assets/sound/rotation/opening.ogg",
+      "prefix": "data:audio/ogg;base64,"
+    },
+    "__LT_ASSET_49__": {
+      "path": "src/assets/sound/rotation/katana.mp3",
+      "prefix": "data:audio/mpeg;base64,"
+    },
+    "__LT_ASSET_50__": {
+      "path": "src/assets/sound/rotation/musmus-051.ogg",
+      "prefix": "data:audio/ogg;base64,"
+    },
+    "__LT_ASSET_51__": {
+      "path": "src/assets/sound/rotation/routine.mp3",
+      "prefix": "data:audio/mpeg;base64,"
+    },
+    "__LT_ASSET_52__": {
+      "path": "src/assets/sound/rotation/final.mp3",
+      "prefix": "data:audio/mpeg;base64,"
+    },
+    "__LT_ASSET_53__": {
+      "path": "src/assets/sound/rotation/drumroll.mp3",
+      "prefix": ""
+    },
+    "__LT_ASSET_54__": {
+      "path": "src/assets/sound/rotation/cymbal.mp3",
+      "prefix": ""
+    }
+  },
+  "css_parts": [
+    "src/styles/rotation-final.css"
+  ]
+}

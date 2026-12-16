@@ -1,0 +1,3291 @@
+{
+  "tested_file": "LAST-TWO-v0.10.8.2-offline.html",
+  "sha256": "8421e298bb38433749244803f475354b1a550953795502481e0e1866bcd10b77",
+  "release_header": "0.10.8.2",
+  "document_title": "0.10.8.1.2",
+  "match_count": 64,
+  "matches_passed": 64,
+  "totals": {
+    "n": 11489,
+    "checks": 34859,
+    "audit": 1249,
+    "hands": 116,
+    "frames": 348,
+    "checkpoint": 8
+  },
+  "by_mode": {
+    "normal": 6,
+    "training": 18,
+    "miracle": 4,
+    "free": 36
+  },
+  "events": {
+    "hands": 116,
+    "zimo": 5291,
+    "dapai": 5566,
+    "fulou": 308,
+    "pon": 147,
+    "riichi": 78,
+    "hule": 104,
+    "ron": 71,
+    "chi": 156,
+    "renchan": 34,
+    "pingju": 13,
+    "draw_荒牌平局": 13,
+    "tsumo": 33,
+    "daiminkan": 5,
+    "gangzimo": 12,
+    "kaigang": 12,
+    "gang": 7,
+    "kakan": 5,
+    "ankan": 2
+  },
+  "menu_options": [
+    {
+      "type": "boot",
+      "title": "LAST-TWO | 0.10.8.1.2",
+      "header": "LAST-TWO 0.10.8.2 OFFLINE",
+      "storage": "ok",
+      "errors": []
+    },
+    {
+      "type": "menu",
+      "key": "free",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "random",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "training",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "share",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "replay",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "options",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "help",
+      "pass": true
+    },
+    {
+      "type": "menu",
+      "key": "dev",
+      "pass": true
+    },
+    {
+      "type": "import",
+      "version": 1,
+      "pass": true,
+      "snapshot": {
+        "discard": "two",
+        "speed": "40",
+        "standings": "0",
+        "conditions": "0",
+        "reveal": "0",
+        "discards": "0",
+        "motion": "1",
+        "se": "1",
+        "seVolume": "60"
+      }
+    },
+    {
+      "type": "import",
+      "version": 2,
+      "pass": true,
+      "snapshot": {
+        "discard": "two",
+        "speed": "40",
+        "standings": "0",
+        "conditions": "0",
+        "reveal": "0",
+        "discards": "0",
+        "motion": "0",
+        "se": "1",
+        "seVolume": "60"
+      }
+    },
+    {
+      "type": "import",
+      "version": 3,
+      "pass": true,
+      "snapshot": {
+        "discard": "two",
+        "speed": "40",
+        "standings": "0",
+        "conditions": "0",
+        "reveal": "0",
+        "discards": "0",
+        "motion": "0",
+        "se": "0",
+        "seVolume": "17"
+      }
+    },
+    {
+      "type": "export",
+      "pass": true
+    },
+    {
+      "type": "storage_readback",
+      "pass": true
+    },
+    {
+      "type": "reset",
+      "pass": true
+    },
+    {
+      "type": "invalid_options",
+      "pass": true
+    },
+    {
+      "type": "storage_block",
+      "pass": true
+    }
+  ],
+  "generation": [
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 3,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 3,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 3,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 3,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 3,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 4,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 4,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 4,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 4,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": 4,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": "random",
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": "random",
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": "random",
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": "random",
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 25000,
+      "round": "random",
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 43,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 34,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 32,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 91,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 27,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 1,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 29,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 2,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 25,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 6,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 17,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 35,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "M",
+      "pass": true,
+      "attempts": 15,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "H",
+      "pass": true,
+      "attempts": 31,
+      "round": 4,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "B",
+      "pass": true,
+      "attempts": 10,
+      "round": 3,
+      "seat": 3
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 3,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 3,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 3,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 3,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 3,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 4,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 4,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 4,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 4,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": 4,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": "random",
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": "random",
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": "random",
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": "random",
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "network",
+      "origin": 30000,
+      "round": "random",
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "PROTECT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 5,
+      "round": 4,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "PROTECT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 51,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "PROTECT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 161,
+      "round": 4,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "BALANCE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 4,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "BALANCE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 87,
+      "round": 4,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "BALANCE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 50,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ADAPT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 7,
+      "round": 3,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ADAPT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 11,
+      "round": 4,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ADAPT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 10,
+      "round": 3,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ROUTE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 9,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ROUTE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 1,
+      "round": 4,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "ROUTE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 1,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "DIVIDE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 8,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "DIVIDE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 28,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "DIVIDE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 3,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "RELATION",
+      "tier": "M",
+      "pass": true,
+      "attempts": 16,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "RELATION",
+      "tier": "H",
+      "pass": true,
+      "attempts": 86,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "network",
+      "origin": 30000,
+      "theme": "RELATION",
+      "tier": "B",
+      "pass": true,
+      "attempts": 26,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 3,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 3,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 3,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 3,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 3,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 4,
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 4,
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 4,
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 4,
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": 4,
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": "random",
+      "seat": 0,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": "random",
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": "random",
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": "random",
+      "seat": 3,
+      "pass": true
+    },
+    {
+      "kind": "normal",
+      "rule": "m-league",
+      "origin": 25000,
+      "round": "random",
+      "seat": "random",
+      "pass": true
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 1,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 1,
+      "round": 3,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "PROTECT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 131,
+      "round": 4,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 7,
+      "round": 4,
+      "seat": 3
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "BALANCE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 604,
+      "round": 4,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "M",
+      "pass": true,
+      "attempts": 17,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "H",
+      "pass": true,
+      "attempts": 11,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ADAPT",
+      "tier": "B",
+      "pass": true,
+      "attempts": 1,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 7,
+      "round": 4,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 10,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "ROUTE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 0
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "M",
+      "pass": true,
+      "attempts": 19,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "H",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "DIVIDE",
+      "tier": "B",
+      "pass": true,
+      "attempts": 2,
+      "round": 3,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "M",
+      "pass": true,
+      "attempts": 3,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "H",
+      "pass": true,
+      "attempts": 13,
+      "round": 3,
+      "seat": 1
+    },
+    {
+      "kind": "training",
+      "rule": "m-league",
+      "origin": 25000,
+      "theme": "RELATION",
+      "tier": "B",
+      "pass": true,
+      "attempts": 47,
+      "round": 4,
+      "seat": 2
+    },
+    {
+      "kind": "invalid_divide",
+      "seat": 1,
+      "pass": true
+    },
+    {
+      "kind": "invalid_divide",
+      "seat": 2,
+      "pass": true
+    },
+    {
+      "kind": "invalid_divide",
+      "seat": 3,
+      "pass": true
+    }
+  ],
+  "ui": [
+    {
+      "kind": "free",
+      "theme": "",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "normal",
+      "theme": "",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "miracle",
+      "theme": "",
+      "pass": true,
+      "checks": 17
+    },
+    {
+      "kind": "training",
+      "theme": "PROTECT",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "training",
+      "theme": "BALANCE",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "training",
+      "theme": "ADAPT",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "training",
+      "theme": "ROUTE",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "training",
+      "theme": "DIVIDE",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "kind": "training",
+      "theme": "RELATION",
+      "pass": true,
+      "checks": 8
+    },
+    {
+      "type": "pageerrors",
+      "errors": []
+    }
+  ],
+  "options_matrix": [
+    {
+      "type": "parse_matrix",
+      "version": 1,
+      "total": 96,
+      "failed": 0
+    },
+    {
+      "type": "parse_matrix",
+      "version": 2,
+      "total": 192,
+      "failed": 0
+    },
+    {
+      "type": "parse_matrix",
+      "version": 3,
+      "total": 38784,
+      "failed": 0
+    },
+    {
+      "type": "apply_values",
+      "total": 118,
+      "failed": 0
+    },
+    {
+      "type": "mock_restart",
+      "pass": true
+    }
+  ],
+  "matches": [
+    {
+      "type": "match",
+      "i": 0,
+      "c": {
+        "kind": "normal",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 0
+      },
+      "pass": true,
+      "n": 395,
+      "checks": 1192,
+      "audit": 37,
+      "hands": 4,
+      "frames": 12,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 4,
+        "zimo": 185,
+        "dapai": 193,
+        "fulou": 8,
+        "pon": 5,
+        "riichi": 2,
+        "hule": 3,
+        "ron": 3,
+        "chi": 3,
+        "renchan": 2,
+        "pingju": 1,
+        "draw_荒牌平局": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 1,
+      "c": {
+        "kind": "normal",
+        "rule": "network",
+        "origin": 25000,
+        "round": 4,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 336,
+      "checks": 1014,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 3,
+        "zimo": 155,
+        "dapai": 164,
+        "fulou": 10,
+        "pon": 4,
+        "chi": 6,
+        "hule": 2,
+        "tsumo": 1,
+        "renchan": 2,
+        "riichi": 2,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 2,
+      "c": {
+        "kind": "training",
+        "theme": "PROTECT",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 0
+      },
+      "pass": true,
+      "n": 187,
+      "checks": 567,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 2,
+        "zimo": 89,
+        "dapai": 90,
+        "fulou": 3,
+        "pon": 1,
+        "chi": 2,
+        "riichi": 2,
+        "hule": 2,
+        "tsumo": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 3,
+      "c": {
+        "kind": "training",
+        "theme": "BALANCE",
+        "rule": "network",
+        "origin": 25000,
+        "round": 4,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 106,
+      "checks": 324,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 1,
+        "zimo": 48,
+        "dapai": 51,
+        "fulou": 4,
+        "pon": 2,
+        "chi": 2,
+        "hule": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 4,
+      "c": {
+        "kind": "training",
+        "theme": "ADAPT",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 167,
+      "checks": 507,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": "B",
+      "events": {
+        "hands": 3,
+        "zimo": 71,
+        "dapai": 80,
+        "fulou": 9,
+        "chi": 7,
+        "pon": 2,
+        "riichi": 1,
+        "hule": 3,
+        "ron": 3,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 5,
+      "c": {
+        "kind": "training",
+        "theme": "ROUTE",
+        "rule": "network",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 415,
+      "checks": 1251,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 3,
+        "zimo": 191,
+        "dapai": 204,
+        "fulou": 13,
+        "chi": 8,
+        "pon": 5,
+        "riichi": 1,
+        "pingju": 2,
+        "draw_荒牌平局": 2,
+        "renchan": 2,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 6,
+      "c": {
+        "kind": "training",
+        "theme": "DIVIDE",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 4
+      },
+      "pass": true,
+      "n": 223,
+      "checks": 675,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 2,
+        "zimo": 104,
+        "dapai": 109,
+        "fulou": 5,
+        "chi": 3,
+        "hule": 2,
+        "ron": 2,
+        "pon": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 7,
+      "c": {
+        "kind": "training",
+        "theme": "RELATION",
+        "rule": "network",
+        "origin": 25000,
+        "round": 4,
+        "seat": 1,
+        "flags": 5
+      },
+      "pass": true,
+      "n": 65,
+      "checks": 201,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 1,
+        "zimo": 30,
+        "dapai": 31,
+        "fulou": 1,
+        "chi": 1,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 8,
+      "c": {
+        "kind": "normal",
+        "rule": "network",
+        "origin": 30000,
+        "round": 3,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 223,
+      "checks": 676,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 106,
+        "dapai": 109,
+        "fulou": 3,
+        "pon": 3,
+        "hule": 2,
+        "ron": 2,
+        "riichi": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 9,
+      "c": {
+        "kind": "normal",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 75,
+      "checks": 231,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 34,
+        "dapai": 36,
+        "fulou": 2,
+        "pon": 2,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 10,
+      "c": {
+        "kind": "training",
+        "theme": "PROTECT",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 99,
+      "checks": 303,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 1,
+        "zimo": 48,
+        "dapai": 48,
+        "riichi": 2,
+        "hule": 1,
+        "ron": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 11,
+      "c": {
+        "kind": "training",
+        "theme": "BALANCE",
+        "rule": "network",
+        "origin": 30000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 156,
+      "checks": 474,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 2,
+        "zimo": 69,
+        "dapai": 75,
+        "fulou": 6,
+        "pon": 2,
+        "daiminkan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "chi": 3,
+        "riichi": 1,
+        "hule": 2,
+        "ron": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 12,
+      "c": {
+        "kind": "training",
+        "theme": "ADAPT",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 59,
+      "checks": 183,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 1,
+        "zimo": 28,
+        "dapai": 28,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 13,
+      "c": {
+        "kind": "training",
+        "theme": "ROUTE",
+        "rule": "network",
+        "origin": 30000,
+        "round": 3,
+        "seat": 0,
+        "flags": 4
+      },
+      "pass": true,
+      "n": 230,
+      "checks": 696,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 2,
+        "zimo": 103,
+        "dapai": 110,
+        "fulou": 8,
+        "pon": 6,
+        "gang": 2,
+        "kakan": 2,
+        "gangzimo": 2,
+        "kaigang": 2,
+        "chi": 2,
+        "riichi": 1,
+        "hule": 2,
+        "ron": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 14,
+      "c": {
+        "kind": "training",
+        "theme": "DIVIDE",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 0,
+        "flags": 5
+      },
+      "pass": true,
+      "n": 97,
+      "checks": 297,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 1,
+        "zimo": 46,
+        "dapai": 47,
+        "fulou": 1,
+        "pon": 1,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 15,
+      "c": {
+        "kind": "training",
+        "theme": "RELATION",
+        "rule": "network",
+        "origin": 30000,
+        "round": 3,
+        "seat": 2,
+        "flags": 6
+      },
+      "pass": true,
+      "n": 328,
+      "checks": 990,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": "B",
+      "events": {
+        "hands": 3,
+        "zimo": 153,
+        "dapai": 160,
+        "fulou": 7,
+        "pon": 4,
+        "riichi": 3,
+        "hule": 2,
+        "ron": 2,
+        "daiminkan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "chi": 2,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 16,
+      "c": {
+        "kind": "normal",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 217,
+      "checks": 658,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 103,
+        "dapai": 106,
+        "fulou": 3,
+        "pon": 1,
+        "riichi": 2,
+        "hule": 2,
+        "ron": 2,
+        "chi": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 17,
+      "c": {
+        "kind": "normal",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 38,
+      "checks": 120,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 17,
+        "dapai": 17,
+        "riichi": 1,
+        "fulou": 1,
+        "chi": 1,
+        "hule": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 18,
+      "c": {
+        "kind": "training",
+        "theme": "PROTECT",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 264,
+      "checks": 798,
+      "audit": 37,
+      "hands": 4,
+      "frames": 12,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 4,
+        "zimo": 120,
+        "dapai": 127,
+        "fulou": 8,
+        "pon": 5,
+        "chi": 3,
+        "riichi": 2,
+        "hule": 4,
+        "ron": 3,
+        "renchan": 2,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 19,
+      "c": {
+        "kind": "training",
+        "theme": "BALANCE",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 331,
+      "checks": 999,
+      "audit": 37,
+      "hands": 4,
+      "frames": 12,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 4,
+        "zimo": 148,
+        "dapai": 159,
+        "fulou": 14,
+        "chi": 6,
+        "riichi": 2,
+        "hule": 4,
+        "tsumo": 3,
+        "renchan": 3,
+        "pon": 7,
+        "ron": 1,
+        "daiminkan": 1,
+        "gangzimo": 1,
+        "kaigang": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 20,
+      "c": {
+        "kind": "training",
+        "theme": "ADAPT",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 4
+      },
+      "pass": true,
+      "n": 176,
+      "checks": 534,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "H",
+      "events": {
+        "hands": 2,
+        "zimo": 83,
+        "dapai": 85,
+        "fulou": 3,
+        "pon": 1,
+        "chi": 2,
+        "hule": 2,
+        "tsumo": 1,
+        "riichi": 2,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 21,
+      "c": {
+        "kind": "training",
+        "theme": "ROUTE",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 1,
+        "flags": 5
+      },
+      "pass": true,
+      "n": 93,
+      "checks": 285,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": "B",
+      "events": {
+        "hands": 1,
+        "zimo": 39,
+        "dapai": 45,
+        "fulou": 6,
+        "pon": 4,
+        "chi": 2,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 22,
+      "c": {
+        "kind": "training",
+        "theme": "DIVIDE",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 6
+      },
+      "pass": true,
+      "n": 246,
+      "checks": 744,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "M",
+      "events": {
+        "hands": 2,
+        "zimo": 116,
+        "dapai": 120,
+        "riichi": 2,
+        "fulou": 5,
+        "chi": 4,
+        "hule": 2,
+        "ron": 1,
+        "pon": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 23,
+      "c": {
+        "kind": "training",
+        "theme": "RELATION",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 7
+      },
+      "pass": true,
+      "n": 104,
+      "checks": 318,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": "B",
+      "events": {
+        "hands": 2,
+        "zimo": 43,
+        "dapai": 49,
+        "fulou": 7,
+        "pon": 4,
+        "riichi": 1,
+        "chi": 3,
+        "hule": 2,
+        "tsumo": 1,
+        "renchan": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 24,
+      "c": {
+        "kind": "miracle",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 0
+      },
+      "pass": true,
+      "n": 83,
+      "checks": 256,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 39,
+        "dapai": 40,
+        "fulou": 1,
+        "chi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 25,
+      "c": {
+        "kind": "miracle",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 107,
+      "checks": 327,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 48,
+        "dapai": 52,
+        "riichi": 1,
+        "fulou": 4,
+        "chi": 4,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 26,
+      "c": {
+        "kind": "miracle",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 100,
+      "checks": 306,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 47,
+        "dapai": 48,
+        "fulou": 2,
+        "chi": 2,
+        "riichi": 1,
+        "hule": 1,
+        "tsumo": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 27,
+      "c": {
+        "kind": "miracle",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 95,
+      "checks": 291,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 43,
+        "dapai": 46,
+        "fulou": 3,
+        "pon": 1,
+        "chi": 2,
+        "riichi": 2,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 28,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 0
+      },
+      "pass": true,
+      "n": 219,
+      "checks": 663,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 106,
+        "dapai": 106,
+        "riichi": 1,
+        "hule": 2,
+        "tsumo": 2,
+        "fulou": 2,
+        "chi": 1,
+        "pon": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 29,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 136,
+      "checks": 414,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 59,
+        "dapai": 66,
+        "fulou": 7,
+        "chi": 4,
+        "pon": 2,
+        "daiminkan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 30,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 151,
+      "checks": 459,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 69,
+        "dapai": 73,
+        "fulou": 4,
+        "chi": 2,
+        "pon": 2,
+        "hule": 2,
+        "ron": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 31,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 140,
+      "checks": 426,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 66,
+        "dapai": 68,
+        "riichi": 1,
+        "fulou": 3,
+        "chi": 2,
+        "pon": 1,
+        "hule": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 32,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 4
+      },
+      "pass": true,
+      "n": 214,
+      "checks": 649,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 95,
+        "dapai": 103,
+        "fulou": 9,
+        "chi": 3,
+        "pon": 6,
+        "gang": 1,
+        "kakan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "hule": 2,
+        "tsumo": 1,
+        "riichi": 2,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 33,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 5
+      },
+      "pass": true,
+      "n": 115,
+      "checks": 351,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 49,
+        "dapai": 56,
+        "fulou": 7,
+        "chi": 4,
+        "pon": 3,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 34,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 6
+      },
+      "pass": true,
+      "n": 178,
+      "checks": 540,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 84,
+        "dapai": 86,
+        "fulou": 3,
+        "chi": 2,
+        "hule": 2,
+        "ron": 1,
+        "pon": 1,
+        "riichi": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 35,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 7
+      },
+      "pass": true,
+      "n": 131,
+      "checks": 399,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 62,
+        "dapai": 64,
+        "fulou": 2,
+        "chi": 2,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 36,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 8
+      },
+      "pass": true,
+      "n": 187,
+      "checks": 567,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 85,
+        "dapai": 90,
+        "fulou": 6,
+        "pon": 4,
+        "chi": 1,
+        "daiminkan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "hule": 2,
+        "ron": 1,
+        "riichi": 1,
+        "tsumo": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 37,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 9
+      },
+      "pass": true,
+      "n": 127,
+      "checks": 387,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 58,
+        "dapai": 62,
+        "fulou": 4,
+        "chi": 4,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 38,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 10
+      },
+      "pass": true,
+      "n": 202,
+      "checks": 612,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 93,
+        "dapai": 98,
+        "fulou": 6,
+        "chi": 3,
+        "riichi": 2,
+        "hule": 2,
+        "tsumo": 1,
+        "pon": 3,
+        "ron": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 39,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 11
+      },
+      "pass": true,
+      "n": 104,
+      "checks": 318,
+      "audit": 14,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 47,
+        "dapai": 50,
+        "fulou": 3,
+        "chi": 1,
+        "pon": 2,
+        "riichi": 2,
+        "hule": 2,
+        "ron": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 40,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 12
+      },
+      "pass": true,
+      "n": 130,
+      "checks": 397,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 57,
+        "dapai": 62,
+        "fulou": 6,
+        "pon": 2,
+        "chi": 4,
+        "hule": 2,
+        "ron": 1,
+        "tsumo": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 41,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 13
+      },
+      "pass": true,
+      "n": 138,
+      "checks": 420,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 63,
+        "dapai": 67,
+        "fulou": 5,
+        "chi": 4,
+        "pon": 1,
+        "riichi": 1,
+        "hule": 1,
+        "tsumo": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 42,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 14
+      },
+      "pass": true,
+      "n": 375,
+      "checks": 1131,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 3,
+        "zimo": 180,
+        "dapai": 184,
+        "fulou": 4,
+        "pon": 2,
+        "chi": 2,
+        "hule": 1,
+        "ron": 1,
+        "riichi": 2,
+        "pingju": 2,
+        "draw_荒牌平局": 2,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 43,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 15
+      },
+      "pass": true,
+      "n": 51,
+      "checks": 159,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 22,
+        "dapai": 24,
+        "fulou": 2,
+        "pon": 1,
+        "chi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 44,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 16
+      },
+      "pass": true,
+      "n": 290,
+      "checks": 876,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 3,
+        "zimo": 139,
+        "dapai": 140,
+        "gang": 1,
+        "ankan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "riichi": 3,
+        "hule": 3,
+        "tsumo": 1,
+        "ron": 2,
+        "renchan": 2,
+        "fulou": 2,
+        "pon": 1,
+        "chi": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 45,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 17
+      },
+      "pass": true,
+      "n": 117,
+      "checks": 357,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 52,
+        "dapai": 57,
+        "fulou": 5,
+        "pon": 3,
+        "chi": 2,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 46,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 18
+      },
+      "pass": true,
+      "n": 235,
+      "checks": 711,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 110,
+        "dapai": 115,
+        "riichi": 1,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "fulou": 5,
+        "pon": 2,
+        "chi": 3,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 47,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 19
+      },
+      "pass": true,
+      "n": 113,
+      "checks": 345,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 51,
+        "dapai": 55,
+        "fulou": 4,
+        "pon": 2,
+        "chi": 2,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 48,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 20
+      },
+      "pass": true,
+      "n": 124,
+      "checks": 379,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 60,
+        "dapai": 59,
+        "riichi": 2,
+        "hule": 2,
+        "tsumo": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 49,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 21
+      },
+      "pass": true,
+      "n": 92,
+      "checks": 282,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 40,
+        "dapai": 44,
+        "fulou": 5,
+        "pon": 4,
+        "riichi": 1,
+        "chi": 1,
+        "hule": 1,
+        "tsumo": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 50,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 22
+      },
+      "pass": true,
+      "n": 160,
+      "checks": 486,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 74,
+        "dapai": 77,
+        "fulou": 4,
+        "chi": 1,
+        "pon": 3,
+        "riichi": 1,
+        "hule": 2,
+        "tsumo": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 51,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 23
+      },
+      "pass": true,
+      "n": 101,
+      "checks": 309,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 40,
+        "dapai": 48,
+        "fulou": 8,
+        "pon": 5,
+        "chi": 3,
+        "gang": 1,
+        "kakan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 52,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 24
+      },
+      "pass": true,
+      "n": 223,
+      "checks": 675,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 109,
+        "dapai": 109,
+        "riichi": 3,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 53,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 25
+      },
+      "pass": true,
+      "n": 55,
+      "checks": 171,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 24,
+        "dapai": 26,
+        "fulou": 2,
+        "pon": 1,
+        "riichi": 1,
+        "chi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 54,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 26
+      },
+      "pass": true,
+      "n": 374,
+      "checks": 1128,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 3,
+        "zimo": 181,
+        "dapai": 183,
+        "hule": 2,
+        "tsumo": 1,
+        "renchan": 1,
+        "fulou": 3,
+        "pon": 1,
+        "riichi": 3,
+        "ron": 1,
+        "chi": 2,
+        "pingju": 1,
+        "draw_荒牌平局": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 55,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 27
+      },
+      "pass": true,
+      "n": 133,
+      "checks": 405,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 61,
+        "dapai": 64,
+        "fulou": 3,
+        "pon": 2,
+        "riichi": 1,
+        "gang": 1,
+        "ankan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "chi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 56,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 28
+      },
+      "pass": true,
+      "n": 272,
+      "checks": 823,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": true,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 124,
+        "dapai": 133,
+        "fulou": 10,
+        "pon": 6,
+        "chi": 4,
+        "riichi": 1,
+        "hule": 2,
+        "tsumo": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 57,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 1,
+        "flags": 29
+      },
+      "pass": true,
+      "n": 93,
+      "checks": 285,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 41,
+        "dapai": 45,
+        "fulou": 4,
+        "chi": 2,
+        "pon": 2,
+        "riichi": 1,
+        "hule": 1,
+        "ron": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 58,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 30
+      },
+      "pass": true,
+      "n": 393,
+      "checks": 1185,
+      "audit": 37,
+      "hands": 4,
+      "frames": 12,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 4,
+        "zimo": 184,
+        "dapai": 190,
+        "fulou": 8,
+        "pon": 5,
+        "hule": 4,
+        "ron": 2,
+        "renchan": 3,
+        "chi": 3,
+        "gang": 1,
+        "kakan": 1,
+        "gangzimo": 1,
+        "kaigang": 1,
+        "riichi": 2,
+        "tsumo": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 59,
+      "c": {
+        "kind": "free",
+        "rule": "network",
+        "origin": 30000,
+        "round": 4,
+        "seat": 3,
+        "flags": 31
+      },
+      "pass": true,
+      "n": 149,
+      "checks": 453,
+      "audit": 13,
+      "hands": 1,
+      "frames": 3,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 1,
+        "zimo": 70,
+        "dapai": 73,
+        "fulou": 3,
+        "chi": 1,
+        "pon": 2,
+        "riichi": 1,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "renchan": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 60,
+      "c": {
+        "kind": "free",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 0,
+        "flags": 0
+      },
+      "pass": true,
+      "n": 173,
+      "checks": 525,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 78,
+        "dapai": 84,
+        "fulou": 6,
+        "pon": 3,
+        "chi": 3,
+        "hule": 2,
+        "ron": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 61,
+      "c": {
+        "kind": "free",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 1,
+        "flags": 1
+      },
+      "pass": true,
+      "n": 331,
+      "checks": 999,
+      "audit": 29,
+      "hands": 3,
+      "frames": 9,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 3,
+        "zimo": 146,
+        "dapai": 160,
+        "fulou": 14,
+        "pon": 7,
+        "chi": 7,
+        "riichi": 1,
+        "pingju": 1,
+        "draw_荒牌平局": 1,
+        "renchan": 2,
+        "hule": 2,
+        "ron": 2
+      }
+    },
+    {
+      "type": "match",
+      "i": 62,
+      "c": {
+        "kind": "free",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 3,
+        "seat": 2,
+        "flags": 2
+      },
+      "pass": true,
+      "n": 249,
+      "checks": 753,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 116,
+        "dapai": 120,
+        "riichi": 3,
+        "hule": 1,
+        "ron": 1,
+        "fulou": 4,
+        "pon": 3,
+        "chi": 1,
+        "pingju": 1,
+        "draw_荒牌平局": 1
+      }
+    },
+    {
+      "type": "match",
+      "i": 63,
+      "c": {
+        "kind": "free",
+        "rule": "m-league",
+        "origin": 25000,
+        "round": 4,
+        "seat": 3,
+        "flags": 3
+      },
+      "pass": true,
+      "n": 199,
+      "checks": 603,
+      "audit": 21,
+      "hands": 2,
+      "frames": 6,
+      "checkpoint": false,
+      "tier": null,
+      "events": {
+        "hands": 2,
+        "zimo": 90,
+        "dapai": 96,
+        "fulou": 8,
+        "chi": 7,
+        "pon": 1,
+        "hule": 2,
+        "tsumo": 2,
+        "renchan": 1,
+        "riichi": 1
+      }
+    }
+  ]
+}

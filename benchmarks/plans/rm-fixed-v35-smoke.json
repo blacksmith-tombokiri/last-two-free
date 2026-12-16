@@ -1,0 +1,893 @@
+{
+  "schema": "lt-cpu-benchmark-plan-v1",
+  "sourceVersion": "0.10.9.8.8-rotation-v3.5",
+  "sourceHash": "82566d74f8744743e2212c444fbc6f5daaa42b1077f97bd5abac4f37ee1c9fb3",
+  "group": "fixed",
+  "seed": 20261215,
+  "reps": 5,
+  "cases": [
+    {
+      "id": "fixed-STANDARD-network25-s0-r3-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "network25",
+      "seat": 0,
+      "startRank": 3,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          28600,
+          18000,
+          15000,
+          38400
+        ],
+        "honba": 1,
+        "kyotaku": 0,
+        "qijia": 3,
+        "origin": 25000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 2,
+      "cumulative10": [
+        455,
+        -679,
+        -131,
+        355
+      ],
+      "startTotals10": [
+        155,
+        -245,
+        -95,
+        185
+      ],
+      "seed": 1565110104,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            28600,
+            18000,
+            15000,
+            38400
+          ],
+          "honba": 1,
+          "kyotaku": 0,
+          "qijia": 3,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 1,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "B",
+        "C",
+        "YOU",
+        "A"
+      ]
+    },
+    {
+      "id": "fixed-STANDARD-network25-s1-r4-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "network25",
+      "seat": 1,
+      "startRank": 4,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          27400,
+          32200,
+          23100,
+          17300
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 2,
+        "origin": 25000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 2,
+      "cumulative10": [
+        342,
+        191,
+        -637,
+        104
+      ],
+      "startTotals10": [
+        65,
+        215,
+        -265,
+        -15
+      ],
+      "seed": 3635301530,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            27400,
+            32200,
+            23100,
+            17300
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 2,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 2,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "B",
+        "C",
+        "YOU",
+        "A"
+      ]
+    },
+    {
+      "id": "fixed-STANDARD-network30-s1-r4-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "network30",
+      "seat": 1,
+      "startRank": 4,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          12600,
+          39000,
+          44200,
+          24200
+        ],
+        "honba": 1,
+        "kyotaku": 0,
+        "qijia": 2,
+        "origin": 30000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 2,
+      "cumulative10": [
+        558,
+        624,
+        -740,
+        -442
+      ],
+      "startTotals10": [
+        450,
+        300,
+        -600,
+        -150
+      ],
+      "seed": 646476683,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            12600,
+            39000,
+            44200,
+            24200
+          ],
+          "honba": 1,
+          "kyotaku": 0,
+          "qijia": 2,
+          "origin": 30000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 2,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "B",
+        "C",
+        "YOU",
+        "A"
+      ]
+    },
+    {
+      "id": "fixed-STANDARD-network30-s3-r1-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "network30",
+      "seat": 3,
+      "startRank": 1,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          19000,
+          26100,
+          52700,
+          22200
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 3,
+        "origin": 30000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 1,
+      "cumulative10": [
+        -527,
+        478,
+        360,
+        -311
+      ],
+      "startTotals10": [
+        -150,
+        350,
+        100,
+        -300
+      ],
+      "seed": 826603523,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            19000,
+            26100,
+            52700,
+            22200
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 3,
+          "origin": 30000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 0,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "C",
+        "YOU",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "fixed-STANDARD-mleague-s3-r1-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "mleague",
+      "seat": 3,
+      "startRank": 1,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          19700,
+          29900,
+          34300,
+          15100
+        ],
+        "honba": 0,
+        "kyotaku": 1,
+        "qijia": 0,
+        "origin": 25000,
+        "rule": "m-league",
+        "network": {}
+      },
+      "focusId": 2,
+      "cumulative10": [
+        -322,
+        -696,
+        708,
+        310
+      ],
+      "startTotals10": [
+        -223,
+        -143,
+        259,
+        107
+      ],
+      "seed": 1998842694,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            19700,
+            29900,
+            34300,
+            15100
+          ],
+          "honba": 0,
+          "kyotaku": 1,
+          "qijia": 0,
+          "origin": 25000,
+          "rule": "m-league",
+          "network": {}
+        },
+        "initialSeatOfYou": 0,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "B",
+        "C",
+        "YOU",
+        "A"
+      ]
+    },
+    {
+      "id": "fixed-STANDARD-mleague-s0-r2-n0",
+      "group": "fixed",
+      "format": "STANDARD",
+      "ruleKey": "mleague",
+      "seat": 0,
+      "startRank": 2,
+      "rep": 0,
+      "scenario": {
+        "round": 4,
+        "scores": [
+          24600,
+          40700,
+          13300,
+          21400
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 3,
+        "origin": 25000,
+        "rule": "m-league",
+        "network": {}
+      },
+      "focusId": 2,
+      "cumulative10": [
+        367,
+        486,
+        4,
+        -857
+      ],
+      "startTotals10": [
+        -100,
+        300,
+        50,
+        -250
+      ],
+      "seed": 806462649,
+      "plan": {
+        "version": 1,
+        "format": "STANDARD",
+        "scenario": {
+          "round": 4,
+          "scores": [
+            24600,
+            40700,
+            13300,
+            21400
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 3,
+          "origin": 25000,
+          "rule": "m-league",
+          "network": {}
+        },
+        "initialSeatOfYou": 1,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "B",
+        "C",
+        "YOU",
+        "A"
+      ]
+    },
+    {
+      "id": "fixed-LONG-network25-s0-r2-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "network25",
+      "seat": 0,
+      "startRank": 2,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          36800,
+          14800,
+          18500,
+          29900
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 2,
+        "origin": 25000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 0,
+      "cumulative10": [
+        -311,
+        561,
+        -58,
+        -192
+      ],
+      "startTotals10": [
+        107,
+        259,
+        -223,
+        -143
+      ],
+      "seed": 2909373514,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            36800,
+            14800,
+            18500,
+            29900
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 2,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 1,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "YOU",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "fixed-LONG-network25-s1-r3-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "network25",
+      "seat": 1,
+      "startRank": 3,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          15000,
+          32200,
+          36600,
+          16200
+        ],
+        "honba": 4,
+        "kyotaku": 0,
+        "qijia": 1,
+        "origin": 25000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 0,
+      "cumulative10": [
+        18,
+        -776,
+        338,
+        420
+      ],
+      "startTotals10": [
+        90,
+        -360,
+        150,
+        120
+      ],
+      "seed": 3161547678,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            15000,
+            32200,
+            36600,
+            16200
+          ],
+          "honba": 4,
+          "kyotaku": 0,
+          "qijia": 1,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 2,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "YOU",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "fixed-LONG-network30-s1-r3-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "network30",
+      "seat": 1,
+      "startRank": 3,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          32700,
+          20800,
+          40800,
+          25700
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 2,
+        "origin": 30000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 1,
+      "cumulative10": [
+        253,
+        122,
+        102,
+        -477
+      ],
+      "startTotals10": [
+        330,
+        -120,
+        360,
+        -570
+      ],
+      "seed": 1097425701,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            32700,
+            20800,
+            40800,
+            25700
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 2,
+          "origin": 30000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 2,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "C",
+        "YOU",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "fixed-LONG-network30-s2-r4-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "network30",
+      "seat": 2,
+      "startRank": 4,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          56800,
+          30100,
+          17000,
+          16100
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 1,
+        "origin": 30000,
+        "rule": "network",
+        "network": {
+          "uma": "5-15",
+          "tripleRon": true,
+          "doubleYakuman": true,
+          "kokushiAnkan": true,
+          "paoAll": false
+        }
+      },
+      "focusId": 1,
+      "cumulative10": [
+        26,
+        -193,
+        396,
+        -229
+      ],
+      "startTotals10": [
+        77,
+        -373,
+        107,
+        189
+      ],
+      "seed": 1807342287,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            56800,
+            30100,
+            17000,
+            16100
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 1,
+          "origin": 30000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "initialSeatOfYou": 3,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "C",
+        "YOU",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "fixed-LONG-mleague-s2-r4-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "mleague",
+      "seat": 2,
+      "startRank": 4,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          20300,
+          34600,
+          18800,
+          25300
+        ],
+        "honba": 0,
+        "kyotaku": 1,
+        "qijia": 0,
+        "origin": 25000,
+        "rule": "m-league",
+        "network": {}
+      },
+      "focusId": 0,
+      "cumulative10": [
+        177,
+        72,
+        212,
+        -461
+      ],
+      "startTotals10": [
+        -235,
+        125,
+        15,
+        95
+      ],
+      "seed": 2585324707,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            20300,
+            34600,
+            18800,
+            25300
+          ],
+          "honba": 0,
+          "kyotaku": 1,
+          "qijia": 0,
+          "origin": 25000,
+          "rule": "m-league",
+          "network": {}
+        },
+        "initialSeatOfYou": 3,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "YOU",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "fixed-LONG-mleague-s0-r1-n0",
+      "group": "fixed",
+      "format": "LONG",
+      "ruleKey": "mleague",
+      "seat": 0,
+      "startRank": 1,
+      "rep": 0,
+      "scenario": {
+        "round": 3,
+        "scores": [
+          24600,
+          27800,
+          31700,
+          15900
+        ],
+        "honba": 0,
+        "kyotaku": 0,
+        "qijia": 1,
+        "origin": 25000,
+        "rule": "m-league",
+        "network": {}
+      },
+      "focusId": 3,
+      "cumulative10": [
+        -528,
+        -367,
+        441,
+        454
+      ],
+      "startTotals10": [
+        -450,
+        150,
+        0,
+        300
+      ],
+      "seed": 2824568012,
+      "plan": {
+        "version": 1,
+        "format": "LONG",
+        "scenario": {
+          "round": 3,
+          "scores": [
+            24600,
+            27800,
+            31700,
+            15900
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 1,
+          "origin": 25000,
+          "rule": "m-league",
+          "network": {}
+        },
+        "initialSeatOfYou": 1,
+        "direction": "east-to-south"
+      },
+      "playerByEngineId": [
+        "A",
+        "B",
+        "C",
+        "YOU"
+      ]
+    }
+  ],
+  "selection": "all 96, unchanged cases",
+  "parentPlanHash": "2520ead4c3abe71a2b443e8b8440263ada9a6c872d22b1768d084bc7022451a2",
+  "reboundFrom": {
+    "sourceHash": "fbc3c5382abcfc7c79accf151073d3e086a92be977c06ad43ab6b0fcfb9236b8",
+    "sourceVersion": "0.10.9.8.7-rotation-v3.4",
+    "planHash": "6a98fc470d4758cb3d9ef1ebc36d0dc05257a29e7ed363d11d664325b257ff75"
+  }
+}

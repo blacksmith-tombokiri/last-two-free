@@ -1,0 +1,596 @@
+{
+  "sourceHash": "2b6bcc5af1bbacf49a1b6fd7e721315fb549c88f07dca844586b4f9e49a4953e",
+  "source": "0.10.10 release regression, original v35-pilot",
+  "cases": [
+    {
+      "case": {
+        "id": "fixed-STANDARD-network25-s0-r1-n0",
+        "group": "fixed",
+        "format": "STANDARD",
+        "ruleKey": "network25",
+        "seat": 0,
+        "startRank": 1,
+        "rep": 0,
+        "scenario": {
+          "round": 4,
+          "scores": [
+            5100,
+            42600,
+            50500,
+            1800
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 1,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "focusId": 0,
+        "cumulative10": [
+          658,
+          -499,
+          -798,
+          639
+        ],
+        "startTotals10": [
+          359,
+          -323,
+          -243,
+          207
+        ],
+        "seed": 927304437,
+        "plan": {
+          "version": 1,
+          "format": "STANDARD",
+          "scenario": {
+            "round": 4,
+            "scores": [
+              5100,
+              42600,
+              50500,
+              1800
+            ],
+            "honba": 0,
+            "kyotaku": 0,
+            "qijia": 1,
+            "origin": 25000,
+            "rule": "network",
+            "network": {
+              "uma": "5-15",
+              "tripleRon": true,
+              "doubleYakuman": true,
+              "kokushiAnkan": true,
+              "paoAll": false
+            }
+          },
+          "initialSeatOfYou": 1,
+          "direction": "east-to-south"
+        },
+        "playerByEngineId": [
+          "YOU",
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "expected": {
+        "initialDealHash": "f839c186af64ff9fd2b4fbc181e37129af9bd2a19d8083b9f5d30f0eb1b93831",
+        "logHash": "1cd69e84464ac03e96caca81b19eff4aae44afdeea26b7ac06b5640c9b7437c7",
+        "recordHash": "c30f7161d20f234294845562e8ff751ce6b7a49d3fa7f02ae07fced3381b812f",
+        "rank": 1,
+        "own10": 339,
+        "stats": {
+          "hands": 1,
+          "wins": 0,
+          "ronWins": 0,
+          "tsumoWins": 0,
+          "dealInHands": 0,
+          "dealInEvents": 0,
+          "riichiHands": 1,
+          "callEvents": 0,
+          "kanEvents": 0,
+          "drawHands": 0
+        },
+        "reasons": {
+          "strategy_kan:scope_preserved": 12,
+          "strategy_rotation_v35_kan:scope_preserved": 12,
+          "strategy_hand:scope_or_safety_preserved": 12,
+          "strategy_riichi:scope_or_safety_preserved": 12,
+          "strategy_defense:scope_or_call_plan_preserved": 12,
+          "strategy_assistance:scope_or_continuation_preserved": 12,
+          "strategy_integration:basic_preserved": 12,
+          "strategy_rotation_discard:non_tenpai_or_late_upstream": 3,
+          "strategy_rotation_v33_discard:v1_leader_preserved": 12,
+          "strategy_call:scope_preserved": 34,
+          "strategy_rotation_call:upstream_call_preserved": 34,
+          "strategy_rotation_v33_call:call_upstream_preserved": 34,
+          "strategy_rotation_v34_call_compare:scope_preserved": 34,
+          "strategy_rotation_discard:upstream_or_no_clear_gain": 1,
+          "strategy_rotation_discard:forced_or_no_draw": 8
+        },
+        "observations": {
+          "strategy_kan": 12,
+          "strategy_rotation_v35_kan": 12,
+          "strategy_hand": 12,
+          "strategy_riichi": 12,
+          "strategy_defense": 12,
+          "strategy_assistance": 12,
+          "strategy_integration": 12,
+          "strategy_rotation_discard": 12,
+          "strategy_rotation_v33_discard": 12,
+          "strategy_call": 34,
+          "strategy_rotation_call": 34,
+          "strategy_rotation_v33_call": 34,
+          "strategy_rotation_v34_call_compare": 34
+        },
+        "overrides": {},
+        "winDecisions": {
+          "accept": 0,
+          "pass": 0
+        },
+        "point10": [
+          -319,
+          171,
+          585,
+          -437
+        ],
+        "total10": [
+          339,
+          -328,
+          -213,
+          202
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "fixed-LONG-network30-s1-r2-n0",
+        "group": "fixed",
+        "format": "LONG",
+        "ruleKey": "network30",
+        "seat": 1,
+        "startRank": 2,
+        "rep": 0,
+        "scenario": {
+          "round": 3,
+          "scores": [
+            36200,
+            35700,
+            38500,
+            9600
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 2,
+          "origin": 30000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "focusId": 1,
+        "cumulative10": [
+          83,
+          38,
+          -370,
+          249
+        ],
+        "startTotals10": [
+          195,
+          45,
+          -135,
+          -105
+        ],
+        "seed": 313388795,
+        "plan": {
+          "version": 1,
+          "format": "LONG",
+          "scenario": {
+            "round": 3,
+            "scores": [
+              36200,
+              35700,
+              38500,
+              9600
+            ],
+            "honba": 0,
+            "kyotaku": 0,
+            "qijia": 2,
+            "origin": 30000,
+            "rule": "network",
+            "network": {
+              "uma": "5-15",
+              "tripleRon": true,
+              "doubleYakuman": true,
+              "kokushiAnkan": true,
+              "paoAll": false
+            }
+          },
+          "initialSeatOfYou": 2,
+          "direction": "east-to-south"
+        },
+        "playerByEngineId": [
+          "C",
+          "YOU",
+          "A",
+          "B"
+        ]
+      },
+      "expected": {
+        "initialDealHash": "7805d5bc5ea2fe07f4a640424800202099c5d1e996b3a8b8af13bfc28ba41725",
+        "logHash": "f508fb1f19ddb3eedd1b42109db183f8e4a192ed33a2a1ff733d9ebd53718a8a",
+        "recordHash": "e2888fb7952a170ab4e7c3d8a41d0d7177bd407a3a98434583ea24b1c1a5ffef",
+        "rank": 2,
+        "own10": 60,
+        "stats": {
+          "hands": 2,
+          "wins": 1,
+          "ronWins": 0,
+          "tsumoWins": 1,
+          "dealInHands": 0,
+          "dealInEvents": 0,
+          "riichiHands": 0,
+          "callEvents": 2,
+          "kanEvents": 0,
+          "drawHands": 0
+        },
+        "reasons": {
+          "strategy_call:scope_preserved": 22,
+          "strategy_rotation_call:upstream_call_preserved": 22,
+          "strategy_rotation_v33_call:call_upstream_preserved": 22,
+          "strategy_rotation_v34_call_compare:no_clear_gain": 2,
+          "strategy_hand:scope_or_safety_preserved": 8,
+          "strategy_riichi:scope_or_safety_preserved": 8,
+          "strategy_defense:scope_or_call_plan_preserved": 8,
+          "strategy_assistance:scope_or_continuation_preserved": 8,
+          "strategy_integration:basic_preserved": 8,
+          "strategy_rotation_discard:non_tenpai_or_late_upstream": 7,
+          "strategy_rotation_v33_discard:no_clear_gain": 2,
+          "strategy_rotation_discard:upstream_or_no_clear_gain": 1,
+          "strategy_rotation_v34_call_compare:scope_preserved": 20,
+          "strategy_win:nonordinary_win_preserved": 1,
+          "strategy_kan:scope_preserved": 6,
+          "strategy_rotation_v35_kan:scope_preserved": 6,
+          "strategy_rotation_v33_discard:v1_leader_preserved": 6
+        },
+        "observations": {
+          "strategy_call": 22,
+          "strategy_rotation_call": 22,
+          "strategy_rotation_v33_call": 22,
+          "strategy_rotation_v34_call_compare": 22,
+          "strategy_hand": 8,
+          "strategy_riichi": 8,
+          "strategy_defense": 8,
+          "strategy_assistance": 8,
+          "strategy_integration": 8,
+          "strategy_rotation_discard": 8,
+          "strategy_rotation_v33_discard": 8,
+          "strategy_win": 1,
+          "strategy_kan": 6,
+          "strategy_rotation_v35_kan": 6
+        },
+        "overrides": {},
+        "winDecisions": {
+          "accept": 1,
+          "pass": 0
+        },
+        "point10": [
+          244,
+          22,
+          131,
+          -397
+        ],
+        "total10": [
+          327,
+          60,
+          -239,
+          -148
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "fixed-STANDARD-mleague-s2-r3-n0",
+        "group": "fixed",
+        "format": "STANDARD",
+        "ruleKey": "mleague",
+        "seat": 2,
+        "startRank": 3,
+        "rep": 0,
+        "scenario": {
+          "round": 4,
+          "scores": [
+            33800,
+            22600,
+            31900,
+            11700
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 1,
+          "origin": 25000,
+          "rule": "m-league",
+          "network": {}
+        },
+        "focusId": 2,
+        "cumulative10": [
+          -393,
+          349,
+          -54,
+          98
+        ],
+        "startTotals10": [
+          145,
+          175,
+          65,
+          -385
+        ],
+        "seed": 3068205855,
+        "plan": {
+          "version": 1,
+          "format": "STANDARD",
+          "scenario": {
+            "round": 4,
+            "scores": [
+              33800,
+              22600,
+              31900,
+              11700
+            ],
+            "honba": 0,
+            "kyotaku": 0,
+            "qijia": 1,
+            "origin": 25000,
+            "rule": "m-league",
+            "network": {}
+          },
+          "initialSeatOfYou": 3,
+          "direction": "east-to-south"
+        },
+        "playerByEngineId": [
+          "B",
+          "C",
+          "YOU",
+          "A"
+        ]
+      },
+      "expected": {
+        "initialDealHash": "b299388382b8ebc823f91fa031e507a5d4cec412f201a38d3ae10f2c2505707b",
+        "logHash": "544f89d45f0a7e2e054095cc62abe9d7ff23c1156eabb76d3e2f3658eed32592",
+        "recordHash": "ae963e266f5da1087d19dee4ccb5ffd8be16af6569fc053c4aae48474f622bb0",
+        "rank": 3,
+        "own10": 65,
+        "stats": {
+          "hands": 1,
+          "wins": 0,
+          "ronWins": 0,
+          "tsumoWins": 0,
+          "dealInHands": 0,
+          "dealInEvents": 0,
+          "riichiHands": 0,
+          "callEvents": 0,
+          "kanEvents": 0,
+          "drawHands": 0
+        },
+        "reasons": {
+          "strategy_call:scope_preserved": 34,
+          "strategy_rotation_call:upstream_call_preserved": 34,
+          "strategy_rotation_v33_call:call_upstream_preserved": 13,
+          "strategy_rotation_v34_call_compare:scope_preserved": 7,
+          "strategy_kan:scope_preserved": 11,
+          "strategy_rotation_v35_kan:scope_preserved": 10,
+          "strategy_hand:scope_or_safety_preserved": 11,
+          "strategy_riichi:scope_or_safety_preserved": 11,
+          "strategy_defense:scope_or_call_plan_preserved": 11,
+          "strategy_assistance:scope_or_continuation_preserved": 11,
+          "strategy_integration:basic_preserved": 11,
+          "strategy_rotation_discard:non_tenpai_or_late_upstream": 10,
+          "strategy_rotation_v33_discard:scope_preserved": 3,
+          "strategy_rotation_v34_call_compare:no_legal_call": 25,
+          "strategy_rotation_v33_discard:no_clear_gain": 6,
+          "strategy_rotation_v33_call:call_no_clear_gain": 21,
+          "strategy_rotation_v34_call_compare:no_progressing_call": 2,
+          "strategy_rotation_v33_discard:build_budget_or_scope": 1,
+          "strategy_rotation_v35_kan:no_legal_ankan": 1,
+          "strategy_rotation_discard:upstream_or_no_clear_gain": 1,
+          "strategy_rotation_v33_discard:overall_route_value": 1
+        },
+        "observations": {
+          "strategy_call": 34,
+          "strategy_rotation_call": 34,
+          "strategy_rotation_v33_call": 34,
+          "strategy_rotation_v34_call_compare": 34,
+          "strategy_kan": 11,
+          "strategy_rotation_v35_kan": 11,
+          "strategy_hand": 11,
+          "strategy_riichi": 11,
+          "strategy_defense": 11,
+          "strategy_assistance": 11,
+          "strategy_integration": 11,
+          "strategy_rotation_discard": 11,
+          "strategy_rotation_v33_discard": 11
+        },
+        "overrides": {
+          "strategy_rotation_v33_discard": 1
+        },
+        "winDecisions": {
+          "accept": 0,
+          "pass": 0
+        },
+        "point10": [
+          528,
+          -174,
+          119,
+          -473
+        ],
+        "total10": [
+          135,
+          175,
+          65,
+          -375
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "fixed-LONG-network25-s3-r4-n0",
+        "group": "fixed",
+        "format": "LONG",
+        "ruleKey": "network25",
+        "seat": 3,
+        "startRank": 4,
+        "rep": 0,
+        "scenario": {
+          "round": 3,
+          "scores": [
+            41900,
+            22900,
+            12600,
+            22600
+          ],
+          "honba": 0,
+          "kyotaku": 0,
+          "qijia": 0,
+          "origin": 25000,
+          "rule": "network",
+          "network": {
+            "uma": "5-15",
+            "tripleRon": true,
+            "doubleYakuman": true,
+            "kokushiAnkan": true,
+            "paoAll": false
+          }
+        },
+        "focusId": 1,
+        "cumulative10": [
+          339,
+          -41,
+          -484,
+          186
+        ],
+        "startTotals10": [
+          15,
+          -165,
+          -15,
+          165
+        ],
+        "seed": 1152650480,
+        "plan": {
+          "version": 1,
+          "format": "LONG",
+          "scenario": {
+            "round": 3,
+            "scores": [
+              41900,
+              22900,
+              12600,
+              22600
+            ],
+            "honba": 0,
+            "kyotaku": 0,
+            "qijia": 0,
+            "origin": 25000,
+            "rule": "network",
+            "network": {
+              "uma": "5-15",
+              "tripleRon": true,
+              "doubleYakuman": true,
+              "kokushiAnkan": true,
+              "paoAll": false
+            }
+          },
+          "initialSeatOfYou": 0,
+          "direction": "east-to-south"
+        },
+        "playerByEngineId": [
+          "C",
+          "YOU",
+          "A",
+          "B"
+        ]
+      },
+      "expected": {
+        "initialDealHash": "d58b86ba1afd712a4557e50c6b8c14833fcf68e9dbc646fecb649159fec20e6c",
+        "logHash": "4fac520fa0a6632c9a03ac27863a7ba8826747f2b6263c831171802c7f1b1c36",
+        "recordHash": "a97628255a354754d06bc381bc84c4e4164f3030641d0d676a27c6c8030f31b6",
+        "rank": 4,
+        "own10": -74,
+        "stats": {
+          "hands": 2,
+          "wins": 0,
+          "ronWins": 0,
+          "tsumoWins": 0,
+          "dealInHands": 0,
+          "dealInEvents": 0,
+          "riichiHands": 0,
+          "callEvents": 0,
+          "kanEvents": 0,
+          "drawHands": 0
+        },
+        "reasons": {
+          "strategy_call:scope_preserved": 58,
+          "strategy_rotation_call:upstream_call_preserved": 58,
+          "strategy_rotation_v33_call:call_upstream_preserved": 35,
+          "strategy_rotation_v34_call_compare:scope_preserved": 26,
+          "strategy_kan:scope_preserved": 19,
+          "strategy_rotation_v35_kan:scope_preserved": 19,
+          "strategy_hand:scope_or_safety_preserved": 19,
+          "strategy_riichi:scope_or_safety_preserved": 19,
+          "strategy_defense:scope_or_call_plan_preserved": 19,
+          "strategy_assistance:scope_or_continuation_preserved": 19,
+          "strategy_integration:basic_preserved": 19,
+          "strategy_rotation_discard:non_tenpai_or_late_upstream": 19,
+          "strategy_rotation_v33_discard:scope_preserved": 11,
+          "strategy_rotation_v34_call_compare:no_legal_call": 31,
+          "strategy_rotation_v33_discard:no_clear_gain": 6,
+          "strategy_rotation_v33_call:call_no_clear_gain": 23,
+          "strategy_rotation_v33_discard:build_late_preserved": 2,
+          "strategy_rotation_v34_call_compare:no_progressing_call": 1
+        },
+        "observations": {
+          "strategy_call": 58,
+          "strategy_rotation_call": 58,
+          "strategy_rotation_v33_call": 58,
+          "strategy_rotation_v34_call_compare": 58,
+          "strategy_kan": 19,
+          "strategy_rotation_v35_kan": 19,
+          "strategy_hand": 19,
+          "strategy_riichi": 19,
+          "strategy_defense": 19,
+          "strategy_assistance": 19,
+          "strategy_integration": 19,
+          "strategy_rotation_discard": 19,
+          "strategy_rotation_v33_discard": 19
+        },
+        "overrides": {},
+        "winDecisions": {
+          "accept": 0,
+          "pass": 0
+        },
+        "point10": [
+          -308,
+          -33,
+          474,
+          -133
+        ],
+        "total10": [
+          31,
+          -74,
+          -10,
+          53
+        ]
+      }
+    }
+  ]
+}

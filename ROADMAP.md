@@ -1,0 +1,13 @@
+# ROADMAP
+| 版 | 工程 | 状態 |
+|---|---|---|
+| 0.10.10 | CPU正式統合・監査 | 完了 |
+| 0.10.11 | GITHUB MIGRATION FOUNDATION | ローカル構成・検証、リモート未登録 |
+| 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
+| 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
+| 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |
+| 0.10.15 | STABILITY & PERFORMANCE | 512対局・8時間耐久、性能 |
+| 0.10.16 | ASSET OPTIMIZATION | 音源・フォント・画像、比較試験 |
+| 0.11.0 | SYSTEM POLISH | 必須ゲート確認 |
+| 0.12以降 | PLAY EXPERIENCE / DRAMATIC / REPLAYABILITY / PRODUCT PACKAGE | 計画 |
+SP-10（素材利用許諾）は公開前必須。今版は容量削減のうち開発資産整理のみ。素材圧縮・Pages公開・実機検証は次工程。版番号は提案。

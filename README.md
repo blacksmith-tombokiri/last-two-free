@@ -1,1 +1,18 @@
-# LAST-TWO FREE
+# LAST-TWO Ver.0.10.11 | GITHUB MIGRATION FOUNDATION
+
+RM第1〜3戦 condition-v16、第4戦 rotation-v3.5（ROTATION CPU v3）。ゲーム本体・旧CPU・牌譜/セーブ形式・素材は0.10.10と同じ。今回は開発資産分離、版数、開発・試験基盤を更新。一般公開は未実施。
+
+## 最短の開発手順
+1. CORE ZIPを展開。`AGENTS.md`、`docs/FEATURE_INDEX.md`、`ROADMAP.md` を確認し、必要なソース・試験だけ読む。
+2. Python 3.12+ と Node.js 22 を用意。素材なしで `python scripts/check-source.py`、`node scripts/benchmark/rotation-v35-test.cjs`、`node scripts/benchmark/rotation-v35-special-fixtures.cjs`、`node scripts/benchmark/test-current-v35.cjs` が実行可能。
+3. ASSETS ZIPを同じディレクトリへ展開（`src/assets/`）。`python scripts/check-assets.py` で照合し `python scripts/build-offline.py` → `dist/LAST-TWO-v0.10.11-offline.html`。
+4. `python -m pip install -r tests/requirements.txt`、`python -m playwright install chromium`。`python scripts/run-regression.py`（スモーク）、`python scripts/run-regression.py --full`（通常64対局・RM代表6シリーズ等の現行回帰）。ログは `.test-results/`。必要なら環境変数 `CHROMIUM_PATH` でChromium指定。
+
+## GitHub
+`docs/GITHUB_SETUP.md` を参照。生成HTML・研究結果・個人セーブ・素材は通常Git管理外。ソースCIはpush/PRで自動実行。素材付き全回帰はローカルで実行するか、許諾確認後に非公開リポジトリで素材を用意して手動実行。素材の供給は未設定。Pages公開・Release配布は再配布許諾確認後の別工程。
+
+## 研究アーカイブ
+RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開発では展開しない。元版の再構成方法は `docs/GITHUB_SETUP.md`。旧研究ランナーや計画、結果は保管。`scripts/test-release-01010.py OLD_HTML`、`scripts/test-rotation-v*.py OLD_HTML` は旧HTMLを明示する互換性試験。`test-rotation-cpu.py` 等の旧研究試験は旧データを必要とする。
+
+## 仕様・残課題
+`docs/ARCHITECTURE.md`、`docs/FEATURE_INDEX.md`、`docs/ROTATION-MATCH-requirements-v1.0.md`、`docs/RM-ROTATION-V35.md`。RMの未完了戦は戦頭から再開。実ブラウザ永続保存、512対局・8時間耐久、全特殊精算、素材許諾は残課題。
