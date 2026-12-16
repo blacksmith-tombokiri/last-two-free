@@ -105,6 +105,7 @@ def verified_candidate(root, profile, pa05, inventory, manifest):
     if report.get('status')!='LOCAL_ONLY_BLOCKED' or report.get('profile')!=profile or sha(data)!=report.get('html_sha256') or len(data)!=report.get('html_bytes'):
         raise ValueError('PA-06 candidate/report mismatch')
     audio = load(root,'optimize-audio')
+    audio.validate_peak_report(report)
     entries = {a['path']:a for a in manifest['assets'].values() if a['path'].startswith('src/assets/sound/rotation/') and Path(a['path']).name in audio.BGM}
     tracks = report['tracks']
     if len(tracks)!=5 or {t['path'] for t in tracks}!=set(entries):
