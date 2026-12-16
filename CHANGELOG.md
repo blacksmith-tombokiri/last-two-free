@@ -39,3 +39,7 @@
 ## PA-08.6 AUDIO PEAK SAFETY
 - BGM5曲を原本から−5dB調整して変換。サンプル・トゥルーピークとRMSの検査、旧候補拒否を追加。
 - Opus64実候補8,500,551 bytes、最大−2.1dBTP。原本・効果音・ゲーム・公開BLOCKED維持。合成波形と聴感等は残件。
+
+## PA-08.8 AUDIO MIX SAFETY
+- BGM/SE共通音量予算、設定比率維持、減音先行、制御不能時の消音を実装。軽量候補のBGMピーク証拠から予算値を設定し復元監査。
+- 30,603設定の模擬検証、Chromium実HTMLの音量設定・35再生組合せ、代表OfflineAudioContext合成に合格。新候補8,503,035 bytes。公開BLOCKED、聴感・実機等は残件。
