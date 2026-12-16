@@ -11,6 +11,23 @@ a = importlib.util.module_from_spec(spec); spec.loader.exec_module(a)
 
 
 class AudioOptimizationTests(unittest.TestCase):
+    def test_peak_safe(self):
+        a.validate_peak(0.78, -2.1, -5.01)
+        a.validate_peak(0.89, -1.0, -5.0)
+
+    def test_peak_unsafe(self):
+        for peak, tp, gain in [(1.01, -2, -5), (0.9, -0.9, -5), (0.7, -2, 0), (float('nan'), -2, -5), (0.7, None, -5), (0.7, -2, float('inf'))]:
+            with self.subTest(peak=peak, tp=tp, gain=gain), self.assertRaises(ValueError):
+                a.validate_peak(peak, tp, gain)
+
+    def test_old_or_unsafe_report_rejected(self):
+        row = {'derived_decode': {'peak': 0.78}, 'derived_true_peak_dbtp': -2.1, 'rms_delta_db': -5.0}
+        report = {'bgm_gain_db': -5.0, 'true_peak_limit_dbtp': -1.0, 'tracks': [row]}
+        a.validate_peak_report(report)
+        for wrong in ({'tracks': [row]}, {**report, 'tracks': [{**row, 'derived_true_peak_dbtp': -0.5}]}):
+            with self.assertRaises(ValueError):
+                a.validate_peak_report(wrong)
+
     def test_payload(self):
         old = b'prefix data:audio/mpeg;base64,YWJj suffix'
         self.assertEqual(a.replace_payload(old, b'abc', b'def', 'data:audio/mpeg;base64,', 'data:audio/ogg;base64,'), b'prefix data:audio/ogg;base64,ZGVm suffix')
