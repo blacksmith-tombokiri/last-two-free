@@ -15,9 +15,9 @@ spec.loader.exec_module(b)
 
 class PublicBuildTests(unittest.TestCase):
     def setUp(self):
-        self.data = b"ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 const rightsEmail='contact@example.invalid';"
+        self.data = b"ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink const version='1.0', key='last-two.terms.accepted'; const rightsEmail='contact@example.invalid';" + '<p>規約バージョン：1.0</p>'.encode()
         self.inv = {f'src/assets/sound/{i}.ogg': {'bytes': i + 1, 'sha256': 'a' * 64} for i in range(12)}
-        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
+        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': '1.0', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
         self.policy = {'publication': b.APPROVED}
         self.audit = {'status': b.APPROVED, 'tracks': [{'path': p, **r, 'storage': 'private', 'raw_publication': 'hold', 'artifact_publication': True, 'release_status': 'approved_for_game_artifact', 'approval_evidence': 'fixture review'} for p, r in self.inv.items()]}
 
@@ -96,6 +96,26 @@ class PublicBuildTests(unittest.TestCase):
     def test_draft_terms(self):
         self.config['approval']['terms_version'] = 'PA-04-draft-1'
         self.assertTrue(self.reasons())
+
+    def test_terms_version_mismatch(self):
+        for data in (
+            self.data.replace(b"const version='1.0'", b"const version='1.1'"),
+            self.data.replace(b"const version='1.0', key='last-two.terms.accepted';", b''),
+            self.data + b"const version='1.0', key='last-two.terms.accepted';",
+            self.data.replace('規約バージョン：1.0'.encode(), '規約バージョン：1.1'.encode()),
+            self.data + '<p>規約バージョン：1.0</p>'.encode(),
+        ):
+            with self.subTest(data=data):
+                self.config['approval']['artifact_sha256'] = b.digest(data)
+                with self.assertRaisesRegex(ValueError, 'Terms version does not match'):
+                    b.verify_public(data, self.config['approval'])
+
+    def test_invalid_formal_version(self):
+        for version in ('draft', '1', 'TERMS-1', '1.0-invalid'):
+            with self.subTest(version=version):
+                self.config['approval']['terms_version'] = version
+                with self.assertRaisesRegex(ValueError, 'Invalid formal terms version'):
+                    b.verify_public(self.data, self.config['approval'])
 
     def test_changed_artifact(self):
         with self.assertRaises(ValueError):
