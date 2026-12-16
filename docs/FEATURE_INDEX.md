@@ -35,3 +35,6 @@
 
 ## PA-08 公開前総合監査
 `scripts/validate-release.py` / `scripts/test-release-validation.py` / `docs/PUBLIC_RELEASE_VALIDATION.md`。候補の整合性確認と公開承認は別。
+
+## PA-08.2 規約と権利報告
+`src/ui/terms-preview.js` / `scripts/build-terms-preview.py` / `scripts/test-terms-preview.py` / `docs/RELEASE_TERMS_AND_REPORTING.md` / `docs/PROVIDER_REVIEW_PA082.md`。

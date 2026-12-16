@@ -367,7 +367,7 @@
     },
     "OpenTracks": {
       "url": "https://opentracks.com/contact/general",
-      "status": "draft_not_sent"
+      "status": "not_sent_published_terms_review_required"
     },
     "SoundEffectLab": {
       "url": "https://soundeffect-lab.info/contact/",
@@ -380,11 +380,25 @@
   },
   "pa04_preview": {
     "status": "local_only",
-    "consent_version": "PA-04-draft-1",
-    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report",
+    "consent_version": "PA-08.2-draft-1",
+    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Bug%20report",
     "public_issue_privacy_warning": true,
     "private_contact": "pending",
     "release_gate": "BLOCKED",
-    "official_binary_verification": "unavailable"
+    "official_binary_verification": "unavailable",
+    "public_issues_scope": "general_bug_reports_only",
+    "private_report_ui": "mailto_implemented_disabled_until_operator_approved_address",
+    "terms_approval": "pending"
+  },
+  "pa082_review": {
+    "reviewed_on": "2026-12-16",
+    "local_originals_sha256_match": 56,
+    "user_supplied_audio_sha256_match": 7,
+    "official_audio_binary_retrieval": "unavailable",
+    "tsta_individual_titles": 5,
+    "inquiries_sent": 0,
+    "open_tracks_contact_note": "Official contact index says individual use-permission/questions not supported; evaluate under current published terms.",
+    "private_report_delivery_test": "pending",
+    "release": "BLOCKED"
   }
 }

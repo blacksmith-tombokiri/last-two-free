@@ -31,3 +31,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-08 公開前総合監査
 `docs/PUBLIC_RELEASE_VALIDATION.md`。`python scripts/validate-release.py --profile opus64` でローカル候補の原本・派生・ゲームソース整合性を照合。公開用ビルドは承認後に選択した軽量候補を検証。現状BLOCKED。
+
+## PA-08.2 規約候補・権利報告
+`docs/RELEASE_TERMS_AND_REPORTING.md` と `docs/PROVIDER_REVIEW_PA082.md` を参照。非公開窓口メールは未設定。旧軽量化候補は規約変更後に再生成する。公開保留。
