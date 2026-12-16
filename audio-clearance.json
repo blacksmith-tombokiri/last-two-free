@@ -82,7 +82,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "RM開始前.ogg",
+        "sha256": "6173e287585c66f2e483641f86b6061fa192df8a05c6ad6f901164b17731c0e4",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/musmus-051.ogg",
@@ -98,7 +105,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "第1-3ゲーム.zip / MusMus-BGM-051.ogg",
+        "sha256": "971a119448089fbe5eeb666b99ac90c5a7e014284bcbee97a0e243d7db8a1056",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/katana.mp3",
@@ -114,7 +128,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "第1-3ゲーム.zip / KATANA.mp3",
+        "sha256": "849d4e171ba9e3267a55b25a8b13abe922ac7eedfc10157eb1b7817ed80db540",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/routine.mp3",
@@ -130,7 +151,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "第1-3ゲーム.zip / Routine.mp3",
+        "sha256": "407b8c5c2c08427867971f3856617103854826f04a83d3956e58e6762b247fb9",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/final.mp3",
@@ -146,7 +174,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "第4戦.mp3",
+        "sha256": "855e1ece2796bd184d850bc3498bb8a260fd671a2560b15557c2249bc8dd2b21",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/drumroll.mp3",
@@ -162,7 +197,14 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "ドラムロール.mp3",
+        "sha256": "bee2c37ea80f604e17c3541c37a221a9b2df04e546f79f001539d6d61af4d163",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/rotation/cymbal.mp3",
@@ -178,15 +220,22 @@
       "storage": "private",
       "release_status": "conditional_pending_implementation",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "sha256_match",
+        "source": "prior user-supplied file",
+        "name": "シンバルクラッシュ.mp3",
+        "sha256": "e85fbc28a05ac56002dae02a3e504f6ec4e8e225033d68dccbf67a042b4f3758",
+        "checked_on": "2026-12-16"
+      }
     },
     {
       "path": "src/assets/sound/draw.ogg",
       "provider": "Tsta",
-      "title": null,
+      "title": "麻雀牌を一つ倒す音",
       "author": "Tスタ",
       "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
-      "evidence": "user_confirmed_collection",
+      "evidence": "user_confirmed_individual_title_and_official_catalog",
       "use": "draw",
       "sha256": "d8f3b7219961aea8434e72503156e823c4fd822615d18da0e71de4af93de705a",
       "bytes": 26966,
@@ -194,15 +243,23 @@
       "storage": "private",
       "release_status": "hold_provenance",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "unavailable"
+      },
+      "catalog_verification": {
+        "date": "2026-12-16",
+        "url": "https://tnosite.com/embed/",
+        "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      }
     },
     {
       "path": "src/assets/sound/discard.ogg",
       "provider": "Tsta",
-      "title": null,
+      "title": "牌を置く・その４",
       "author": "Tスタ",
       "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
-      "evidence": "user_confirmed_collection",
+      "evidence": "user_confirmed_individual_title_and_official_catalog",
       "use": "discard",
       "sha256": "b2d2779d02e85f795a6e6fb793547c2e260bf6a31940681bab5725638b010772",
       "bytes": 18460,
@@ -210,15 +267,23 @@
       "storage": "private",
       "release_status": "hold_provenance",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "unavailable"
+      },
+      "catalog_verification": {
+        "date": "2026-12-16",
+        "url": "https://tnosite.com/embed/",
+        "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      }
     },
     {
       "path": "src/assets/sound/riichi.ogg",
       "provider": "Tsta",
-      "title": null,
+      "title": "点棒を置く・その１",
       "author": "Tスタ",
       "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
-      "evidence": "user_confirmed_collection",
+      "evidence": "user_confirmed_individual_title_and_official_catalog",
       "use": "riichi discard",
       "sha256": "ea05a13691ccae9a633584963e68d2ebb7de0531b4fcb0d29424ab0efccaa9fa",
       "bytes": 18257,
@@ -226,15 +291,23 @@
       "storage": "private",
       "release_status": "hold_provenance",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "unavailable"
+      },
+      "catalog_verification": {
+        "date": "2026-12-16",
+        "url": "https://tnosite.com/embed/",
+        "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      }
     },
     {
       "path": "src/assets/sound/call.ogg",
       "provider": "Tsta",
-      "title": null,
+      "title": "麻雀牌の塊を置く音・その２",
       "author": "Tスタ",
       "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
-      "evidence": "user_confirmed_collection",
+      "evidence": "user_confirmed_individual_title_and_official_catalog",
       "use": "call",
       "sha256": "df2bff8e6d7842ee17de1f55370252fac1ec05b405af304dd77b025bd13bc10d",
       "bytes": 62518,
@@ -242,15 +315,23 @@
       "storage": "private",
       "release_status": "hold_provenance",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "unavailable"
+      },
+      "catalog_verification": {
+        "date": "2026-12-16",
+        "url": "https://tnosite.com/embed/",
+        "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      }
     },
     {
       "path": "src/assets/sound/win.ogg",
       "provider": "Tsta",
-      "title": null,
-      "author": null,
+      "title": "麻雀牌を倒す音",
+      "author": "Tスタ",
       "url": "https://tnosite.com/board-game_casino_mahjong_sound-effects-2/",
-      "evidence": "conflicting_legacy_credit",
+      "evidence": "user_confirmed_individual_title_and_official_catalog",
       "use": "win",
       "sha256": "1620616bba5cd930a280a33d456bf16aad0496c42761d7661a8cb6d56249a39e",
       "bytes": 51775,
@@ -258,16 +339,52 @@
       "storage": "private",
       "release_status": "hold_provenance",
       "raw_publication": "hold",
-      "artifact_publication": false
+      "artifact_publication": false,
+      "provided_original_check": {
+        "status": "unavailable"
+      },
+      "legacy_credit_note": "Old template said source under review; user now identifies Tsta title; binary comparison still pending",
+      "catalog_verification": {
+        "date": "2026-12-16",
+        "url": "https://tnosite.com/embed/",
+        "detail": "All five titles appear in the official catalog search result; older collection page snapshot shows two. No binary verification."
+      }
     }
   ],
   "release_requirements": [
     "PA-04 credits and terms including affirmative compliance request and operational report response",
     "PA-05 public artifact-only build; no raw audio or downloadable sound collection",
-    "Resolve five Tsta file-level identifications, especially legacy win credit discrepancy, or replace with cleared files",
+    "Verify five Tsta files against official originals or document approved user provenance; legacy win credit noted; individual titles identified",
     "Verify official original evidence or document user-provided provenance with approval; recheck provider rules before release",
     "PA-06 permitted non-AI compression and listen/loop/timing checks; derivative hashes trace to originals",
     "PA-08 verify actual artifact and no raw private assets in public source or release",
     "Explicit owner approval of publication"
-  ]
+  ],
+  "provider_inquiries": {
+    "MusMus": {
+      "url": "https://musmus.main.jp/contact.html",
+      "status": "draft_not_sent"
+    },
+    "OpenTracks": {
+      "url": "https://opentracks.com/contact/general",
+      "status": "draft_not_sent"
+    },
+    "SoundEffectLab": {
+      "url": "https://soundeffect-lab.info/contact/",
+      "status": "draft_not_sent"
+    },
+    "Tsta": {
+      "url": "https://tnosite.com/otoiawasesaki/",
+      "status": "draft_not_sent"
+    }
+  },
+  "pa04_preview": {
+    "status": "local_only",
+    "consent_version": "PA-04-draft-1",
+    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report",
+    "public_issue_privacy_warning": true,
+    "private_contact": "pending",
+    "release_gate": "BLOCKED",
+    "official_binary_verification": "unavailable"
+  }
 }
