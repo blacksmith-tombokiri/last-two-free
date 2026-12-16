@@ -26,3 +26,6 @@
 
 ## PA-05 公開専用ビルド
 `public-build-policy.json` / `scripts/build-public.py` / `scripts/test-public-build.py` / `docs/PUBLIC_BUILD_SYSTEM.md`。公開ゲートは保留。候補の共有不可。
+
+## PA-06 音源軽量化
+`scripts/optimize-audio.py` / `scripts/test-audio-optimization.py` / `docs/AUDIO_OPTIMIZATION.md`。ローカル候補専用。
