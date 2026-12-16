@@ -39,4 +39,4 @@ All under ignored dist. Do not upload archive, intermediate, reports, raw assets
 - No public release, no deployment, no private assets or generated HTML committed. PR #15 (candidate evidence) remains separate; merge/review both before final approval.
 
 ## PA-09.3 配信先採用決定
-GitHub + GitHub Pages + PostHogのみを採用。詳細と可視性確認、配信・復帰・分析導入順序は docs/GITHUB_PAGES_HOSTING_PA093.md。既存開発repoは現在Public、Private化は運営者の設定変更が必要。公開専用repo名は仮案。公開ゲートと運営者の最終承認を維持。
+GitHub + GitHub Pages + PostHogのみを採用。詳細と可視性確認、配信・復帰・分析導入順序は docs/GITHUB_PAGES_HOSTING_PA093.md。運営者決定により既存last-two-free（Public）を維持し、mainとgh-pagesで開発・配信を分離。FREE URLは /last-two-free/。PROは将来ZIP販売。ソース非公開化・repo改名・新規配信用repo案は撤回。公開ゲートと運営者の最終承認を維持。
