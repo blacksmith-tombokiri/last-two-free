@@ -51,3 +51,6 @@
 ## PA-08.10 AUDIO LICENSE FINAL CLEARANCE
 - 運営者の明示承認により音源12件のゲーム内利用を台帳に記録。法律専門家審査省略。保管原本12/12一致、公式原本照合0/12。既存の利用者提供7件・出典申告5件を代替証拠として採用。
 - 音源台帳CIを承認状態対応へ更新。原音private/hold、素材・ゲーム・正式規約・公開ゲートは維持。最終公開は別途承認。
+
+## PA-08.11 FINAL RELEASE CANDIDATE
+- 規約1.0搭載の8,505,150 bytes候補を再生成し復元監査、Chromium実HTML計33対局・6,307進行ステップ・戦績試験合格。公開BLOCKED、実機等残件。詳細 docs/FINAL_RELEASE_CANDIDATE_PA0811.md。
