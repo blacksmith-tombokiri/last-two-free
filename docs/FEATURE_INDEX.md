@@ -28,7 +28,7 @@
 `public-build-policy.json` / `scripts/build-public.py` / `scripts/test-public-build.py` / `docs/PUBLIC_BUILD_SYSTEM.md`。公開ゲートは保留。候補の共有不可。
 
 ## PA-06 音源軽量化
-`scripts/optimize-audio.py` / `scripts/test-audio-optimization.py` / `docs/AUDIO_OPTIMIZATION.md`。ローカル候補専用。
+`scripts/optimize-audio.py` / `scripts/test-audio-optimization.py` / `docs/AUDIO_OPTIMIZATION.md`。ローカル候補専用。PA-08.6でBGM符号化前−5dB、トゥルーピーク基準・旧候補拒否を追加。
 
 ## PA-07 画像・フォント軽量化
 `scripts/optimize-visual.py` / `scripts/test-visual-optimization.py` / `scripts/test-visual-candidate.py` / `docs/VISUAL_ASSET_OPTIMIZATION.md`。ローカル候補専用。
