@@ -37,3 +37,6 @@ PA-02では公開用HTML生成・Pages設定・公開Releaseを実施しない�
 
 ## PA-03
 `audio-clearance.json` と `docs/AUDIO_LICENSE_CLEARANCE.md` を参照。全12音源をprivateのまま保持。`python scripts/check-audio-clearance.py` は台帳整合と公開保留を検証する。公開用成果物の許諾判定ではない。
+
+## PA-05
+`docs/PUBLIC_BUILD_SYSTEM.md` を参照。公開判定ゲートと候補生成を実装。公開承認・デプロイは未実施。従来のoverlayビルドはローカル専用のまま。

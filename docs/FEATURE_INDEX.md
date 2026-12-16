@@ -23,3 +23,6 @@
 
 ## PA-02 素材管理
 `asset-policy.json` / `scripts/manage-assets.py` / `docs/ASSET_MANAGEMENT.md`。既存ビルドはローカル専用。
+
+## PA-05 公開専用ビルド
+`public-build-policy.json` / `scripts/build-public.py` / `scripts/test-public-build.py` / `docs/PUBLIC_BUILD_SYSTEM.md`。公開ゲートは保留。候補の共有不可。
