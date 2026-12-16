@@ -20,3 +20,6 @@
 | 裏ドラ・最終演出 | src/ui/rotation/ura-drama.js, final-presentation.js, src/styles/rotation-final.css | scripts/test-rotation-ura.py, scripts/test-rotation-final.py |
 | OPTIONS・操作 | src/ui/config-options.js, live-controls.js, navigation.js, render.js | scripts/test-compatibility.py |
 | 耐久・診断 | src/diagnostics/, scripts/test-endurance.py, tests/endurance/ | scripts/test-endurance.py lifecycle/regression |
+
+## PA-02 素材管理
+`asset-policy.json` / `scripts/manage-assets.py` / `docs/ASSET_MANAGEMENT.md`。既存ビルドはローカル専用。

@@ -11,3 +11,5 @@ __pycache__/
 # Private local asset overlay; distribution clearance pending.
 /src/assets/
 /.research/
+# PA-02 restricted source assets; never commit.
+/assets/private/
