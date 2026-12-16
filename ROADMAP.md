@@ -18,6 +18,12 @@
 | 0.10.11 / PA-08.8 | AUDIO MIX SAFETY | 共通音量予算・実HTML音量制御合格、実機・公開承認待ち |
 | 0.10.11 / PA-08.10 | AUDIO LICENSE FINAL CLEARANCE | 音源12件のゲーム内利用を運営者承認、原音非公開、公式原本未照合、最終公開別 |
 | 0.10.11 / PA-08.11 | FINAL RELEASE CANDIDATE | 規約1.0・8.505MB・Chromium回帰合格、実ブラウザ・公開承認待ち |
+| 0.10.11 / PA-09.1-2 | RELEASE INFRASTRUCTURE | 保守性監査・候補管理main統合済み |
+| 0.10.11 / PA-09.3 | GITHUB PAGES HOSTING DESIGN | GitHub Pages・PostHog採用、配信未設定 |
+| 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | ローカル合格、実配信試験待ち |
+| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | 公開専用repo・URL未確定 |
+| 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
+| 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |
