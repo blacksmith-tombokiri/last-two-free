@@ -15,6 +15,7 @@
 | 0.10.11 / PA-08.4 | QUALITY VALIDATION | 旧mainのsource CI確認、新候補未検証 |
 | 0.10.11 / PA-08.5 | QUALITY FIX & FINAL VALIDATION | メール任意化・回帰テスト追加、実素材検証待ち・公開保留 |
 | 0.10.11 / PA-08.6 | AUDIO PEAK SAFETY | BGM −5dB・新軽量候補実測合格、聴感・合成ピーク・公開承認待ち |
+| 0.10.11 / PA-08.8 | AUDIO MIX SAFETY | 共通音量予算・実HTML音量制御合格、実機・公開承認待ち |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |

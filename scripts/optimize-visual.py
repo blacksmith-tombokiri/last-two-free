@@ -121,6 +121,7 @@ def verified_candidate(root, profile, pa05, inventory, manifest):
         if t['original_sha256']!=e['sha256'] or sha(raw)!=e['sha256'] or len(hits)!=1 or len(base64.b64decode(hits[0].split(b',',1)[1]))!=t['derived_bytes']:
             raise ValueError('PA-06 audio evidence mismatch: '+p)
         restored=restored.replace(hits[0],entries[p]['prefix'].encode()+base64.b64encode(raw),1)
+    restored=audio.replace_mix_bound(restored,audio.mix_bound_marker(tracks),audio.RAW_MIX_BOUND)
     baseline=pa05.render(root)
     if restored!=baseline or sha(baseline)!=report['original_html_sha256']:
         raise ValueError('PA-06 candidate differs beyond approved BGM replacements')

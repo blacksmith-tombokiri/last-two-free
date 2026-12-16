@@ -1,3 +1,30 @@
+// PA-08.8: common output budget. The optimizer replaces only the audited BGM bound.
+const LT_AUDIO_BGM_BOUND=1.40;
+const LTAudioMix=(()=>{
+ const target=Math.pow(10,-1/20),seBound=1.00;
+ const state={bgm:{on:true,volume:40,apply:null,value:0},se:{on:true,volume:60,apply:null,value:0}};
+ const level=v=>Math.max(0,Math.min(100,Number(v)||0));
+ function calculate(bgm,se,bound=LT_AUDIO_BGM_BOUND){
+  const b=level(bgm)/100,s=level(se)/100,budget=bound*b+seBound*s;
+  const scale=budget?Math.min(1,target/budget):1;
+  return {bgm:b*scale,se:s*scale,scale,budget,bound,target};
+ }
+ let failed=false;
+ function put(k,value){const x=state[k];if(x.apply&&x.apply(value)===false)throw Error('audio gain unavailable');x.value=value;}
+ function update(){const next=calculate(state.bgm.on?state.bgm.volume:0,state.se.on?state.se.volume:0);
+  try{
+   // Apply reductions first: never intentionally increase one path before lowering the other.
+   const lower=['bgm','se'].filter(k=>next[k]<state[k].value);
+   for(const k of lower)put(k,next[k]);
+   for(const k of ['bgm','se'])if(!lower.includes(k))put(k,next[k]);
+   failed=false;
+  }catch(_){failed=true;for(const k of ['bgm','se']){try{put(k,0)}catch(_){state[k].value=0}}}
+ }
+ function register(k,apply){state[k].apply=apply;state[k].value=0;update();}
+ function configure(k,on,volume){state[k].on=!!on;state[k].volume=level(volume);update();}
+ return Object.freeze({calculate,register,configure,get status(){return {...calculate(state.bgm.on?state.bgm.volume:0,state.se.on?state.se.volume:0),bgm:state.bgm.value,se:state.se.value,failed}}});
+})();
+
 const LTSE=(()=>{
  const data=Object.freeze({"draw":"__LT_ASSET_43__","riichi":"__LT_ASSET_44__","call":"__LT_ASSET_45__","discard":"__LT_ASSET_46__","win":"__LT_ASSET_47__","rmDrumroll":"__LT_ASSET_53__","rmCymbal":"__LT_ASSET_54__"});
  /* 0.10.6.4: playback-only calibration. Original OGG data remain byte-identical. */
@@ -7,7 +34,7 @@ const LTSE=(()=>{
  const cache=new Map(),voices=new Set();
  function ensure(){if(ctx&&ctx.state!=='closed')return ctx;
   const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio APIに非対応です。');
-  ctx=new C();master=ctx.createGain();master.gain.value=enabled?volume/100:0;master.connect(ctx.destination);cache.clear();return ctx;
+  ctx=new C();master=ctx.createGain();master.gain.value=LTAudioMix.status.se;master.connect(ctx.destination);cache.clear();return ctx;
  }
  function unlock(){try{const c=ensure();if(c.state==='running')return Promise.resolve(true);
   if(!unlocking){let timeout;const pending=Promise.race([Promise.resolve(c.resume()).then(()=>c.state==='running',()=>false),new Promise(resolve=>{timeout=setTimeout(()=>resolve(false),1500);})]);unlocking=pending;pending.finally(()=>{clearTimeout(timeout);if(unlocking===pending)unlocking=null;});}return unlocking;
@@ -20,18 +47,18 @@ const LTSE=(()=>{
  function prepare(){if(!enabled||!volume||document.hidden)return;try{const ready=unlock();for(const kind of Object.keys(data))decode(kind).catch(()=>{});return ready;}catch(_){return Promise.resolve(false);}}
  function remove(v,stop){if(!voices.delete(v))return;try{if(stop)v.source.stop();}catch(_){}try{v.source.disconnect();v.gainNode.disconnect();}catch(_){}}
  function stopAll(reason='stop'){epoch++;for(const v of [...voices])remove(v,true);return reason;}
- function configure(on,level){enabled=!!on;volume=Math.max(0,Math.min(100,Number(level)||0));if(master)master.gain.value=enabled?volume/100:0;if(!enabled||!volume)stopAll('muted');}
+ function configure(on,level){enabled=!!on;volume=Math.max(0,Math.min(100,Number(level)||0));LTAudioMix.configure('se',enabled,volume);if(!enabled||!volume)stopAll('muted');}
  async function play(kind,{gesture=false,exclusive=false,maxAge=Infinity,loop=false}={}){
   loop=loop===true&&kind==='rmDrumroll';
   if(!Object.hasOwn(data,kind))return {ok:false,reason:'unknown'};
-  if(!enabled||!volume||document.hidden)return {ok:false,reason:'muted'};
+  if(!enabled||!volume||!LTAudioMix.status.se||document.hidden)return {ok:false,reason:'muted'};
   if(exclusive)stopAll('preview');const token=epoch,id=++serial,requested=performance.now();
   try{
    // Never initiate resume from a CPU timer. A pending user unlock may finish asynchronously.
    const c=ensure();if(gesture){if(!await unlock())return {ok:false,reason:'locked'};}else if(c.state!=='running'&&(!unlocking||!await unlocking))return {ok:false,reason:'locked'};
    if(token!==epoch)return {ok:false,reason:'cancelled'};
    const buffer=await decode(kind);
-   if(token!==epoch||!enabled||!volume||document.hidden||c.state!=='running')return {ok:false,reason:'cancelled'};
+   if(token!==epoch||!enabled||!volume||!LTAudioMix.status.se||document.hidden||c.state!=='running')return {ok:false,reason:'cancelled'};
    if(performance.now()-requested>maxAge)return {ok:false,reason:'stale'};
    // Limit concurrent samples; repeated sounds replace their own prior voice.
    // A slow decode cannot replace a newer voice of the same kind.
@@ -54,6 +81,7 @@ const LTSE=(()=>{
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll('hidden');});
  window.addEventListener('pagehide',()=>stopAll('pagehide'));
- return Object.freeze({unlock,prepare,play,stopAll,configure,get status(){return {state:ctx?.state||'uninitialized',enabled,volume,active:voices.size,cached:[...cache.keys()]};}});
+ LTAudioMix.register('se',value=>{if(master)master.gain.value=value;return true;});
+ return Object.freeze({unlock,prepare,play,stopAll,configure,get status(){return {effectiveVolume:LTAudioMix.status.se*100,state:ctx?.state||'uninitialized',enabled,volume,active:voices.size,cached:[...cache.keys()]};}});
 })();
 

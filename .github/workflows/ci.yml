@@ -24,6 +24,7 @@ jobs:
       - run: python -m py_compile scripts/build-terms-preview.py scripts/test-terms-preview.py
       - run: python scripts/manage-assets.py check-tracked
       - run: python scripts/check-source.py
+      - run: node scripts/test-audio-mix.cjs
       - run: node scripts/benchmark/rotation-v35-test.cjs
       - run: node scripts/benchmark/rotation-v35-special-fixtures.cjs
       - run: node scripts/benchmark/test-current-v35.cjs
