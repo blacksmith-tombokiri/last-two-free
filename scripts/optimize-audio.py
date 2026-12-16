@@ -7,6 +7,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,6 +16,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ('opus64', 'opus80', 'compat80')
+BGM_GAIN_DB = -5.0
+TRUE_PEAK_LIMIT_DBTP = -1.0
 BGM = {'opening.ogg', 'katana.mp3', 'musmus-051.ogg', 'routine.mp3', 'final.mp3'}
 
 
@@ -57,7 +60,7 @@ def encode(src, out, profile):
             metadata += ['-metadata', f'{k}={v}']
     for k, v in loops.items():
         metadata += ['-metadata', f'{k}={v}']
-    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(src), '-map', '0:a:0', '-map_metadata', '-1', '-vn', '-ac', '2', '-ar', str(rate), *args, *metadata, '-fflags', '+bitexact', '-flags:a', '+bitexact', str(out)], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(src), '-map', '0:a:0', '-map_metadata', '-1', '-vn', '-af', f'volume={BGM_GAIN_DB}dB', '-ac', '2', '-ar', str(rate), *args, *metadata, '-fflags', '+bitexact', '-flags:a', '+bitexact', str(out)], check=True)
     result = probe(out)
     t = tags(result)
     if any(t.get(k) != str(v) for k, v in loops.items()):
@@ -77,6 +80,28 @@ def decoded_stats(path):
         raise ValueError('Empty or invalid decode')
     rms = math.sqrt(math.fsum(x*x for x in a)/len(a))
     return {'frames_at_48k': len(a)//2, 'rms_dbfs': 20*math.log10(max(rms, 1e-20)), 'peak': max(map(abs, a))}
+
+
+def true_peak_dbtp(path):
+    result = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-nostats', '-i', str(path), '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-'], check=True, capture_output=True, text=True)
+    matches = re.findall(r'True peak:\s*Peak:\s*([-+]?\d+(?:\.\d+)?) dBFS', result.stderr)
+    if not matches:
+        raise ValueError('Missing finite true peak measurement')
+    return float(matches[-1])
+
+
+def validate_peak(peak, true_peak, gain):
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in (peak, true_peak, gain)):
+        raise ValueError('Missing or invalid audio peak evidence')
+    if not 0 < peak <= 1.0 or true_peak > TRUE_PEAK_LIMIT_DBTP or abs(gain - BGM_GAIN_DB) > 0.75:
+        raise ValueError('Audio peak/gain safety guard failed')
+
+
+def validate_peak_report(report):
+    if report.get('bgm_gain_db') != BGM_GAIN_DB or report.get('true_peak_limit_dbtp') != TRUE_PEAK_LIMIT_DBTP:
+        raise ValueError('PA-08.6 audio safety evidence missing; regenerate candidate')
+    for track in report['tracks']:
+        validate_peak(track.get('derived_decode', {}).get('peak'), track.get('derived_true_peak_dbtp'), track.get('rms_delta_db'))
 
 
 def replace_payload(html, old, new, old_prefix, new_prefix):
@@ -126,11 +151,13 @@ def build(root, profile):
             derived = dst.read_bytes(); before = decoded_stats(source_copy); after = decoded_stats(dst)
             delta = after['frames_at_48k'] - before['frames_at_48k']
             gain = after['rms_dbfs'] - before['rms_dbfs']
-            if len(derived) >= len(original) or abs(delta) > 480 or abs(gain) > 0.75:
+            true_peak = true_peak_dbtp(dst)
+            validate_peak(after['peak'], true_peak, gain)
+            if len(derived) >= len(original) or abs(delta) > 480:
                 raise ValueError('Audio size/timing/level guard failed: ' + rel)
             prefix = 'data:audio/ogg;base64,' if suffix == '.ogg' else 'data:audio/mpeg;base64,'
             html = replace_payload(html, original, derived, a['prefix'], prefix)
-            rows.append({'path': rel, 'original_sha256': sha(original), 'derived_sha256': sha(derived), 'original_bytes': len(original), 'derived_bytes': len(derived), 'codec': info['streams'][0]['codec_name'], 'sample_rate': int(info['streams'][0]['sample_rate']), 'channels': info['streams'][0]['channels'], 'loop_tags': loops, 'original_decode': before, 'derived_decode': after, 'duration_delta_ms': delta/48, 'rms_delta_db': gain})
+            rows.append({'path': rel, 'original_sha256': sha(original), 'derived_sha256': sha(derived), 'original_bytes': len(original), 'derived_bytes': len(derived), 'codec': info['streams'][0]['codec_name'], 'sample_rate': int(info['streams'][0]['sample_rate']), 'channels': info['streams'][0]['channels'], 'loop_tags': loops, 'original_decode': before, 'derived_decode': after, 'duration_delta_ms': delta/48, 'rms_delta_db': gain, 'derived_true_peak_dbtp': true_peak})
     # Verify original SE payloads were not changed.
     for a in manifest['assets'].values():
         rel = a['path']
@@ -138,7 +165,7 @@ def build(root, profile):
             raw = (root/'assets/private'/rel.removeprefix('src/assets/')).read_bytes()
             if sha(raw) != inv[rel]['sha256'] or html.count(a['prefix'].encode()+base64.b64encode(raw)) != 1:
                 raise ValueError('SE changed: ' + rel)
-    report = {'status': 'LOCAL_ONLY_BLOCKED', 'profile': profile, 'ffmpeg': subprocess.check_output(['ffmpeg','-version'], text=True).splitlines()[0], 'original_html_sha256': original_html, 'html_sha256': sha(html), 'original_html_bytes': old_size, 'html_bytes': len(html), 'original_audio_bytes': original_audio, 'audio_bytes': original_audio-sum(x['original_bytes']-x['derived_bytes'] for x in rows), 'unchanged_se': 7, 'tracks': rows}
+    report = {'status': 'LOCAL_ONLY_BLOCKED', 'profile': profile, 'bgm_gain_db': BGM_GAIN_DB, 'true_peak_limit_dbtp': TRUE_PEAK_LIMIT_DBTP, 'ffmpeg': subprocess.check_output(['ffmpeg','-version'], text=True).splitlines()[0], 'original_html_sha256': original_html, 'html_sha256': sha(html), 'original_html_bytes': old_size, 'html_bytes': len(html), 'original_audio_bytes': original_audio, 'audio_bytes': original_audio-sum(x['original_bytes']-x['derived_bytes'] for x in rows), 'unchanged_se': 7, 'tracks': rows}
     out.parent.mkdir(exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='.pa06-', dir=out.parent))
     try:
