@@ -29,6 +29,8 @@ def blockers(config, policy, audit, inventory):
     approval = config.get('approval') or {}
     if config.get('status') != APPROVED or config.get('scope') != 'game-artifact-only':
         result.append('Public build policy not approved')
+    if config.get('candidate_profile') not in ('opus64', 'opus80', 'compat80'):
+        result.append('Invalid optimized candidate profile')
     if policy.get('publication') != APPROVED:
         result.append('Asset publication not approved')
     if audit.get('status') != APPROVED:
@@ -153,9 +155,14 @@ def main():
     if mode == 'check':
         print('Approval records PASS; artifact verification still required')
         return 0
-    data = render(ROOT)
     if mode == 'public':
+        spec = importlib.util.spec_from_file_location('pa08_release', ROOT / 'scripts/validate-release.py')
+        validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(validator)
+        data, _ = validator.validate_candidate(ROOT, config['candidate_profile'])
         verify_public(data, config['approval'])
+    else:
+        data = render(ROOT)
     path = write_artifact(ROOT, mode, data)
     print('LOCAL ONLY' if mode == 'candidate' else 'APPROVED ARTIFACT; NOT DEPLOYED', path, len(data), 'bytes SHA256=' + digest(data))
     return 0

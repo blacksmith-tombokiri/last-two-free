@@ -32,3 +32,6 @@
 
 ## PA-07 画像・フォント軽量化
 `scripts/optimize-visual.py` / `scripts/test-visual-optimization.py` / `scripts/test-visual-candidate.py` / `docs/VISUAL_ASSET_OPTIMIZATION.md`。ローカル候補専用。
+
+## PA-08 公開前総合監査
+`scripts/validate-release.py` / `scripts/test-release-validation.py` / `docs/PUBLIC_RELEASE_VALIDATION.md`。候補の整合性確認と公開承認は別。

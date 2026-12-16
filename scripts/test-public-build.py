@@ -17,7 +17,7 @@ class PublicBuildTests(unittest.TestCase):
     def setUp(self):
         self.data = b'ltGatedGame ltAgreeCheck ltTermsLicenses ltReportLink TERMS-1 contact@example.invalid'
         self.inv = {f'src/assets/sound/{i}.ogg': {'bytes': i + 1, 'sha256': 'a' * 64} for i in range(12)}
-        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
+        self.config = {'status': b.APPROVED, 'scope': 'game-artifact-only', 'candidate_profile': 'opus64', 'approval': {'owner': 'fixture owner', 'evidence': 'fixture approval', 'terms_version': 'TERMS-1', 'private_contact': 'contact@example.invalid', 'artifact_sha256': b.digest(self.data), 'checks': {k: 'fixture review' for k in b.CHECKS}}}
         self.policy = {'publication': b.APPROVED}
         self.audit = {'status': b.APPROVED, 'tracks': [{'path': p, **r, 'storage': 'private', 'raw_publication': 'hold', 'artifact_publication': True, 'release_status': 'approved_for_game_artifact', 'approval_evidence': 'fixture review'} for p, r in self.inv.items()]}
 
@@ -27,6 +27,10 @@ class PublicBuildTests(unittest.TestCase):
     def test_synthetic_approved(self):
         self.assertEqual(self.reasons(), [])
         b.verify_public(self.data, self.config['approval'])
+
+    def test_invalid_profile(self):
+        self.config['candidate_profile'] = '../public'
+        self.assertTrue(self.reasons())
 
     def test_policy_blocked(self):
         self.config['status'] = 'BLOCKED'

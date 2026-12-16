@@ -27,3 +27,6 @@
 
 ## PA-07
 `docs/VISUAL_ASSET_OPTIMIZATION.md` の8.49MB候補は公開用ビルダーとは別系統。原本・派生のハッシュ照合、実機互換性と公開承認の後、正式採用する。
+
+## PA-08.1（後続変更）
+publicモードは承認ゲートを通過後、`public-build-policy.json` の `candidate_profile` で選択されたPA-07候補を `scripts/validate-release.py` で復元照合し、承認済みSHA256・規約等を検証する。candidateモードは引き続き旧PA-05ローカル候補。詳細 `docs/PUBLIC_RELEASE_VALIDATION.md`。現状BLOCKED、正式public成功経路は未試験。
