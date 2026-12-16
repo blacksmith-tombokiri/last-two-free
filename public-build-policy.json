@@ -1,5 +1,5 @@
 {
-  "version": "PA-08.1",
+  "version": "PA-08.3",
   "candidate_profile": "opus64",
   "status": "BLOCKED",
   "scope": "game-artifact-only",
@@ -7,6 +7,7 @@
     "owner": null,
     "evidence": null,
     "terms_version": null,
+    "report_url": "https://github.com/blacksmith-tombokiri/last-two-free/issues/new?title=Rights%20report",
     "private_contact": null,
     "artifact_sha256": null,
     "checks": {
