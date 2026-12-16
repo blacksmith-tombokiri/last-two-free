@@ -104,6 +104,26 @@ def validate_peak_report(report):
         validate_peak(track.get('derived_decode', {}).get('peak'), track.get('derived_true_peak_dbtp'), track.get('rms_delta_db'))
 
 
+RAW_MIX_BOUND = b'const LT_AUDIO_BGM_BOUND=1.40;'
+
+
+def mix_bound_marker(tracks):
+    # 0.02 linear headroom on rounded measured true peak; also cover sample peak.
+    if len(tracks) != 5:
+        raise ValueError('Incomplete BGM mix evidence')
+    for t in tracks:
+        validate_peak(t['derived_decode']['peak'], t['derived_true_peak_dbtp'], t['rms_delta_db'])
+    peak = max(max(t['derived_decode']['peak'], 10 ** (t['derived_true_peak_dbtp']/20)) for t in tracks)
+    bound = max(0.81, math.ceil((peak + 0.02)*100)/100)
+    return f'const LT_AUDIO_BGM_BOUND={bound:.2f};'.encode('ascii')
+
+
+def replace_mix_bound(data, old, new):
+    if data.count(old) != 1 or (old != new and new in data):
+        raise ValueError('Missing or duplicate audio mix bound')
+    return data.replace(old, new, 1)
+
+
 def replace_payload(html, old, new, old_prefix, new_prefix):
     a = old_prefix.encode() + base64.b64encode(old)
     b = new_prefix.encode() + base64.b64encode(new)
@@ -158,6 +178,7 @@ def build(root, profile):
             prefix = 'data:audio/ogg;base64,' if suffix == '.ogg' else 'data:audio/mpeg;base64,'
             html = replace_payload(html, original, derived, a['prefix'], prefix)
             rows.append({'path': rel, 'original_sha256': sha(original), 'derived_sha256': sha(derived), 'original_bytes': len(original), 'derived_bytes': len(derived), 'codec': info['streams'][0]['codec_name'], 'sample_rate': int(info['streams'][0]['sample_rate']), 'channels': info['streams'][0]['channels'], 'loop_tags': loops, 'original_decode': before, 'derived_decode': after, 'duration_delta_ms': delta/48, 'rms_delta_db': gain, 'derived_true_peak_dbtp': true_peak})
+    html = replace_mix_bound(html, RAW_MIX_BOUND, mix_bound_marker(rows))
     # Verify original SE payloads were not changed.
     for a in manifest['assets'].values():
         rel = a['path']
