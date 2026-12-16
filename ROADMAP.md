@@ -21,7 +21,7 @@
 | 0.10.11 / PA-09.1-2 | RELEASE INFRASTRUCTURE | 保守性監査・候補管理main統合済み |
 | 0.10.11 / PA-09.3 | GITHUB PAGES HOSTING DESIGN | GitHub Pages・PostHog採用、配信未設定 |
 | 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | ローカル合格、実配信試験待ち |
-| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL決定、開発repo改名案・公開専用repo作成待ち |
+| 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL確定、既存repoのgh-pages設定待ち |
 | 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
 | 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
@@ -33,4 +33,4 @@
 | 0.12以降 | PLAY EXPERIENCE / DRAMATIC / REPLAYABILITY / PRODUCT PACKAGE | 計画 |
 SP-10（素材利用許諾）は公開前必須。今版は容量削減のうち開発資産整理のみ。素材圧縮・Pages公開・実機検証は次工程。版番号は提案。
 
-将来構想：LAST-TWO PRO（有料版）。FREEと共通コアを活用する方針案。PRO配信先・認証・課金は別途設計し、GitHub Pagesの商用利用条件を確認する。
+将来構想：LAST-TWO PRO（有料版）はZIP販売。FREEとの共通コアは方針案。PRO専用ソース・販売用ZIPは公開FREE repoに登録しない。販売チャネル・素材許諾・配布設計は別途。
