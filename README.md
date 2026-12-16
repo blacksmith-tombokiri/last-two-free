@@ -28,3 +28,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-07 画像・フォント軽量化
 `docs/VISUAL_ASSET_OPTIMIZATION.md`。PA-06候補生成後 `python scripts/optimize-visual.py --profile opus64`。原本と公開ゲートを維持。未収録文字は端末書体にフォールバック。
+
+## PA-08 公開前総合監査
+`docs/PUBLIC_RELEASE_VALIDATION.md`。`python scripts/validate-release.py --profile opus64` でローカル候補の原本・派生・ゲームソース整合性を照合。公開用ビルドは承認後に選択した軽量候補を検証。現状BLOCKED。
