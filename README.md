@@ -37,3 +37,6 @@ RESEARCH ZIPは旧版の除外ファイルと変更前ファイル。通常開�
 
 ## PA-09 公開後の更新・候補管理
 `docs/PUBLIC_RELEASE_INFRASTRUCTURE.md`。`python scripts/prepare-release.py prepare rc-0-10-12` で隔離ビルド・復元監査・版別保管、`python scripts/prepare-release.py verify rc-0-10-12` で保管候補の整合性確認。公開承認・デプロイは別。生成HTMLと原音はGitに登録しない。
+
+## PA-09.3 配信方式
+GitHub PagesとPostHogを採用（Supabaseなし）。詳細 `docs/GITHUB_PAGES_HOSTING_PA093.md`。公開専用リポジトリを分離する方針。現時点でPagesは未設定、公開BLOCKED。
