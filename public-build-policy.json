@@ -1,0 +1,19 @@
+{
+  "version": "PA-05.1",
+  "status": "BLOCKED",
+  "scope": "game-artifact-only",
+  "approval": {
+    "owner": null,
+    "evidence": null,
+    "terms_version": null,
+    "private_contact": null,
+    "artifact_sha256": null,
+    "checks": {
+      "asset_rights": null,
+      "audio_rights": null,
+      "terms_and_reporting": null,
+      "browser_regression": null,
+      "pa08_artifact_review": null
+    }
+  }
+}
