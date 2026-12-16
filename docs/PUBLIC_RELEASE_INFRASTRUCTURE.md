@@ -37,3 +37,6 @@ All under ignored dist. Do not upload archive, intermediate, reports, raw assets
 - Existing candidate re-archive + isolated fresh rebuild: both final HTML 8,505,150 bytes, SHA256 81dca1d46faa7103ff7b6d2b506b3dfca47a7a265a24c08dabbc1bb755c138db. All four archived payloads and 161 input fingerprints identical. Restored both intermediate stages in disposable directory and passed existing validate_candidate audit; after a one-line source modification stale candidate rejected. No game source changed for PA-09.
 - New eight source-only fixture tests pass (roundtrip, no overwrite, second version, modified HTML, extra file, invalid ID, report mismatch cleanup, symlink output). CI runs test-prepare-release.py. Fresh build tested with opus64 only. No browser persistence, other product browsers, audio listening, hosting/real rollback or public gate approval claimed.
 - No public release, no deployment, no private assets or generated HTML committed. PR #15 (candidate evidence) remains separate; merge/review both before final approval.
+
+## PA-09.3 配信先採用決定
+GitHub + GitHub Pages + PostHogのみを採用。詳細と可視性確認、配信・復帰・分析導入順序は docs/GITHUB_PAGES_HOSTING_PA093.md。既存開発repoは現在Public、Private化は運営者の設定変更が必要。公開専用repo名は仮案。公開ゲートと運営者の最終承認を維持。
