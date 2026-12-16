@@ -43,3 +43,6 @@
 
 ## PA-08.10 音源利用承認
 `audio-clearance.json` / `scripts/check-audio-clearance.py` / `docs/PROVIDER_REVIEW_PA082.md`。運営者承認と公式原本照合・公開承認を区別し、原音非公開を維持。
+
+## PA-09.4 配信更新・復帰
+`scripts/pages-release.py` / `scripts/test-pages-release.py` / `docs/PAGES_UPDATE_ROLLBACK_PA094.md`。公開ゲート付きローカル配信コミット生成、実配信は別承認。

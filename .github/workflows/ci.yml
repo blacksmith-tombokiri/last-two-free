@@ -21,6 +21,7 @@ jobs:
       - run: python scripts/test-visual-optimization.py
       - run: python scripts/test-release-validation.py
       - run: python scripts/test-prepare-release.py
+      - run: python scripts/test-pages-release.py
       - run: node --check src/ui/terms-preview.js
       - run: python -m py_compile scripts/build-terms-preview.py scripts/test-terms-preview.py
       - run: python scripts/manage-assets.py check-tracked

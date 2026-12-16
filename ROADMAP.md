@@ -20,7 +20,7 @@
 | 0.10.11 / PA-08.11 | FINAL RELEASE CANDIDATE | 規約1.0・8.505MB・Chromium回帰合格、実ブラウザ・公開承認待ち |
 | 0.10.11 / PA-09.1-2 | RELEASE INFRASTRUCTURE | 保守性監査・候補管理main統合済み |
 | 0.10.11 / PA-09.3 | GITHUB PAGES HOSTING DESIGN | GitHub Pages・PostHog採用、配信未設定 |
-| 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | ローカル合格、実配信試験待ち |
+| 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | 配信用コミット生成・ローカルGit更新/復帰10試験合格、実配信待ち |
 | 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | FREE URL確定、既存repoのgh-pages設定待ち |
 | 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
 | 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |

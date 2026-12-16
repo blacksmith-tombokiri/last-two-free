@@ -54,3 +54,7 @@
 
 ## PA-08.11 FINAL RELEASE CANDIDATE
 - 規約1.0搭載の8,505,150 bytes候補を再生成し復元監査、Chromium実HTML計33対局・6,307進行ステップ・戦績試験合格。公開BLOCKED、実機等残件。詳細 docs/FINAL_RELEASE_CANDIDATE_PA0811.md。
+
+## PA-09.4 UPDATE & ROLLBACK
+- 公開ゲート・候補復元・承認済みSHA256を確認し、index.html/.nojekyllのみの配信用Gitコミットをローカル生成。ref変更・pushなし。旧版復帰も現行承認と整合検査を要求。
+- 合成HTML・ローカルGitで10試験合格（初回、更新、復帰、古いpush拒否など）。実Pages・永続保存試験は残件。公開BLOCKED維持。

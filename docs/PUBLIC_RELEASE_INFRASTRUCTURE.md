@@ -40,3 +40,6 @@ All under ignored dist. Do not upload archive, intermediate, reports, raw assets
 
 ## PA-09.3 配信先採用決定
 GitHub + GitHub Pages + PostHogのみを採用。詳細と可視性確認、配信・復帰・分析導入順序は docs/GITHUB_PAGES_HOSTING_PA093.md。運営者決定により既存last-two-free（Public）を維持し、mainとgh-pagesで開発・配信を分離。FREE URLは /last-two-free/。PROは将来ZIP販売。ソース非公開化・repo改名・新規配信用repo案は撤回。公開ゲートと運営者の最終承認を維持。
+
+## PA-09.4 更新・復帰実装
+`docs/PAGES_UPDATE_ROLLBACK_PA094.md`。配信対象は既存repoのgh-pages。`scripts/pages-release.py` は公開承認済み成果物のみをローカル配信用コミットにする。初回独立履歴、更新・復帰は現headを親にして非force push。実Pages設定と配信は別。公開BLOCKED。
