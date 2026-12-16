@@ -38,3 +38,5 @@
 
 ## PA-08.2 規約と権利報告
 `src/ui/terms-preview.js` / `scripts/build-terms-preview.py` / `scripts/test-terms-preview.py` / `docs/RELEASE_TERMS_AND_REPORTING.md` / `docs/PROVIDER_REVIEW_PA082.md`。
+
+利用規約Ver.1.0を運営者確定。規約表示・同意版の厳密照合は scripts/build-public.py、回帰試験は scripts/test-public-build.py。公開承認は別。
