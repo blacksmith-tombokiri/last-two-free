@@ -13,7 +13,7 @@ game = "const $=id=>document.getElementById(id);let selectedMenu='options',analy
 game += '\n'.join(read('src/analytics/' + p + '.js') for p in ('core','events','consent','boot'))
 game += '\nwindow.fixtureStarted=true;'
 terms = read('src/ui/terms-preview.js')
-html = '<header><div class="header-actions"></div></header>' + section + '<footer></footer><script type="text/plain" id="ltGatedGame">' + game + '</script><pre hidden id="ltTermsLicenses">Synthetic license notice</pre><script>' + terms + '</script>'
+html = '<meta charset="utf-8"><header><div class="header-actions"></div></header>' + section + '<footer></footer><script type="text/plain" id="ltGatedGame">' + game + '</script><pre hidden id="ltTermsLicenses">Synthetic license notice</pre><script>' + terms + '</script>'
 url = 'https://blacksmith-tombokiri.github.io/last-two-free/'
 terms_key = 'last-two.terms.accepted'
 consent_key = 'last-two.analytics.consent.v1'
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     external, errors = [], []
     def route(r):
         if r.request.url == url and r.request.resource_type == 'document':
-            r.fulfill(status=200, content_type='text/html', body=html, headers={'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'"})
+            r.fulfill(status=200, content_type='text/html; charset=utf-8', body=html, headers={'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'"})
         elif r.request.url == 'https://blacksmith-tombokiri.github.io/favicon.ico':
             r.fulfill(status=204, body='')
         else:
