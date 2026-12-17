@@ -25,7 +25,7 @@ with sync_playwright() as p:
  opts={'args':['--no-sandbox','--disable-dev-shm-usage']}
  if os.environ.get('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
  browser=p.chromium.launch(**opts)
- context=browser.new_context(service_workers='block')
+ context=browser.new_context(service_workers='block');context.set_default_timeout(10000)
  posts=[]; external=[];cors={'allow':True};errors=[]
  context.on('page',lambda page:page.on('pageerror',lambda e:errors.append(str(e))))
  def route(r):
@@ -42,22 +42,22 @@ with sync_playwright() as p:
   elif req.url==origin+'/favicon.ico':r.fulfill(status=204,body='')
   else:external.append(req.url);r.abort()
  context.route('**/*',route)
- a=context.new_page();a.goto(url);a.wait_for_function('window.ready===true')
+ a=context.new_page();a.goto(url);a.wait_for_function('()=>window.ready===true')
  a.click('#help');assert len(posts)==0;assert a.evaluate("localStorage.getItem('last-two.analytics.distinct.v1')") is None
- a.click('#allow');a.wait_for_function('window.results.length===1');assert a.evaluate('results[0]') is True
+ a.click('#allow');a.wait_for_function('()=>window.results.length===1');assert a.evaluate('results[0]') is True
  assert posts[0]['body']['event']=='app_open';first=posts[0]['body']['distinct_id']
  assert posts[0]['body']['properties']['$geoip_disable'] is True
  assert posts[0]['body']['properties']['$process_person_profile'] is False
  assert 'cookie' not in posts[0]['headers'] and 'referer' not in posts[0]['headers']
- a.click('#help');a.wait_for_function('results.length===3');assert a.evaluate('results.every(Boolean)')
- b=context.new_page();b.goto(url);b.wait_for_function('results.length===1')
+ a.click('#help');a.wait_for_function('()=>results.length===3');assert a.evaluate('results.every(Boolean)')
+ b=context.new_page();b.goto(url);b.wait_for_function('()=>results.length===1')
  assert posts[-1]['body']['distinct_id']==first
- b.click('#deny');a.wait_for_function("qa.status().state==='off'")
+ b.click('#deny');a.wait_for_function("()=>qa.status().state==='off'")
  n=len(posts);a.click('#help');b.click('#help');assert len(posts)==n
  assert a.evaluate("localStorage.getItem('last-two.analytics.distinct.v1')") is None
- a.click('#allow');a.wait_for_function('results.length===4');assert posts[-1]['body']['distinct_id']!=first
+ a.click('#allow');a.wait_for_function('()=>results.length===4');assert posts[-1]['body']['distinct_id']!=first
  cors['allow']=False
- a.click('#help');a.wait_for_function('results.length===6')
+ a.click('#help');a.wait_for_function('()=>results.length===6')
  assert a.evaluate('results.slice(-2).every(v=>v===false)')
  a.click('#deny');n=len(posts);a.click('#help');assert len(posts)==n
  assert not external,external
