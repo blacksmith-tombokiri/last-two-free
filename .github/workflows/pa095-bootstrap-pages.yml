@@ -1,0 +1,53 @@
+name: PA-09.5 bootstrap Pages
+on:
+  push:
+    branches: [pa-09-5-production-environment]
+    paths: ['.github/workflows/pa095-bootstrap-pages.yml']
+permissions:
+  contents: write
+concurrency:
+  group: pa095-pages-bootstrap
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    if: github.repository == 'blacksmith-tombokiri/last-two-free' && github.ref == 'refs/heads/pa-09-5-production-environment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Create independent synthetic fixture branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, urllib.error, urllib.request
+          repo = 'blacksmith-tombokiri/last-two-free'
+          base = 'https://api.github.com/repos/' + repo
+          token = os.environ['GH_TOKEN']
+          def api(method, path, data=None):
+              req = urllib.request.Request(base + path, method=method,
+                  data=None if data is None else json.dumps(data).encode(),
+                  headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+                           'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json'})
+              with urllib.request.urlopen(req, timeout=30) as res:
+                  return json.load(res)
+          try:
+              api('GET', '/git/ref/heads/gh-pages')
+          except urllib.error.HTTPError as e:
+              if e.code != 404: raise
+          else:
+              raise SystemExit('gh-pages already exists; refusing to modify it.')
+          html = "<!doctype html>\n<html lang=\"ja\"><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>LAST-TWO | PA-09.5 environment test</title>\n<body><h1>LAST-TWO</h1><p>PA-09.5 environment test — fixture v1</p>\n<p>ゲーム本体は未公開です。</p>\n<button id=\"save\">Save test value</button> <button id=\"clear\">Clear test value</button>\n<p id=\"status\" role=\"status\"></p>\n<script>\nconst key = 'last-two.pa095.fixture.v1';\nconst status = document.getElementById('status');\nfunction show() { try { status.textContent = localStorage.getItem(key) === 'PA095-OK' ? 'PA095-OK' : 'Not saved'; } catch (_) { status.textContent = 'Storage unavailable'; } }\ndocument.getElementById('save').onclick = () => { try { localStorage.setItem(key,'PA095-OK'); } catch (_) {} show(); };\ndocument.getElementById('clear').onclick = () => { try { localStorage.removeItem(key); } catch (_) {} show(); };\nshow();\n</script></body></html>\n"
+          tree = api('POST','/git/trees',{'tree':[
+              {'path':'index.html','mode':'100644','type':'blob','content':html},
+              {'path':'.nojekyll','mode':'100644','type':'blob','content':''}
+          ]})
+          assert set(e['path'] for e in tree['tree']) == {'index.html','.nojekyll'}
+          commit = api('POST','/git/commits',{'message':'PA-09.5: initialize independent Pages fixture','tree':tree['sha'],'parents':[]})
+          assert not commit['parents']
+          ref = api('POST','/git/refs',{'ref':'refs/heads/gh-pages','sha':commit['sha']})
+          assert ref['object']['sha'] == commit['sha']
+          print('Pages root commit:', commit['sha'])
+          print('HTML SHA256:', hashlib.sha256(html.encode()).hexdigest())
+          PY
