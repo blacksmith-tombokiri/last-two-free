@@ -33,7 +33,7 @@ with sync_playwright() as p:
   if req.url==url and req.resource_type=='document':
    r.fulfill(status=200,content_type='text/html; charset=utf-8',body=html,headers={'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; connect-src https://us.i.posthog.com"})
   elif req.url==endpoint:
-   headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type'} if cors['allow'] else {}
+   headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type'} if cors['allow'] else {'Access-Control-Allow-Origin':'https://invalid.example','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'content-type'}
    if req.method=='OPTIONS':r.fulfill(status=204,headers=headers,body='')
    elif req.method=='POST':
     posts.append({'body':req.post_data_json,'headers':req.headers})
@@ -58,7 +58,7 @@ with sync_playwright() as p:
  a.click('#allow');a.wait_for_function('()=>results.length===4');assert posts[-1]['body']['distinct_id']!=first
  cors['allow']=False
  a.click('#help');a.wait_for_function('()=>results.length===6')
- assert a.evaluate('results.slice(-2).every(v=>v===false)')
+ assert a.evaluate('results.slice(-2).every(v=>v===false)'),a.evaluate('results')
  a.click('#deny');n=len(posts);a.click('#help');assert len(posts)==n
  assert not external,external
  assert not errors,errors
