@@ -1,36 +1,23 @@
 # PA-09.5 PRODUCTION ENVIRONMENT
-2026-12-16 / preparation only. Operator selected existing public repository and fixed URL. No actual Pages configuration or deployment in this task.
- 
-## Status audit
-- Repository blacksmith-tombokiri/last-two-free, visibility public, admin/push permissions confirmed by connector, default main. main 63dba1bfcff601753f86708223004cf05af6fdd3, push CI 49806110358 success. gh-pages branch search empty.
-- public-build-policy.json BLOCKED. No game, audio, private archive, release candidate or credentials uploaded.
-- Available GitHub connector cannot create a parentless commit (parent_sha required) or configure Pages. Do not create gh-pages from main. Use operator-authenticated Git push with independent history instead.
+2026-12-17 / independent branch initialized. Pages settings, live HTTPS verification and update/rollback checks pending.
 
-## Synthetic fixture handoff
-Local standalone Git bundle last-two-pages-fixtures.bundle (provided separately to operator), no dependencies on development history. Each commit has exactly index.html and empty .nojekyll, HTML 1520 bytes. No game/audio/external requests; noindex is advisory, not access control. Only key last-two.pa095.fixture.v1 used, fixed value PA095-OK; delete only that key. 
+## Current status
+- Repository blacksmith-tombokiri/last-two-free, public; default main. Original main 63dba1bfcff601753f86708223004cf05af6fdd3. Source CI is independent.
+- User authorized one-time GitHub Actions bootstrap instead of local Git installation. Workflow commit f129f984cd9869bfefd2b4849788aa2c9d8b2b97 on pa-09-5-production-environment; Actions run 50028276851 completed successfully. Workflow removed in 8ba6178a3619584f607d3ae7e4ab88a745d641f7. No ongoing deployment automation or main change.
+- The workflow used only contents:write, no checkout or external action, created a fresh two-file tree and root commit (parents empty), then created gh-pages with atomic create-ref, refusing an existing branch. Remote files verified against the generated fixture.
+- public-build-policy.json remains BLOCKED. No game, audio, private archive, candidate or credentials uploaded.
+
+## Actual current Pages fixture
 | Ref | Commit | HTML SHA256 |
 |---|---|---|
-| fixture-v1 | 1bed33027bebb4437046a4ba50f12d0178b5f76b | 153aaa5a400ae9b9b71c98410c12755d1d5ddabc77117a5888aa4d8952240cf9 |
-| fixture-v2 | 49a0f1dae7caf9cf5118e3eb05f500f5bf7c83ec | 652931c42056a2494b0583fb4ee2fec135dbf3991acbddfac858faeccaef438e |
-| fixture-rollback | ddfa77a07f1556bd939980aa3f1a1855954c526e | 153aaa5a400ae9b9b71c98410c12755d1d5ddabc77117a5888aa4d8952240cf9 |
+| gh-pages / fixture v1 | d5bae219aa70ffbf1f59d4fd3c6a8e635a8118f8 | 7257d6d705ad7d5032e07b1741385e5419ff59931a4bb532064bcab559efab0e |
 
-Bundle verified locally, root has one commit, local bare Git remote accepted v1 -> v2 -> rollback in order without force; exact trees and HTML hashes verified at each step. Browser localhost access blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR); native persistence not tested. No remote push performed.
+Exactly index.html (999 bytes, UTF-8) and empty .nojekyll. No game/audio/external requests. noindex is advisory, not access control. Synthetic localStorage key last-two.pa095.fixture.v1, value PA095-OK; clear only that key. Prior local fixture bundle has a different root and is superseded for remote operations; do not push its commits to this branch.
 
 ## Operator activation
-In a separate directory (not development checkout), clone the bundle after download:
-```sh
-git clone --branch fixture-v1 last-two-pages-fixtures.bundle last-two-pages-test
-cd last-two-pages-test
-git remote add production https://github.com/blacksmith-tombokiri/last-two-free.git
-git ls-remote --heads production refs/heads/gh-pages
-```
-Proceed only if ls-remote succeeds and returns no branch. With explicit operator authorization, push just fixture-v1:
-```sh
-git push production refs/heads/fixture-v1:refs/heads/gh-pages
-```
-Settings > Pages > Build and deployment > Deploy from a branch > gh-pages > /(root) > Save; confirm Enforce HTTPS where available. https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site . Never select main. Check Pages workflow success; confirm fixed HTTPS URL serves v1 and exact decoded HTML SHA256. If GitHub does not publish due to author verification, use an operator-authored fixture commit on top of the same branch, without modifying HTML, and record new head before preparing subsequent commits. Do not force push. Do not move to next step until current version verified.
+Settings > Pages > Build and deployment > Deploy from a branch > gh-pages > /(root) > Save; confirm Enforce HTTPS where available. Never select main. Confirm the Pages workflow and stable HTTPS URL https://blacksmith-tombokiri.github.io/last-two-free/ serves exact fixture v1 decoded HTML hash above. If Pages does not deploy, inspect build status and author/trigger requirements before making further changes; GITHUB_TOKEN pushes do not automatically trigger Pages builds. No Pages settings or live tests have been performed yet.
 
-On v1 click save and verify OK. Then push refs/remotes/origin/fixture-v2:refs/heads/gh-pages and verify new page version, hash and existing test value after reload. Then push refs/remotes/origin/fixture-rollback:refs/heads/gh-pages and verify original page hash and test value. These refs exist after normal bundle clone; inspect before use. If remote head differs from planned parent, stop and review. Clear fixture key only after test. Test actual browser persistence across restart as well; no real game saves tested. Actual setup, HTTPS, live hash, update/rollback and persistence remain pending. Initial game release must use current fixture head and hash as explicit parent/previous SHA in pages-release.py, with full approval and real-game regression; fixture is not game approval. No PostHog traffic or settings yet.
+On v1 click save and verify PA095-OK; reload/reopen and verify persistence. For subsequent v2 and rollback fixture tests, create new commits with the actual current remote fixture as parent, verify two-file tree/hash, and advance with no force. Verify served hash, displayed version and preserved fixture value after each change; clear only fixture key after testing. Initial game release must use verified current fixture head/hash as parent/previous SHA in pages-release.py with exact artifact approval and real-game regression. Fixture is not game approval.
 
 ## Next
-PA-09.6 PostHog only, Terms 1.1 and consent review. PA-09.7 re-generate full optimized candidate, run real-game validations, obtain exact release approval before push. 
+PA-09.6 PostHog only, Terms 1.1 and consent review. PA-09.7 regenerate full optimized candidate, run real-game validations, obtain exact release approval before push.
