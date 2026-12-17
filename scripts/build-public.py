@@ -135,6 +135,11 @@ def verify_public(data, approval):
     shown_version = re.findall('規約バージョン：'.encode('utf-8') + rb'([^<]+)</p>', data)
     if configured_version != [version.encode('ascii')] or shown_version != [version.encode('ascii')]:
         raise ValueError('Terms version does not match approved configuration')
+    # Formal 1.1 includes the shared privacy notice and independently selectable consent.
+    if version == '1.1':
+        for marker in (b'id="analyticsPrivacyNotice"', b'id="ltPrivacyNotice"', b'id="analyticsAllow"', b'id="analyticsDeny"', b'https://posthog.com/privacy'):
+            if data.count(marker) != 1:
+                raise ValueError('Missing or duplicate 1.1 privacy/consent content: ' + marker.decode())
     # Bind the actual configured UI address to the approved optional contact.
     contact = approval.get('private_contact')
     if contact is not None and contact != '' and (not isinstance(contact, str) or not CONTACT_RE.fullmatch(contact)):

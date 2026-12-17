@@ -5,23 +5,25 @@ const LTAnalyticsConsent=(()=>{
  const DENIED='v1:off';
  const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
  const official=l=>l?.origin==='https://blacksmith-tombokiri.github.io'&&['/last-two-free/','/last-two-free/index.html'].includes(l.pathname);
- function create({enabled=false,revision='preview-v1',projectToken='',appVersion='',getStorage=()=>globalThis.localStorage,
-  getLocation=()=>globalThis.location,uuid=()=>globalThis.crypto.randomUUID(),width=()=>globalThis.innerWidth,
+ function create({enabled=false,revision='preview-1-1',projectToken='',appVersion='',getStorage=()=>globalThis.localStorage,
+  getLocation=()=>globalThis.location,termsAccepted=()=>false,uuid=()=>globalThis.crypto.randomUUID(),width=()=>globalThis.innerWidth,
   createTransport=options=>LTAnalyticsCore.create(options),createEvents=options=>LTAnalyticsEvents.create(options)}={}){
   const PREFIX=revision+':on:';
   const granted=v=>typeof v==='string'&&v.startsWith(PREFIX)&&UUID.test(v.slice(PREFIX.length));
-  const canSend=enabled===true&&typeof revision==='string'&&/^[a-z0-9-]+$/.test(revision)&&revision!=='preview-v1';
+  const canSend=enabled===true&&typeof revision==='string'&&/^[a-z0-9-]+$/.test(revision)&&!revision.startsWith('preview-');
   let active=null, blocked=false, issue='';
   const available=()=>{try{return official(getLocation());}catch(_){return false;}};
   const read=()=>getStorage().getItem(KEY);
   function put(value){const s=getStorage();s.setItem(KEY,value);return s.getItem(KEY)===value;}
   function clearId(){try{const s=getStorage();s.removeItem(ID);return s.getItem(ID)===null;}catch(_){return false;}}
   function stop(){const old=active;active=null;if(old)try{old.transport.revoke({removeIdentity:false});}catch(_){}}
-  function matches(epoch){try{return !blocked&&available()&&read()===epoch;}catch(_){return false;}}
+  function termsOK(){try{return termsAccepted()===true;}catch(_){return false;}}
+  function matches(epoch){try{return !blocked&&available()&&termsOK()&&read()===epoch;}catch(_){return false;}}
   function sync(){
    if(!available()){stop();return 'unavailable';}
    let raw;try{raw=read();}catch(_){stop();return 'error';}
    if(blocked){stop();return 'error';}
+   if(canSend&&!termsOK()){stop();return 'terms';}
    if(active&&active.epoch!==raw)stop();
    if(!granted(raw))return raw===DENIED?'off':'unset';
    if(canSend&&!active){
@@ -48,6 +50,7 @@ const LTAnalyticsConsent=(()=>{
   function choose(on){
    if(!available())return false;
    if(on!==true)return deny();
+   if(canSend&&!termsOK())return false;
    if(!blocked&&sync()==='on')return true;
    // Clean up any old ID before a new grant; never revive an old transport.
    stop();blocked=true;issue='';
@@ -70,5 +73,5 @@ const LTAnalyticsConsent=(()=>{
  return Object.freeze({create,key:KEY});
 })();
 // Transport activation requires subsequent disclosure review and explicit configuration.
-const LTConsent=LTAnalyticsConsent.create();
+const LTConsent=LTAnalyticsConsent.create({termsAccepted:()=>globalThis.localStorage.getItem('last-two.terms.accepted')==='1.1'});
 const LTAnalytics=LTConsent.hooks;

@@ -58,3 +58,6 @@
 
 ## PA-09.6.4 計測同意管理
 `src/analytics/consent.js` / `src/analytics/boot.js` / `scripts/test-analytics-consent.cjs` / `docs/ANALYTICS_CONSENT_PA0964.md`。任意・初期OFF、OPTIONS選択、別タブ同期、撤回・再同意、準備版許可は送信不可。
+
+## PA-09.6.5 規約・プライバシー通知
+`src/ui/terms-preview.js` / `src/index.template.html` / `src/analytics/consent.js` / `docs/PRIVACY_PA0965.md`。規約1.1候補、任意同意と分離、通知共有、現行規約・同意世代確認、送信無効。

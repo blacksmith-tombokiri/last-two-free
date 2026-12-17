@@ -110,6 +110,21 @@ class PublicBuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Terms version does not match'):
                     b.verify_public(data, self.config['approval'])
 
+    def test_privacy_notice_for_terms_1_1(self):
+        data = self.data.replace(b"const version='1.0'", b"const version='1.1'").replace('規約バージョン：1.0'.encode(), '規約バージョン：1.1'.encode())
+        approval = self.config['approval']
+        approval['terms_version'] = '1.1'
+        approval['artifact_sha256'] = b.digest(data)
+        with self.assertRaisesRegex(ValueError, 'privacy/consent'):
+            b.verify_public(data, approval)
+        data += b' id="analyticsPrivacyNotice" id="ltPrivacyNotice" id="analyticsAllow" id="analyticsDeny" https://posthog.com/privacy'
+        approval['artifact_sha256'] = b.digest(data)
+        b.verify_public(data, approval)
+        data += b' id="analyticsPrivacyNotice"'
+        approval['artifact_sha256'] = b.digest(data)
+        with self.assertRaisesRegex(ValueError, 'privacy/consent'):
+            b.verify_public(data, approval)
+
     def test_invalid_formal_version(self):
         for version in ('draft', '1', 'TERMS-1', '1.0-invalid'):
             with self.subTest(version=version):

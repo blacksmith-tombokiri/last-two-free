@@ -10,7 +10,7 @@ function fixture(){
  const map=new Map(), requests=[], signals=[], pending=[];
  let nonce=0, identities=0, failRead=false, failSet=false, failRemove=false, hold=false;
  const storage={getItem:k=>{if(failRead)throw Error('read');return map.get(k)??null;},setItem:(k,v)=>{if(failSet)throw Error('set');map.set(k,v);},removeItem:k=>{if(failRemove)throw Error('remove');map.delete(k);}};
- const make=(opts={})=>factory.create({enabled:true,revision:'test-v1',projectToken:'phc_synthetic_only',appVersion:'0.10.11',
+ const make=(opts={})=>factory.create({enabled:true,revision:'test-v1',projectToken:'phc_synthetic_only',appVersion:'0.10.11',termsAccepted:()=>true,
   getStorage:()=>storage,getLocation:()=>location,uuid:()=>uuid(++nonce),width:()=>800,
   createTransport:options=>{const t=core.create({...options,randomId:()=>uuid(100+(++identities)),isOnline:()=>true,
    fetcher:async(_,o)=>{requests.push(JSON.parse(o.body));signals.push(o.signal);if(hold)return new Promise(()=>{});return {ok:true};}});
@@ -68,7 +68,7 @@ test('source UI is optional, independent, trusted, and no network activation',()
  assert.match(html,/role="status" aria-live="polite">OFF（初期設定）/);
  assert.match(boot,/if\(e\.isTrusted\)\{LTConsent\.choose\(true\)/);
  assert.match(boot,/addEventListener\('storage'/);
- assert.match(src,/const LTConsent=LTAnalyticsConsent\.create\(\);/);
+ assert.match(src,/const LTConsent=LTAnalyticsConsent\.create\(\{termsAccepted:/);
  assert.doesNotMatch(read('src/ui/config-options.js'),/analyticsConsent|analyticsAllow|analyticsDeny/);
  assert.match(html,/connect-src 'none'/);
 });
@@ -88,4 +88,31 @@ test('actual boot UI only accepts trusted clicks and refreshes on cross-tab even
 test('withdrawal before queued fetch microtask prevents transmission across tabs',async()=>{
  const f=fixture(),a=f.make(),b=f.make();a.choose(true);b.status();await f.drain();const n=f.requests.length;
  a.hooks.start(game());b.choose(false);a.sync();await f.drain();assert.equal(f.requests.length,n);assert.equal(f.map.has(ID),false);
+});
+
+test('new disclosure invalidates old preview, and every preview revision is inert',async()=>{
+ const f=fixture();const old=f.make({revision:'preview-v1'});old.choose(true);
+ const next=f.make({revision:'preview-1-1'});assert.equal(next.status().state,'unset');
+ assert.ok(next.choose(true));next.hooks.start(game());await f.drain();
+ assert.equal(next.status().enabled,false);assert.equal(f.requests.length,0);assert.equal(f.map.has(ID),false);
+ assert.equal(f.make({revision:'privacy-1-1'}).status().state,'unset');
+});
+test('mandatory terms acceptance alone is insufficient and current terms are checked live',async()=>{
+ const f=fixture();let accepted=false;
+ const a=f.make({revision:'privacy-1-1',termsAccepted:()=>accepted});
+ assert.equal(a.status().state,'terms');assert.equal(a.choose(true),false);accepted=true;
+ a.hooks.start(game());await f.drain();assert.equal(f.requests.length,0);
+ assert.ok(a.choose(true));await f.drain();const g=game();a.hooks.start(g);await f.drain();
+ accepted=false;a.hooks.complete(g,end);await f.drain();assert.equal(a.status().state,'terms');
+ assert.deepEqual(f.requests.map(x=>x.event),['app_open','game_start']);
+ accepted=true;a.hooks.complete(g,end);await f.drain();assert.equal(f.requests.some(x=>x.event==='game_complete'),false);
+});
+test('privacy notice is shared by mandatory terms and separate optional UI',()=>{
+ const html=read('src/index.template.html'),terms=read('src/ui/terms-preview.js');
+ for(const phrase of ['PostHog, Inc.','US Cloud','IPアドレス','ランダムID','初期設定はOFF','既送信','無料プランの標準イベント保存期間は1年','問い合わせ窓口は準備中'])assert.ok(html.includes(phrase),phrase);
+ assert.match(terms,/const version='1\.1', key='last-two\.terms\.accepted'/);
+ assert.match(terms,/計測への許可は本規約への同意には含まれません/);
+ assert.match(terms,/document\.getElementById\('analyticsPrivacyNotice'\)/);
+ assert.doesNotMatch(terms,/LTConsent\.choose|analyticsAllow/);
+ assert.match(html,/connect-src 'none'/);
 });

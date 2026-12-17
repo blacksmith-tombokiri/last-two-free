@@ -5,15 +5,15 @@
  if(!allow||!deny||!status)return;
  function render(){
   const s=LTConsent.status();
-  const labels={unset:'OFF（未選択）',off:'OFF（拒否済み）',on:'ON（許可済み）',unavailable:'OFF（本番URL以外）',error:'OFF（保存エラー）'};
+  const labels={unset:'OFF（未選択）',off:'OFF（拒否済み）',on:'ON（許可済み）',unavailable:'OFF（本番URL以外）',error:'OFF（保存エラー）',terms:'OFF（現行規約の同意を確認できません）'};
   const warnings={'deny-storage':'拒否の保存に失敗しました。このタブでは停止しました。他のタブを閉じ、サイトデータを削除してください。','identity-storage':'計測IDの削除を確認できません。拒否または許可を再試行してください。','grant-storage':'許可を保存できませんでした。計測は停止しています。'};
   status.textContent=labels[s.state]+(s.enabled?'':' / 計測機能は準備中です。')+(s.issue?' '+warnings[s.issue]:'');
-  allow.disabled=s.state==='unavailable'||s.state==='on';
+  allow.disabled=s.state==='unavailable'||s.state==='on'||s.state==='terms';
   deny.disabled=s.state==='unavailable'||(s.state==='off'&&!s.issue);
  }
  allow.addEventListener('click',e=>{if(e.isTrusted){LTConsent.choose(true);render();}});
  deny.addEventListener('click',e=>{if(e.isTrusted){LTConsent.choose(false);render();}});
- globalThis.addEventListener('storage',e=>{if(e.key===null||e.key===LTAnalyticsConsent.key)render();});
+ globalThis.addEventListener('storage',e=>{if(e.key===null||e.key===LTAnalyticsConsent.key||e.key==='last-two.terms.accepted')render();});
  globalThis.addEventListener('pageshow',render);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
  render();
