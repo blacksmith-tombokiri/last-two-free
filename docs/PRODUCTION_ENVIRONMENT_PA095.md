@@ -1,5 +1,5 @@
 # PA-09.5 PRODUCTION ENVIRONMENT
-2026-12-17 / independent branch initialized. Pages settings, live HTTPS verification and update/rollback checks pending.
+2026-12-17 / independent branch initialized, Pages activated and live fixture v1 storage smoke verified. Exact served bytes and update/rollback checks pending.
 
 ## Current status
 - Repository blacksmith-tombokiri/last-two-free, public; default main. Original main 63dba1bfcff601753f86708223004cf05af6fdd3. Source CI is independent.
@@ -15,7 +15,7 @@
 Exactly index.html (999 bytes, UTF-8) and empty .nojekyll. No game/audio/external requests. noindex is advisory, not access control. Synthetic localStorage key last-two.pa095.fixture.v1, value PA095-OK; clear only that key. Prior local fixture bundle has a different root and is superseded for remote operations; do not push its commits to this branch.
 
 ## Operator activation
-Settings > Pages > Build and deployment > Deploy from a branch > gh-pages > /(root) > Save; confirm Enforce HTTPS where available. Never select main. Confirm the Pages workflow and stable HTTPS URL https://blacksmith-tombokiri.github.io/last-two-free/ serves exact fixture v1 decoded HTML hash above. If Pages does not deploy, inspect build status and author/trigger requirements before making further changes; GITHUB_TOKEN pushes do not automatically trigger Pages builds. No Pages settings or live tests have been performed yet.
+Settings > Pages > Build and deployment > Deploy from a branch > gh-pages > /(root) > Save; confirm Enforce HTTPS where available. Never select main. Confirm the Pages workflow and stable HTTPS URL https://blacksmith-tombokiri.github.io/last-two-free/ serves exact fixture v1 decoded HTML hash above. If Pages does not deploy, inspect build status and author/trigger requirements before making further changes; GITHUB_TOKEN pushes do not automatically trigger Pages builds. 2026-12-17: operator saved Pages settings; observed live status, branch gh-pages, /(root), default domain, Enforce HTTPS checked. Pages run 50028652501 build/deploy/report jobs all succeeded. Opened fixed HTTPS URL in Chrome; fixture v1 displayed with game unpublished. Save -> PA095-OK; reload -> PA095-OK; separate new tab -> PA095-OK; clear fixture key -> Not saved; reload -> Not saved. No game data changed. Browser restart and exact served decoded-body SHA256 not verified; web retrieval unavailable.
 
 On v1 click save and verify PA095-OK; reload/reopen and verify persistence. For subsequent v2 and rollback fixture tests, create new commits with the actual current remote fixture as parent, verify two-file tree/hash, and advance with no force. Verify served hash, displayed version and preserved fixture value after each change; clear only fixture key after testing. Initial game release must use verified current fixture head/hash as parent/previous SHA in pages-release.py with exact artifact approval and real-game regression. Fixture is not game approval.
 
