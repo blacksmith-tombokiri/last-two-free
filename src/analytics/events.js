@@ -77,6 +77,3 @@ const LTAnalyticsEvents = (() => {
  }
  return Object.freeze({create});
 })();
-// Deliberately inert until PA-09.6.4/5/6. No token, no storage or network.
-const LTAnalyticsTransport = LTAnalyticsCore.create();
-const LTAnalytics = LTAnalyticsEvents.create({enabled:()=>false,capture:LTAnalyticsTransport.capture});

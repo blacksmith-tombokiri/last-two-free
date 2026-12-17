@@ -9,6 +9,7 @@
     "src/ui/bootstrap.js",
     "src/analytics/core.js",
     "src/analytics/events.js",
+    "src/analytics/consent.js",
     "src/core/registry/00-header.jsfrag",
     "src/cpu/policy.jsfrag",
     "src/modes/rotation/conditions.jsfrag",

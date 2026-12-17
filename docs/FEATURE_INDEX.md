@@ -55,3 +55,6 @@
 
 ## PA-09.6.3 計測イベント接続
 `src/analytics/events.js` / `src/analytics/boot.js` / `scripts/test-analytics-events.cjs` / `docs/ANALYTICS_EVENTS_PA0963.md`。15イベント接続、現段階は無効。実サービス接続なし。
+
+## PA-09.6.4 計測同意管理
+`src/analytics/consent.js` / `src/analytics/boot.js` / `scripts/test-analytics-consent.cjs` / `docs/ANALYTICS_CONSENT_PA0964.md`。任意・初期OFF、OPTIONS選択、別タブ同期、撤回・再同意、準備版許可は送信不可。

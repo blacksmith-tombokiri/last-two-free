@@ -142,9 +142,10 @@ const LTAnalyticsCore = (() => {
     // On consent withdrawal: call after persisting denial, abort outstanding
     // requests, drop this instance permanently, and remove only our own ID.
     // Already received events cannot be recalled by a browser abort.
-    function revoke() {
+    function revoke({removeIdentity=true} = {}) {
       stopped = true;
       for (const controller of pending) controller.abort();
+      if (!removeIdentity) return true; // Manager owns shared ID cleanup across tabs.
       try {
         if (!productionLocation(getLocation())) return false;
         const storage = getStorage();
