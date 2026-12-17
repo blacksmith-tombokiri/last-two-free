@@ -5,7 +5,8 @@ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'
 const {core,consent}=vm.runInThisContext(['core','events','consent'].map(p=>read('src/analytics/'+p+'.js')).join('\n')+'\n({core:LTAnalyticsCore,consent:LTAnalyticsConsent})');
 const ORIGIN='https://blacksmith-tombokiri.github.io',ENDPOINT='https://us.i.posthog.com/i/v0/e/';
 const QA_PREFIX='qa_pa0966__', ID='last-two.analytics.distinct.v1';
-const send=process.argv.includes('--send');
+const send=process.argv.includes('--send'),probe=process.argv.includes('--probe');
+if(probe&&!send)throw Error('--probe requires --send');
 if(send&&process.env.LT_QA_SEND!=='approved')throw Error('Explicit QA authorization required');
 const projectToken=send?process.env.LT_QA_PROJECT_TOKEN:'phc_synthetic_only';
 if(!/^phc_[A-Za-z0-9_-]{8,128}$/.test(projectToken||''))throw Error('Missing QA project token');
@@ -29,10 +30,11 @@ function make(){
      if(!send)return {ok:true};
      // Explicit Origin matches the browser origin. Real browser CORS is verified separately.
      const r=await fetch(url,{...o,headers:{...o.headers,Origin:ORIGIN},body:JSON.stringify(body)});
-     results.push({event:body.event,http:r.status,cors:r.headers.get('access-control-allow-origin')});
-     // Non-2xx, ingestion rejection or missing CORS permission are errors; no retry.
+     // A recognized response is transport acknowledgement only; independently query the QA run.
      const response=await r.json().catch(()=>null);
-     return {ok:r.ok&&(response?.status===1)&&[ORIGIN,'*'].includes(r.headers.get('access-control-allow-origin'))};
+     const ack=response?.status===1?'1':response?.status==='Ok'?'Ok':'unrecognized';
+     results.push({event:body.event,http:r.status,cors:r.headers.get('access-control-allow-origin'),ack});
+     return {ok:r.ok&&ack!=='unrecognized'&&[ORIGIN,'*'].includes(r.headers.get('access-control-allow-origin'))};
     }});
    return {revoke:t.revoke,capture:(...args)=>{const p=t.capture(...args);pending.push(p);return p;}};
   }});
@@ -46,6 +48,7 @@ async function main(){
  const a=make(),before=game();
  a.hooks.start(before);a.hooks.menu('help');await drain();assert.equal(wire.length,0);assert.equal(map.has(ID),false);
  assert.ok(a.choose(true));await drain();const first=map.get(ID);assert.ok(first);
+ if(probe){assert.equal(wire.length,1);assert.ok(a.choose(false));console.log(JSON.stringify({mode:'live-qa-probe',run_id:runId,events:wire.length,http:results,ingestion:'unverified'}));return;}
  a.hooks.complete(before,end);a.hooks.menu('help');await drain();
  const tr=game('training');a.hooks.start(tr);await drain();a.hooks.complete(tr,end);await drain();
  const g=game();a.hooks.start(g);await drain();a.hooks.abandon(g,{});await drain();
@@ -59,7 +62,7 @@ async function main(){
  assert.ok(a.choose(true));await drain();assert.notEqual(map.get(ID),first);assert.equal(wire.at(-1).event,QA_PREFIX+'app_open');
  assert.ok(a.choose(false));assert.equal(map.has(ID),false);
  assert.ok(wire.every(x=>x.event.startsWith(QA_PREFIX)&&x.properties.qa_run_id===runId));
- const report={mode:send?'live-qa':'dry-run',run_id:runId,events:wire.length,types:new Set(wire.map(x=>x.event)).size,distinct_ids:[...new Set(wire.map(x=>x.distinct_id))],http:results,
+ const report={mode:send?'live-qa':'dry-run',ingestion:send?'unverified':'not_attempted',run_id:runId,events:wire.length,types:new Set(wire.map(x=>x.event)).size,distinct_ids:[...new Set(wire.map(x=>x.distinct_id))],http:results,
   checks:{before_consent_zero:true,withdrawal_zero:true,new_id:true,all_15_types:true,qa_only:true}};
  console.log(JSON.stringify(report));
 }
