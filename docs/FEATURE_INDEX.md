@@ -49,3 +49,6 @@
 
 ## PA-09.4.1 ブランド・メニュー
 `src/styles/brand-menu.css` / `src/index.template.html` / `scripts/test-brand-menu.py` / `docs/BRAND_IDENTITY_PA0941.md`。メニュー限定CSS、正式ロゴ派生画像、ファビコン。PWA未実装。
+
+## PA-09.6.2 利用状況計測基盤
+`src/analytics/core.js` / `scripts/test-analytics-core.cjs` / `docs/ANALYTICS_CORE_PA0962.md`。独立ファクトリ、15イベント/定型値のみ、同意未取得は通信・ID生成なし。現時点ではビルド未組込、実送信なし。

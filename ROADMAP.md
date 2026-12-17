@@ -23,7 +23,7 @@
 | 0.10.11 / PA-09.4 | UPDATE & ROLLBACK | 配信用コミット生成・ローカルGit更新/復帰10試験合格、合成本番更新/復帰合格 |
 | 0.10.11 / PA-09.4.1 | BRAND IDENTITY | STRATEGY GRID・メニュー刷新、ローカル検証合格、最終候補再生成待ち |
 | 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | 独立gh-pages・HTTPS・合成v1→v2→v1・保存保持・復元配信SHA256合格、V2配信バイト/ブラウザ再起動未検証、ゲーム公開BLOCKED |
-| 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、規約1.1・同意設計待ち |
+| 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、15イベント設計承認・独立CORE/合成試験、イベント接続・同意UI・規約1.1・実送信待ち |
 | 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
