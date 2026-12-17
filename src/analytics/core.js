@@ -24,7 +24,7 @@ const LTAnalyticsCore = (() => {
     entry_source: oneOf('note','search','direct','other','unknown'),
     training_theme: oneOf('PROTECT','BALANCE','ADAPT','ROUTE','DIVIDE','RELATION'),
     training_tier: oneOf('M','H','B'),
-    share_action: oneOf('copy','import'),
+    share_action: oneOf('copy','import','export'),
     setting: oneOf('discard','speed','standings','conditions','reveal','discards','motion','se','seVolume','bgm','bgmVolume','commentary'),
     activity_id: value => typeof value === 'string' && UUID.test(value)
   });

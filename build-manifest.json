@@ -6,6 +6,8 @@
   "template": "src/index.template.html",
   "css": "src/styles/game.css",
   "script_parts": [
+    "src/analytics/core.js",
+    "src/analytics/events.js",
     "src/ui/bootstrap.js",
     "src/core/registry/00-header.jsfrag",
     "src/cpu/policy.jsfrag",
@@ -95,7 +97,8 @@
     "src/ui/rotation/commentary.js",
     "src/ui/rotation/bgm.js",
     "src/ui/rotation/ura-drama.js",
-    "src/ui/rotation/final-presentation.js"
+    "src/ui/rotation/final-presentation.js",
+    "src/analytics/boot.js"
   ],
   "assets": {
     "__LT_ASSET_00__": {
