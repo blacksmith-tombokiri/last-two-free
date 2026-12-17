@@ -25,7 +25,7 @@ See core schema for precise required/optional allowlists. All properties are pri
 | training_start | training_theme | training_tier, rule fields, activity_id |
 | training_complete | training_theme | training_tier, duration_sec, hands_played, finish_rank, activity_id |
 | replay_open | none | game_mode |
-| share_use | share_action | game_mode |
+| share_use | share_action (copy/import/export; export added PA-09.6.3) | game_mode |
 | career_view | none | none |
 | help_view | none | none |
 | settings_change | setting | none |

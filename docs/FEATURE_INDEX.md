@@ -52,3 +52,6 @@
 
 ## PA-09.6.2 利用状況計測基盤
 `src/analytics/core.js` / `scripts/test-analytics-core.cjs` / `docs/ANALYTICS_CORE_PA0962.md`。独立ファクトリ、15イベント/定型値のみ、同意未取得は通信・ID生成なし。現時点ではビルド未組込、実送信なし。
+
+## PA-09.6.3 計測イベント接続
+`src/analytics/events.js` / `src/analytics/boot.js` / `scripts/test-analytics-events.cjs` / `docs/ANALYTICS_EVENTS_PA0963.md`。15イベント接続、現段階は無効。実サービス接続なし。

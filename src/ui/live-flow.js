@@ -140,7 +140,7 @@ async function step(index,clicked){if(busy||viewing||!state||state.final||rmUraA
  drawEvent=events.find(e=>e.zimo||e.gangzimo);drawEvent=drawEvent?.zimo||drawEvent?.gangzimo||null;
  if(gen!==generation||owner!==game)return;
  const outcome=outcomeVisual(prior,next,records);if(outcome)post={kind:'outcome',value:outcome};
- state=next;seEvents=records.map(e=>e.hule?{hule:true}:localRequire('./freeplay').publicEvent(e)).filter(Boolean);riichiMode=false;selectedDiscard=null;message('');
+ state=next;if(next.final){LTAnalytics.complete(game,next);if(RMUI.active)LTAnalytics.rotationComplete(RMUI.session);}seEvents=records.map(e=>e.hule?{hule:true}:localRequire('./freeplay').publicEvent(e)).filter(Boolean);riichiMode=false;selectedDiscard=null;message('');
  // No additional wait for human choices, and no full wait added after a riichi discard.
  if(post?.kind==='call'&&!paused&&!afterMotionStep)livePostMotionBudget=LTMotion.duration(['chi','pon'].includes(post.value.kind)?'call':'kan');
  if(post?.kind==='outcome'&&next.phase==='tenpai'&&!paused&&!afterMotionStep)livePostMotionBudget=LTMotion.duration(post.value.kind);
