@@ -64,3 +64,6 @@
 
 ## PA-09.6.6 計測検証
 `scripts/validate-analytics-live.cjs` / `scripts/test-analytics-browser.py` / `docs/ANALYTICS_VALIDATION_PA0966.md`。QA専用イベント名・実行ID、合成通信、ネイティブfetch/CORS、実送信は手動・明示承認のみ。
+
+## PA-09.6.7 分析ダッシュボード
+`docs/ANALYTICS_DASHBOARD_PA0967.md`。PostHog専用10タイル、正規15イベントのみ、QA除外。実利用未計測、本番送信無効。
