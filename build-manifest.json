@@ -6,9 +6,9 @@
   "template": "src/index.template.html",
   "css": "src/styles/game.css",
   "script_parts": [
+    "src/ui/bootstrap.js",
     "src/analytics/core.js",
     "src/analytics/events.js",
-    "src/ui/bootstrap.js",
     "src/core/registry/00-header.jsfrag",
     "src/cpu/policy.jsfrag",
     "src/modes/rotation/conditions.jsfrag",

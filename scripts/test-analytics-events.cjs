@@ -9,7 +9,7 @@ const scenario={rule:'network',origin:30000,network:{uma:'10-20'},scores:[1,2,3,
 const game=(kind='normal')=>({s:scenario,ltMode:{kind,theme:'PROTECT',tier:'M'},id:2,final:{log:[{},{}]},seed:123});
 const end={final:{rank:[1,2,4,3],scores:[1,2,3,4]}};
 const session=()=>({plan:{format:'LONG',scenario},completedCount:0,standings:{ranksByPlayer:{YOU:2}},id:'private'});
-test('default disabled and no reads of game when disabled',()=>{const e=factory.create();const bad=new Proxy({},{get(){throw Error('read');}});e.start(bad);e.complete(bad,bad);e.rotation(bad);e.open(999);});
+test('default disabled and no reads of game when disabled',()=>{const e=factory.create();let reads=0;const bad=new Proxy({},{get(){reads++;throw Error('read');}});e.start(bad);e.complete(bad,bad);e.rotation(bad);e.open(999);assert.equal(reads,0);});
 test('no collection before consent or retrospective completion',()=>{const f=setup(),g=game();f.set(false);f.e.start(g);f.e.open(300);assert.equal(f.ids(),0);f.set(true);f.e.complete(g,end);assert.deepEqual(f.calls,[]);f.e.open(300);assert.deepEqual(f.names(),['app_open']);});
 test('open once, known menu and HELP only',()=>{const f=setup();f.e.open(1200);f.e.open(300);f.e.menu('dev');f.e.menu('help');f.e.menu('random');assert.deepEqual(f.calls,[['app_open',{viewport_category:'wide'}],['menu_select',{menu:'help'}],['help_view',{}],['menu_select',{menu:'random'}]]);});
 test('start and finish exactly once with safe scalar payload and correct engine rank',()=>{const f=setup(),g=game();f.e.start(g);f.e.start(g);f.time(12600);f.e.complete(g,end);f.e.complete(g,end);f.e.abandon(g,{});assert.deepEqual(f.calls,[['game_start',{game_mode:'normal',rule_type:'network',starting_points:30000,uma:'10-20',activity_id:ID}],['game_complete',{game_mode:'normal',rule_type:'network',starting_points:30000,uma:'10-20',activity_id:ID,duration_sec:15,finish_rank:4,hands_played:2}]]);});
@@ -42,4 +42,30 @@ test('source anchors consume RM entry once and exclude debug restore retries',()
  assert.match(read('src/ui/rotation/controller.js'),/if\(this\.analyticsEntry!==null\)\{LTAnalytics\.rotation\([^;]+;[^}]+this\.analyticsEntry=null;\}LTAnalytics\.start\(game\)/);
  assert.match(read('src/diagnostics/debug-config.js'),/state=f\.state\(\);analyticsExcludedLaunch=true/);
  assert.match(read('src/ui/live-flow.js'),/state=next;if\(next\.final\)\{LTAnalytics\.complete/);
+});
+
+test('classic bundle begins in strict mode',()=>{
+ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+ const parts=JSON.parse(read('build-manifest.json')).script_parts;
+ assert.deepEqual(parts.slice(0,3),['src/ui/bootstrap.js','src/analytics/core.js','src/analytics/events.js']);
+ assert.match(read(parts[0]).trimStart(),/^'use strict';/);
+});
+
+test('RM controller distinguishes personal saves from shared codes on first match only',async()=>{
+ const source=fs.readFileSync(path.join(__dirname,'../src/ui/rotation/controller.js'),'utf8');
+ for(const [entry,expected] of [
+  ['new',['start']],['resume',['resume']],['import',['resume']],['code',['start','import']]
+ ]){
+  const calls=[];
+  const ui=vm.runInNewContext("'use strict'; let game,state,paused,riichiMode;\n"+source+'\nRMUI',{
+   busy:false,releaseMatch(){},$:()=>({classList:{add(){}}}),LTSE:{prepare(){}},message(){},render(){},
+   LTAnalytics:{rotation:(_,resume)=>calls.push(resume?'resume':'start'),share:a=>calls.push(a),start:()=>calls.push('game')}
+  });
+  ui.session={phase:'READY',plan:{format:'STANDARD'}};
+  ui.bridge={startNext:()=>({token:{matchNo:2},state:{}}),get liveGame(){return {};}};
+  ui.analyticsEntry=entry;
+  await ui.next();
+  await ui.next();
+  assert.deepEqual(calls,[...expected,'game','game'],entry);
+ }
 });
