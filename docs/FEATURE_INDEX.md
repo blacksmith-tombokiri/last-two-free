@@ -61,3 +61,6 @@
 
 ## PA-09.6.5 規約・プライバシー通知
 `src/ui/terms-preview.js` / `src/index.template.html` / `src/analytics/consent.js` / `docs/PRIVACY_PA0965.md`。規約1.1候補、任意同意と分離、通知共有、現行規約・同意世代確認、送信無効。
+
+## PA-09.6.6 計測検証
+`scripts/validate-analytics-live.cjs` / `scripts/test-analytics-browser.py` / `docs/ANALYTICS_VALIDATION_PA0966.md`。QA専用イベント名・実行ID、合成通信、ネイティブfetch/CORS、実送信は手動・明示承認のみ。
