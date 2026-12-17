@@ -1,7 +1,8 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../src/analytics/events.js'),'utf8');
-const factory=vm.runInThisContext(source+'\nLTAnalyticsEvents;');
+const coreSource=fs.readFileSync(path.join(__dirname,'../src/analytics/core.js'),'utf8');
+const {factory,core}=vm.runInThisContext(coreSource+'\n'+source+'\n({factory:LTAnalyticsEvents,core:LTAnalyticsCore});');
 const ID='a1234567-1234-4123-8123-123456789abc';
 function setup(){let on=true,t=0,n=0;const calls=[];const e=factory.create({enabled:()=>on,capture:(event,p)=>{calls.push([event,p]);},uuid:()=>{n++;return ID;},now:()=>t});return {e,calls,set:v=>on=v,time:v=>t=v,ids:()=>n,names:()=>calls.map(x=>x[0])};}
 const scenario={rule:'network',origin:30000,network:{uma:'10-20'},scores:[1,2,3,4],seed:999};
@@ -21,3 +22,24 @@ test('reset prevents pre-withdrawal game completion',()=>{const f=setup(),g=game
 test('feature events contain no raw user data',()=>{const f=setup();f.e.replay();f.e.share('copy');f.e.share('import');f.e.share('export');f.e.share('raw');f.e.career();f.e.setting('speed');f.e.setting('email');assert.deepEqual(f.names(),['replay_open','share_use','share_use','share_use','career_view','settings_change']);});
 test('capture failure does not escape hook',async()=>{for(const capture of [()=>{throw Error('fail');},()=>Promise.reject(Error('fail'))]){const e=factory.create({enabled:()=>true,capture,uuid:()=>ID});assert.doesNotThrow(()=>e.start(game()));await Promise.resolve();}});
 test('manifest order and network block remain intact',()=>{const root=path.join(__dirname,'..'),m=JSON.parse(fs.readFileSync(path.join(root,'build-manifest.json'))),p=m.script_parts;assert.ok(p.indexOf('src/analytics/core.js')<p.indexOf('src/analytics/events.js'));assert.ok(p.indexOf('src/analytics/events.js')<p.indexOf('src/ui/config-options.js'));assert.equal(p.at(-1),'src/analytics/boot.js');assert.match(fs.readFileSync(path.join(root,'src/index.template.html'),'utf8'),/connect-src 'none'/);assert.equal(JSON.parse(fs.readFileSync(path.join(root,'public-build-policy.json'))).status,'BLOCKED');});
+test('all 15 events pass the real core allowlist using only synthetic transport',async()=>{
+ const requests=[],pending=[],storage=new Map();
+ const transport=core.create({enabled:true,projectToken:'phc_synthetic_test_only',appVersion:'0.10.11',hasConsent:()=>true,
+ getLocation:()=>({origin:'https://blacksmith-tombokiri.github.io',pathname:'/last-two-free/'}),getStorage:()=>({getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}),isOnline:()=>true,randomId:()=>ID,fetcher:async(_,o)=>{requests.push(JSON.parse(o.body));return {ok:true};}});
+ const e=factory.create({enabled:()=>true,uuid:()=>ID,now:()=>0,capture:(n,p)=>{pending.push(transport.capture(n,p));}});
+ const drain=async()=>{const batch=pending.splice(0);assert.ok((await Promise.all(batch)).every(Boolean));};
+ e.open(1200);e.menu('help');await drain();
+ const g=game('training');e.start(g);await drain();e.complete(g,end);await drain();
+ const a=game();e.start(a);e.abandon(a,{});await drain();
+ const s=session();e.rotation(s);await drain();s.completedCount=4;e.rotationComplete(s);await drain();
+ const resumed=session();resumed.completedCount=2;e.rotation(resumed,true);await drain();
+ e.replay();e.share('export');e.career();e.setting('speed');await drain();
+ assert.deepEqual([...new Set(requests.map(x=>x.event))].sort(),[...core.events].sort());
+ assert.ok(requests.every(x=>!Object.hasOwn(x.properties,'seed')&&!Object.hasOwn(x.properties,'scores')));
+});
+test('source anchors consume RM entry once and exclude debug restore retries',()=>{
+ const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+ assert.match(read('src/ui/rotation/controller.js'),/if\(this\.analyticsEntry!==null\)\{LTAnalytics\.rotation\([^;]+;[^}]+this\.analyticsEntry=null;\}LTAnalytics\.start\(game\)/);
+ assert.match(read('src/diagnostics/debug-config.js'),/state=f\.state\(\);analyticsExcludedLaunch=true/);
+ assert.match(read('src/ui/live-flow.js'),/state=next;if\(next\.final\)\{LTAnalytics\.complete/);
+});

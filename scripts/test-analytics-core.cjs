@@ -56,7 +56,7 @@ test('all 15 events only permit closed event names and value sets',async()=>{
     ['rotation_resume',{match_format:'LONG',matches_completed:2}],
     ['training_start',{training_theme:'DIVIDE',training_tier:'M'}],
     ['training_complete',{training_theme:'PROTECT',duration_sec:25}],
-    ['replay_open',{game_mode:'rotation'}],['share_use',{share_action:'copy'}],
+    ['replay_open',{game_mode:'rotation'}],['share_use',{share_action:'export'}],
     ['career_view',{}],['help_view',{}],['settings_change',{setting:'speed'}]
   ];
   const f=fixture();
