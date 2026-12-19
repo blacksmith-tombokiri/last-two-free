@@ -9,3 +9,36 @@ const LTRotationReplay=(()=>{
  async function restore(F,data,progress=()=>{}){C.assert(data?.format==='LAST-TWO-RM-replay'&&data.version===1,'RM再現JSONが必要');const r=data.ltRMReplay,m=validate(r,data.record),f=new F(m.scenario,m.humanSeat,{seed:r.seed,cpuPolicy:r.cpuPolicy,playerNames:m.playerNames,...(m.number===4?{cumulative10:m.playerByEngineId.map(p=>r.cumulative10Before[p])}:{}),thoughtLog:false});C.assert(f.initialSignature===r.initialSignature,'開始署名不一致');for(let i=0;i<r.actions.length;i++){const a=r.actions[i],s=f.state();C.assert(!s.final&&s.serial===a.serial&&s.phase===a.phase,'再現操作状態不一致 '+(i+1));let ix=null;if(a.reply!==null){ix=f.options.findIndex(o=>C.same(o.reply,a.reply));C.assert(ix>=0,'再現選択肢不一致 '+(i+1));}else C.assert(!f.options.length,'再現操作不足');const next=f.advance(s.serial,ix);C.assert(signature(next)===a.after,'再現操作結果不一致 '+(i+1));if(i%32===31){progress(i+1,r.actions.length);await new Promise(resolve=>setTimeout(resolve,0));}}C.assert(f.final&&C.same(f.state(),r.checkpoint)&&signature(f.g._paipu.log)===r.logSignature&&C.same(f.record(),data.record),'再現終局不一致');return f;}
  return Object.freeze({capture,validate,exportMatch,restore,cpuVersion,legacyVersion,v2Version,v31Version,v32Version,v33Version,v34Version,v36Version,v37Version,policyForVersion});
 })();
+
+// Portable, completed games only. Never serialize Session or its replay metadata.
+const RMPaipu=(()=>{
+ const format='LAST-TWO-RM-paipu',C=LTRotation,T=LTRotationStandings,S=LTRotationScenario;
+ function build(plan,records,selectedMatch=1){
+  C.assert(records.length>=1&&records.length<=4&&Number.isInteger(selectedMatch)&&selectedMatch>=1&&selectedMatch<=records.length,'収録戦数・選択戦が不正です');
+  plan=S.validate(plan);
+  const matches=records.map((p,i)=>{
+   const review=readReview(p),pos=review?.position;
+   const record=makeShareRecord(p,pos?{hand:pos.hand,index:pos.index}:null,review?.comment??'');
+   C.assert(record.log.every(h=>h.at(-1).hule||h.at(-1).pingju),'未完了の局があります');
+   const r=T.result(S.match(plan,i+1),record,{scores:record.defen,rank:record.rank,point:record.point});
+   return {matchNo:i+1,record,matchRanksByPlayer:r.matchRanksByPlayer,points10ByPlayer:r.points10ByPlayer};
+  });
+  matches.forEach((r,i)=>{r.cumulative10ByPlayer=T.summarize(matches.slice(0,i+1)).totals10ByPlayer;});
+  return {format,version:1,plan,selectedMatch,matches,standings:T.summarize(matches)};
+ }
+ function fromSession(session,n=1){
+  return build(session.plan,session.results.map(r=>({...r.record,ltRMDisplayName:session.displayName})),n);
+ }
+ function read(data){
+  C.assert(data.format===format&&data.version===1&&Array.isArray(data.matches)&&data.matches.length<=4&&Number.isInteger(data.selectedMatch),'一括牌譜の形式不正');
+  const out=build(data.plan,data.matches.map(r=>r.record),data.selectedMatch);
+  const sameMap=(a,b)=>C.players.every(p=>a?.[p]===b[p]);
+  out.matches.forEach((r,i)=>{
+   const input=data.matches[i];
+   C.assert(input.matchNo===r.matchNo&&['matchRanksByPlayer','points10ByPlayer','cumulative10ByPlayer'].every(k=>sameMap(input[k],r[k])),'各戦成績の不一致');
+  });
+  C.assert(sameMap(data.standings?.totals10ByPlayer,out.standings.totals10ByPlayer)&&sameMap(data.standings?.ranksByPlayer,out.standings.ranksByPlayer)&&C.same(data.standings.leaders,out.standings.leaders),'総合成績の不一致');
+  return out;
+ }
+ return Object.freeze({format,fromSession,read});
+})();

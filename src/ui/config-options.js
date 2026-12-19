@@ -18,7 +18,27 @@ $('scenarioInput').oninput=()=>{checkedScenario=null;$('scenarioStart').disabled
 function appendScenarioShare(root){if(!game?.final)return;const box=el('div','resultbox');box.append(el('h3','','SCENARIO SHARE／局面コード'));const field=el('input');field.type='text';field.readOnly=true;try{field.value=encodeScenario({scenario:game.s,seat:game.startSeat,cpuPolicy:game.cpuPolicy,mode:game.ltMode});}catch(e){box.append(el('p','muted',e.message));root.append(box);return;}field.setAttribute('aria-label','局面コード');const b=el('button','','局面コードをコピー'),status=el('p','muted','配牌・牌山は含みません。');b.type='button';b.onclick=async()=>{field.focus();field.select();try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(field.value);else if(!document.execCommand('copy'))throw Error();status.textContent='コピーしました。';if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.share('copy');}catch{status.textContent='コードを選択しました。Ctrl+Cでコピーしてください。';}};box.append(field,b,status);root.append(box);}
 function readReview(p){const r=p.ltReview;if(r===undefined)return null;if(!r||r.version!==1||typeof r.comment!=='string'||r.comment.length>500)throw Error('共有コメントの形式不正');const pos=r.position;if(pos!==null&&(!pos||!Number.isInteger(pos.hand)||!Number.isInteger(pos.index)||!p.log[pos.hand]||pos.index<0||pos.index>=p.log[pos.hand].length))throw Error('共有再生位置が不正です');return r;}
 function makeShareRecord(p,position,comment,displayName=null){const out={};for(const k of ['title','player','qijia','log','defen','rank','point'])if(Object.hasOwn(p,k))out[k]=p[k];out.ltReview={version:1,position,comment};if(typeof (displayName??p.ltRMDisplayName)==='string')out.ltRMDisplayName=LTRotationCommentary.cleanName(displayName??p.ltRMDisplayName);readPaipu(out);readReview(out);return out;}
-$('sharePaipu').onclick=()=>{try{if(!viewing)return;stopPaipu();const p=makeShareRecord(viewing,$('sharePosition').checked?{hand:+$('replayHand').value,index:+$('replayIndex').value}:null,$('shareComment').value,rmReplayDisplayName);const bytes=new Blob([JSON.stringify(p,null,2)]).size;saveJSON(p,'LAST-TWO-paipu.json');if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.share('export');$('shareSize').textContent=`牌譜を保存しました（${(bytes/1024).toFixed(1)} KB）。`; }catch(e){$('shareSize').textContent=e.message;}};
+function savePaipu(p){
+ const series=p.format===RMPaipu.format;
+ const bytes=new Blob([JSON.stringify(p,null,2)]).size;
+ if(bytes>32*1024*1024)throw Error('読み込み上限の32MBを超えています');
+ saveJSON(p,series?`LAST-TWO-RM-${p.matches.length}-paipu.json`:'LAST-TWO-paipu.json');
+ if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.share('export');
+ return bytes;
+}
+function currentPaipu(){
+ return makeShareRecord(viewing,$('sharePosition').checked?{hand:+$('replayHand').value,index:+$('replayIndex').value}:null,$('shareComment').value,rmReplayDisplayName);
+}
+$('sharePaipu').onclick=()=>{
+ try{
+  if(!viewing)return;
+  stopPaipu();
+  const record=currentPaipu();
+  if(rmSeries)rmSeries.matches[rmSeries.selectedMatch-1].record=record;
+  const bytes=savePaipu(rmSeries??record);
+  $('shareSize').textContent=`牌譜を保存しました（${(bytes/1024).toFixed(1)} KB）。`;
+ }catch(e){$('shareSize').textContent=e.message;}
+};
 function syncMode(initial=false){const k=modeKind(),manual=k==='free',mir=k==='miracle';$('randomKindWrap').hidden=$('playMode').value!=='random';$('themeWrap').hidden=k!=='training';$('miracleIntro').hidden=!mir;$('manualScores').hidden=!manual;$('roundRandom').hidden=manual;$('seatRandom').hidden=manual;for(const id of ['honba','kyotaku','qijia']){$(id).closest('label').hidden=!manual;$(id).disabled=!manual;}for(let i=0;i<4;i++)$('s'+i).disabled=!manual;for(const id of ['rule','origin','round','seat'])$(id).closest('label').hidden=mir;if(manual){if($('round').value==='random')$('round').value='4';if($('seat').value==='random')$('seat').value='1';}if(mir){$('net').hidden=true;}else total();$('modeHelp').textContent=({free:'点数・座席・本場を自由に設定。',normal:'終盤局面メーカーの統計モデルで点数・本場・供託を自動生成します。',training:'選んだ戦略テーマの局面を生成します。配牌はランダム、戦略・打ち方は自由です。',miracle:'固定点数・北家。1局限定、単独首位で成功。'})[k]+($('useDebugMatch').checked?' ／ 次回は検証用設定を使用（1回限り）':'');$('form').querySelector('button[type=submit]').textContent=mir?'奇跡に挑戦':'対局開始';}
 let previousKind='free';for(const id of ['playMode','randomKind'])$(id).addEventListener('change',()=>{const k=modeKind();if((k==='normal'||k==='training')&&previousKind!==k){$('round').value='random';$('seat').value='random';}previousKind=k;syncMode();});
 function matchSettings(){const c=config();return {rule:c.rule,origin:c.origin,network:c.network,round:$('round').value==='random'?'random':c.round,seat:$('seat').value==='random'?'random':+$('seat').value};}
