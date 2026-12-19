@@ -5,6 +5,6 @@ async function api(url,body){try{
  if(url==='/api/record')return game.seed===undefined?game.record():exportReplay(game);
  throw Error('不明な操作');
  }catch(e){if(e.diagnostic){diagnostic=e.diagnostic;e.invalid=true;$('saveError').hidden=false;}throw e;}}
-function saveJSON(data,name){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function saveJSON(data,name,indent=2){const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,indent)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('saveError').onclick=()=>{if(diagnostic)saveJSON(diagnostic,'last-two-diagnostic.json');};
 

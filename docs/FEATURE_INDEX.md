@@ -19,6 +19,7 @@
 | 音響 | src/effects/sound.js, rotation-bgm.js, src/ui/rotation/bgm.js | scripts/test-rotation-bgm.py |
 | 裏ドラ・最終演出 | src/ui/rotation/ura-drama.js, final-presentation.js, src/styles/rotation-final.css | scripts/test-rotation-ura.py, scripts/test-rotation-final.py |
 | OPTIONS・操作 | src/ui/config-options.js, live-controls.js, navigation.js, render.js | scripts/test-compatibility.py |
+| 戦績・設定バックアップ | src/ui/navigation.js, src/ui/rotation/career-view.js, src/modes/rotation/career-store.js | scripts/test-backup.cjs, scripts/test-rotation-career.py |
 | 耐久・診断 | src/diagnostics/, scripts/test-endurance.py, tests/endurance/ | scripts/test-endurance.py lifecycle/regression |
 
 ## PA-02 素材管理

@@ -4,19 +4,19 @@ const optionKeys={discard:'LAST-TWO.discard-mode',speed:'LAST-TWO.cpu-speed',sta
 // Keep legacy keys for settings migrated from older builds. Nine UI settings are stored.
 const optionStorageFailures=new Set();
 const optionValues=new Map();
-let optionStorageOK=false;
+let optionStorageOK=false,applyingStoredBackup=false;
 function probeOptionStorage(){
  try{const key='LAST-TWO.storage-probe',v=String(Date.now());localStorage.setItem(key,v);if(localStorage.getItem(key)!==v)throw Error('storage readback');localStorage.removeItem(key);return true;}catch(_){return false;}
 }
 function optionStorageStatus(){
  const e=$('optionsSaveStatus');
  const ok=optionStorageOK&&optionStorageFailures.size===0;
- e.textContent=ok?'自動保存：有効（このブラウザ・保存先で読み書き確認済み）。':'自動保存：利用不可または未保存の設定があります。変更は現在のプレイに反映されます。設定JSONを保存してください。';
+ e.textContent=ok?'自動保存：有効（このブラウザ・保存先で読み書き確認済み）。':'自動保存：利用不可または未保存の設定があります。変更は現在のプレイに反映されます。バックアップを作成してください。';
  e.dataset.storage=ok?'ok':'unavailable';
  $('retryOptionsSave').hidden=ok;
 }
 function readOption(key,valid,fallback){let value=fallback;try{const v=localStorage.getItem(key);if(valid.includes(v))value=v;}catch(_){optionStorageFailures.add(key);}optionValues.set(key,value);return value;}
-function writeOption(key,value){optionValues.set(key,value);try{localStorage.setItem(key,value);if(localStorage.getItem(key)!==value)throw Error('storage readback');optionStorageFailures.delete(key);}catch(_){optionStorageFailures.add(key);}optionStorageStatus();}
+function writeOption(key,value){optionValues.set(key,value);if(applyingStoredBackup)return;try{localStorage.setItem(key,value);if(localStorage.getItem(key)!==value)throw Error('storage readback');optionStorageFailures.delete(key);}catch(_){optionStorageFailures.add(key);}optionStorageStatus();}
 function retryOptionStorage(){optionStorageOK=probeOptionStorage();for(const [key,value] of optionValues)writeOption(key,value);optionStorageStatus();}
 optionStorageOK=probeOptionStorage();
 const discardModeKey=optionKeys.discard;

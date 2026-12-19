@@ -28,6 +28,7 @@ jobs:
       - run: python scripts/manage-assets.py check-tracked
       - run: python scripts/check-source.py
       - run: node --test scripts/test-paipu-export.cjs
+      - run: node --test scripts/test-backup.cjs
       - run: node --test scripts/test-analytics-core.cjs scripts/test-analytics-events.cjs scripts/test-analytics-consent.cjs
       - run: node scripts/validate-analytics-live.cjs
       - run: node scripts/test-audio-mix.cjs

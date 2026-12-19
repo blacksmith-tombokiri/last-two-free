@@ -39,10 +39,130 @@ function applyOptionsBackup(v){
  stopSEPreview('settings');setSE(v.se,v.seVolume);setMotion(v.motion);setDiscardMode(v.discard,false);refreshOptionsView();
 }
 function backupStatus(text){$('optionsBackupStatus').textContent=text;}
-$('retryOptionsSave').onclick=()=>{retryOptionStorage();backupStatus(optionStorageOK&&!optionStorageFailures.size?'現在の設定を自動保存しました。':'自動保存できません。設定JSONを保存してください。');};
-$('exportOptions').onclick=()=>{try{saveJSON({format:'LAST-TWO-options',version:3,options:optionSnapshot()},'LAST-TWO-options.json');backupStatus('設定JSONの保存を開始しました。ダウンロード先を確認してください。');}catch(e){backupStatus('保存できません：'+e.message);}};
-$('importOptions').onclick=()=>{$('optionsFile').click();};
-$('optionsFile').onchange=async()=>{const input=$('optionsFile'),file=input.files?.[0];input.value='';if(!file)return;try{if(file.size>16384)throw Error('設定ファイルが大きすぎます。');const v=parseOptionsBackup(await file.text());if(!confirm('現在の9項目の設定を読み込んだ設定で上書きしますか？')){backupStatus('読み込みをキャンセルしました。');return;}applyOptionsBackup(v);backupStatus('9項目の設定を読み込みました。'+(optionStorageOK&&!optionStorageFailures.size?'自動保存済み。':'この環境では自動保存できません。'));}catch(e){backupStatus('読み込みできません：'+e.message);}};
+$('retryOptionsSave').onclick=()=>{retryOptionStorage();backupStatus(optionStorageOK&&!optionStorageFailures.size?'現在の設定を自動保存しました。':'自動保存できません。バックアップを作成してください。');};
+const backupLimit=3*1024*1024;
+function backupSettings(){
+ const {enabled,volume}=rmBgmPrefs,{live,analysis,frequency}=rmCommentaryPrefs;
+ return {options:optionSnapshot(),bgm:{enabled,volume},rotation:{nav:rmNavEnabled,live,analysis,frequency}};
+}
+function exportBackup(status){
+ try{
+  let career;
+  try{career=rmCareerStore.read().data;}
+  catch(e){
+   if(!confirm('戦績を読み取れません。戦績を含めず設定だけを退避しますか？')){
+    status('作成を中止しました。'+e.message);return;
+   }
+  }
+  const data={format:'LAST-TWO-backup',version:1,...backupSettings(),...(career?{career}:{settingsOnly:true})};
+  saveJSON(data,career?'LAST-TWO-backup.json':'LAST-TWO-settings-only.json',0);
+  status((career?`戦績${career.entries.length}件と設定のバックアップを開始しました。`:'設定だけを退避しました。戦績は含まれません。')+'ダウンロード先を確認してください。');
+ }catch(e){status('バックアップを作成できません：'+e.message);}
+}
+function parseBackup(raw){
+ if(new TextEncoder().encode(raw).length>backupLimit)throw Error('容量上限3MiB');
+ const d=JSON.parse(raw);
+ if(d?.format==='LAST-TWO-options'){
+  if(new TextEncoder().encode(raw).length>16384)throw Error('設定ファイルが大きすぎます。');
+  return {options:parseOptionsBackup(raw)};
+ }
+ if(d?.format==='LAST-TWO-RM-career')return {career:LTRotationCareerStore.parse(raw)};
+ if(d?.format!=='LAST-TWO-backup'||d.version!==1)throw Error('未対応のバックアップ形式です。');
+ const {bgm,rotation:r}=d;
+ if(typeof bgm?.enabled!=='boolean'||!Number.isInteger(bgm.volume)||bgm.volume<0||bgm.volume>100||
+    !['nav','live','analysis'].every(k=>typeof r?.[k]==='boolean')||!['FULL','STANDARD','SIMPLE'].includes(r.frequency))throw Error('BGM・RM設定が不正です。');
+ const options=parseOptionsBackup(JSON.stringify({format:'LAST-TWO-options',version:3,options:d.options}));
+ return {options,bgm:{enabled:bgm.enabled,volume:bgm.volume},rotation:{nav:r.nav,live:r.live,analysis:r.analysis,frequency:r.frequency},
+  career:d.settingsOnly===true&&!Object.hasOwn(d,'career')?null:LTRotationCareerStore.parse(JSON.stringify(d.career))};
+}
+// Prepare the complete merge before confirmation. Only these keys may be restored.
+function prepareBackup(d){
+ const writes=new Map(),notes=[];
+ function stage(key,value,old=localStorage.getItem(key)){writes.set(key,{old,value});}
+ let added=0;
+ if(d.career){
+  const m=rmCareerStore.prepareMerge(d.career);
+  added=m.added;stage(LTRotationCareerStore.key,m.text,m.raw);
+  notes.push(`累積戦績：新規${added}件を追加（重複は除外、既存の戦績は保持）`);
+ }
+ if(d.options){
+  for(const [name,key] of Object.entries(optionKeys))stage(key,d.options[name]);
+  notes.push(d.rotation?'設定：共通9項目・BGM・RMの表示と実況を上書き':'設定：共通9項目を上書き');
+ }
+ if(d.rotation){
+  const {nav,live,analysis,frequency}=d.rotation;
+  stage(rmBgmKey,JSON.stringify(d.bgm));
+  stage(RM_NAV_KEY,nav?'1':'0');
+  const raw=localStorage.getItem(rmCommentaryKey);
+  const name=LTRotationCommentary.cleanName(JSON.parse(raw||'null')?.name??rmCommentaryPrefs.name);
+  stage(rmCommentaryKey,JSON.stringify({live,analysis,frequency,name}),raw);
+ }
+ return {writes,added,prompt:notes.join('\n')+'\nこの内容で復元しますか？'};
+}
+function syncBackupSettings(d){
+ applyingStoredBackup=true;
+ try{
+  if(d.rotation){
+   const {nav,live,analysis,frequency}=d.rotation;
+   rmSetBgm(d.bgm.enabled,d.bgm.volume);
+   rmSetCommentaryPrefs({live,analysis,frequency});
+   rmSetNav(nav);
+  }
+  applyOptionsBackup(d.options);
+ }finally{applyingStoredBackup=false;}
+}
+function commitBackup(d,writes){
+ const previous=d.options?backupSettings():null,changed=[];
+ let syncing=false;
+ try{
+  for(const [key,{old,value}] of writes){
+   if(localStorage.getItem(key)!==old)throw Error('別の画面で保存内容が変更されました。再度読み込んでください。');
+   if(old===value)continue;
+   localStorage.setItem(key,value);changed.push(key);
+   if(localStorage.getItem(key)!==value)throw Error('保存結果を確認できません。');
+  }
+  if(d.options){
+   syncing=true;syncBackupSettings(d);
+   optionStorageFailures.clear();optionStorageOK=true;optionStorageStatus();
+   if(d.rotation){$('rmBgmStatus').textContent='';$('rmCommentaryStatus').textContent='';}
+  }
+ }catch(e){
+  let failed=false;
+  for(const key of changed.reverse()){
+   const {old,value}=writes.get(key);
+   try{
+    const current=localStorage.getItem(key);
+    if(current===old)continue;
+    if(current!==value){failed=true;continue;}
+    if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+    if(localStorage.getItem(key)!==old)failed=true;
+   }catch(_){failed=true;}
+  }
+  if(syncing)try{syncBackupSettings(previous);}catch(_){failed=true;}
+  if(failed)throw Error('元の状態に戻せない項目があります。戦績と設定を確認してください。');
+  throw e;
+ }
+}
+async function importBackup(input,status,refresh){
+ const file=input.files?.[0];input.value='';if(!file)return;
+ try{
+  if(file.size>backupLimit)throw Error('容量上限3MiB');
+  const d=parseBackup(await file.text());
+  if(!d.career&&!probeOptionStorage()){
+   if(!confirm('自動保存できません。今回の起動中だけ設定を適用しますか？')){status('読み込みをキャンセルしました。');return;}
+   syncBackupSettings(d);optionStorageOK=false;optionStorageStatus();
+   status('今回の起動中だけ設定を読み込みました。');return;
+  }
+  const plan=prepareBackup(d);
+  if(!confirm(plan.prompt)){status('読み込みをキャンセルしました。');return;}
+  commitBackup(d,plan.writes);
+  status((d.career?`戦績を${plan.added}件追加しました。`:'')+(d.options?'設定を読み込みました。':''));
+  if(refresh&&d.career)refresh();
+ }catch(e){status('復元できません：'+e.message);}
+}
+$('exportOptions').onclick=()=>exportBackup(backupStatus);
+$('importOptions').onclick=()=>$('optionsFile').click();
+$('optionsFile').onchange=()=>importBackup($('optionsFile'),backupStatus);
 $('resetOptions').onclick=()=>{if(!confirm('プレイ環境の設定を初期値に戻しますか？'))return;applyOptionsBackup(optionDefaults);backupStatus('9項目を初期設定に戻しました。');};
 let optionsWasPaused=false,optionsWasReplayPlaying=false;
 $('liveOptions').onclick=()=>{if(busy){deferMotionAction(()=>$('liveOptions').click());return;}if($('play').hidden||$('optionsDialog').open)return;stopLiveSE('options');LTMotion.cancel('options');optionsWasPaused=paused;optionsWasReplayPlaying=replayPlaying;if(viewing)stopPaipu();else{paused=true;clearTimeout(timer);render();}LTPlayerAssist.syncOptions();$('optionsDialogBody').append($('optionsContent'));$('optionsDialog').showModal();};
