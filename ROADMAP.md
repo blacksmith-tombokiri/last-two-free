@@ -25,6 +25,8 @@
 | 0.10.11 / PA-09.5 | PRODUCTION ENVIRONMENT | 独立gh-pages・HTTPS・合成v1→v2→v1・保存保持・復元配信SHA256合格、V2配信バイト/ブラウザ再起動未検証、ゲーム公開BLOCKED |
 | 0.10.11 / PA-09.6 | PRODUCT ANALYTICS | PostHogのみ、15イベント設計承認・独立CORE/合成試験・15イベント接続（送信無効）、任意同意UI・撤回／別タブ同期（準備版）、規約1.1・プライバシー通知候補、IP保存・自動計測OFF確認、QA 18件/15種類HTTP200、実受信18/18・15種類・2 ID全件照合合格、専用分析ダッシュボード10タイル構築・QA除外・無料枠確認済、統合レビュー・再同意・本番実送信待ち |
 | 0.10.11 / PA-09.7 | FINAL RELEASE APPROVAL | 公開BLOCKED |
+| 0.10.11 / PA-09.7.2.1 | SAVE & EXPORT SIMPLIFICATION / 牌譜保存の統合 | ソース実装・機能試験5件合格、実ブラウザ最終回帰待ち |
+| 0.10.11 / PA-09.7.2.2–6 | RM一括牌譜・バックアップ・開発者機能・表記・互換性 | 後続工程 |
 | 0.10.12 | TEST FOUNDATION / RULE & CONDITION AUDIT | 全回帰・CI実行確認、特殊精算 |
 | 0.10.13 | DATA SAFETY | 実機保存、旧牌譜、戦績大容量 |
 | 0.10.14 | PRESENTATION SAFETY | 演出、UI、操作 |

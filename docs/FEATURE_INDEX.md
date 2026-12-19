@@ -13,7 +13,7 @@
 | 条件ナビ | src/modes/rotation/conditions.jsfrag, src/ui/rotation/live.js | tests/rotation/conditions.js, scripts/test-rotation-ui.py |
 | RM UI | src/ui/rotation/controller.js, setup.js, live.js, results.js | scripts/test-rotation-ui.py |
 | 保存・コード | src/modes/rotation/save-store.js, scenario-code.js, src/ui/rotation/persistence.js | scripts/test-rotation-persistence.py, scripts/test-rotation-persistence-long.py |
-| 牌譜 | src/replay/codec.js, rotation-adapter.js, viewer.js | scripts/test-rotation-persistence-long.py, 旧HTML明示の互換試験 |
+| 牌譜 | src/replay/codec.js, rotation-adapter.js, viewer.js, src/ui/config-options.js, table-review.js | scripts/test-paipu-export.cjs, scripts/test-rotation-persistence-long.py, 旧HTML明示の互換試験 |
 | 戦績 | src/modes/rotation/career.js, career-store.js, src/ui/rotation/career-view.js | scripts/test-rotation-career.py |
 | 実況 | src/commentary/rotation/, src/ui/rotation/commentary.js | scripts/test-rotation-commentary.py, scripts/test-rotation-commentary2.py |
 | 音響 | src/effects/sound.js, rotation-bgm.js, src/ui/rotation/bgm.js | scripts/test-rotation-bgm.py |
