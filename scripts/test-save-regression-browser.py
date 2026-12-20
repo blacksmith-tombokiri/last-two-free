@@ -74,6 +74,10 @@ with sync_playwright() as pw:
     mute()
     assert ev("()=>!$('devExports').checked&&!$('cpuLogEnabled').checked&&$('saveError').hidden")
     menu('help')
+    help_text = page.locator('#menuHelp').inner_text()
+    assert '横向きの河' not in help_text and '（RM）' not in help_text
+    assert page.locator('#menuHelp .training-help section').count() == 6
+    assert help_text.index('6つの戦略テーマに沿った') < help_text.index('PROTECT') < help_text.index('RELATION') < help_text.index('保存と読み込み')
     assert all(x in page.locator('#menuHelp').inner_text() for x in ('牌譜を保存','セーブデータを保存','バックアップを作成'))
     passed('UI boot, HELP and development defaults')
 
@@ -123,7 +127,7 @@ with sync_playwright() as pw:
     initial = ev("()=>game.initialSignature")
     ev("()=>{state=RMUI.advance(state.serial,verificationChoice(state.choices));render()}")
     name, intermediate = download(button('#rmLive','セーブデータを保存'))
-    assert name == 'RM-save.json' and intermediate['completedCount']==0
+    assert name == 'ROTATION-MATCH-save.json' and intermediate['completedCount']==0
     page.reload()
     menu('rotation')
     page.locator('#rmPersistence button.primary').click()
@@ -137,7 +141,7 @@ with sync_playwright() as pw:
         ev("""n=>{if(game.ltRotation.number!==n)throw Error('match number');if(game.cpuPolicy!==(n===4?'rotation-v3.5':'condition-v16'))throw Error('CPU policy');let steps=0;while(!state.final){if(++steps>10000)throw Error('step limit');state=RMUI.advance(state.serial,verificationChoice(state.choices));}render();}""", n)
         wait('()=>!busy&&!!state?.final')
         name, bundle = download(button('#progressDock',f'牌譜を保存（全{n}戦）'))
-        assert name == f'LAST-TWO-RM-{n}-paipu.json'
+        assert name == f'LAST-TWO-ROTATION-MATCH-{n}-paipu.json'
         assert len(bundle['matches']) == n
         assert bundle['standings'] == ev('RMUI.session.standings')
         assert all('ltRMReplay' not in x['record'] and 'ltReplay' not in x['record'] for x in bundle['matches'])

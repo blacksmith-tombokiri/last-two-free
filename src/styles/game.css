@@ -891,3 +891,9 @@ input,select,button,textarea{font-family:inherit}
 .rm-ura-tiles .rm-ura-tile.revealed{background:#233744;opacity:1;cursor:default}
 .rm-ura-tiles .rm-ura-tile .tile{width:100%;height:100%;font-size:24px;pointer-events:none}
 .rm-ura-progress{color:#edcb78;font-size:13px}
+
+#menuHelp{line-height:1.7;overflow-wrap:anywhere}
+#menuHelp h3:not(:first-child){margin:1.4em 0 .5em}
+#menuHelp p{margin:.45em 0}
+#menuHelp .training-help{margin-top:12px;gap:12px}
+#menuHelp .training-help h4{line-height:1.45}

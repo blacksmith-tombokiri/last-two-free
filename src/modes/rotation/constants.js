@@ -6,7 +6,7 @@ const LTRotation = (()=>{
  const formats=Object.freeze({STANDARD:4,LONG:3});
  const copy=x=>JSON.parse(JSON.stringify(x));
  const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
- const assert=(ok,msg)=>{if(!ok)throw Error('RM: '+msg);};
+ const assert=(ok,msg)=>{if(!ok)throw Error('ROTATION MATCH: '+msg);};
  const seat=x=>Number.isInteger(x)&&x>=0&&x<4;
  const seed=x=>Number.isInteger(x)&&x>=0&&x<=0xffffffff;
  const byPlayer=fn=>Object.fromEntries(players.map(p=>[p,fn(p)]));

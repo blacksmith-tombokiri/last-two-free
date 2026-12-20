@@ -82,7 +82,7 @@ for(const format of ['STANDARD','LONG'])test(format+' 1–4 completed games, map
  const files=format==='STANDARD'?series:rotation(format);
  for(const file of files){
   const s=setup();s.open(file);s.click();
-  assert.deepEqual(s.saved,[{p:file,name:'LAST-TWO-RM-'+file.matches.length+'-paipu.json'}]);
+  assert.deepEqual(s.saved,[{p:file,name:'LAST-TWO-ROTATION-MATCH-'+file.matches.length+'-paipu.json'}]);
   assert.deepEqual(s.analytics,['replay','export']);
   assert.equal(s.$('rmSeriesMatch').children.length,file.matches.length);
  }
@@ -90,7 +90,7 @@ for(const format of ['STANDARD','LONG'])test(format+' 1–4 completed games, map
 test('switch games, preserve per-game notes/position and selected game, clear on ordinary replay',()=>{
  const s=setup(),pick=s.$('rmSeriesMatch'),select=n=>{pick.value=String(n);pick.onchange()};
  s.cx.openPaipu(clone(series[3]),true);s.$('shareComment').value='第1戦';s.$('sharePosition').checked=true;s.$('replayIndex').value='2';
- select(4);assert.equal(s.$('shareComment').value,'');assert.equal(s.$('replayExit').textContent,'RM最終結果に戻る');
+ select(4);assert.equal(s.$('shareComment').value,'');assert.equal(s.$('replayExit').textContent,'ROTATION MATCH最終結果に戻る');
  s.$('shareComment').value='第4戦';select(1);assert.equal(s.$('shareComment').value,'第1戦');assert.deepEqual(s.opened.at(-1),[0,2]);
  select(4);s.click();assert.deepEqual(s.analytics,['replay','export']);
  s.open(s.saved[0].p);assert.equal(pick.value,'4');assert.equal(s.$('shareComment').value,'第4戦');
