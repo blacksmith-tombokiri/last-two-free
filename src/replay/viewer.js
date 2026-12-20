@@ -23,9 +23,10 @@ function cursorPaipuFrame(M,p,h,i){
  const settled=i===log.length-1&&!!display._fenpei;if(settled)display.last();
  return {board:display,event:log[i],settled};
 }
-let rmReplayDisplayName=null;
+let rmReplayDisplayName=null,rmSeries=null;
 function releaseReplay(){
- rmReplayDisplayName=null;
+ rmReplayDisplayName=null;rmSeries=null;
+ $('rmReplaySeries').hidden=true;$('rmSeriesMatch').replaceChildren();$('sharePaipu').textContent='牌譜を保存';
  viewing=null;replayReturn=false;replayHuman=-1;replayCursor=null;replaySettlementView=null;
  for(const id of ['replayHand','replayOutcome','replayFinal','replayEvent','replayPosition'])$(id).replaceChildren();
 }
@@ -139,7 +140,52 @@ function seekPaipu(h,i,automatic=false){
   if(motion)void Promise.resolve(motion).then(r=>{if(['finished','timeout','no-target','disabled','error'].includes(r?.reason))fire();}).catch(()=>{});else fire();
  }else if(kind)fire();
 }
-function openPaipu(data,fromResult=false,displayName=null){const p=readPaipu(data),review=readReview(p);const M=vendorRequire('@kobalab/majiang-core');for(let h=0;h<p.log.length;h++){if(!p.log[h].at(-1).hule&&!p.log[h].at(-1).pingju)throw Error('完了した局の牌譜のみ再生できます');paipuFrame(M,p,h,p.log[h].length-1);}LTRotationBGM.stop();stopLiveSE('replay-enter');stopPaipu();releaseReplay();rmReplayDisplayName=displayName===null&&typeof p.ltRMDisplayName!=='string'?null:LTRotationCommentary.cleanName(displayName??p.ltRMDisplayName);viewing=p;replayReturn=fromResult;replayReveal=$('optReplayReveal').checked;replayDiscards=$('optReplayDiscards').checked;replayHuman=p.player.indexOf('YOU');const sel=$('replayHand');sel.replaceChildren();p.log.forEach((h,i)=>{const q=h[0].qipai,o=el('option','',`${i+1}: ${winds[q.zhuangfeng]}${q.jushu+1}局 ${q.changbang}本場`);o.value=String(i);o.title=o.textContent;o.textContent=`${winds[q.zhuangfeng]}${q.jushu+1}局${q.changbang}本`;sel.append(o);});seekPaipu(review?.position?.hand??0,review?.position?.index??0);$('sharePosition').checked=true;$('shareComment').value=review?.comment??'';$('reviewImported').hidden=!review?.comment;$('reviewImported').textContent=review?.comment?'共有コメント：'+review.comment:'';$('shareSize').textContent='受け取った人は「牌譜JSONを読み込んで再生」から開けます。';clearTimeout(timer);$('setup').hidden=true;$('play').classList.add('replay-mode');$('rmLive').hidden=true;$('rmNavWrap').hidden=true;$('rmCommentary').hidden=true;$('play').hidden=false;$('replayView').hidden=false;$('replayView').closest('.action-scroll').scrollTop=0;$('replayExit').textContent=fromResult?'最終結果に戻る':'メニューへ戻る';message('');if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.replay();}
+function validateReplayFrames(p){
+ const M=vendorRequire('@kobalab/majiang-core');for(let h=0;h<p.log.length;h++){if(!p.log[h].at(-1).hule&&!p.log[h].at(-1).pingju)throw Error('完了した局の牌譜のみ再生できます');paipuFrame(M,p,h,p.log[h].length-1);}
+}
+function openPaipu(data,fromResult=false,displayName=null){
+ const series=data?.format===RMPaipu.format?RMPaipu.read(data):null;
+ if(series)for(const m of series.matches)validateReplayFrames(m.record);
+ else {readPaipu(data);readReview(data);validateReplayFrames(data);}
+ LTRotationBGM.stop();stopLiveSE('replay-enter');stopPaipu();releaseReplay();
+ rmSeries=series;
+ if(series){
+  $('rmReplaySeries').hidden=false;
+  for(const m of series.matches){
+   const o=el('option','',`第${m.matchNo}戦`);
+   o.value=String(m.matchNo);$('rmSeriesMatch').append(o);
+  }
+  $('sharePaipu').textContent=`牌譜を保存（全${series.matches.length}戦）`;
+ }
+ showPaipu(series?series.matches[series.selectedMatch-1].record:data,fromResult,displayName);
+ if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.replay();
+}
+$('rmSeriesMatch').onchange=()=>{
+ if(!rmSeries||busy)return;
+ const n=Number($('rmSeriesMatch').value),old=rmSeries.selectedMatch;
+ try{
+  stopPaipu();
+  rmSeries.matches[old-1].record=currentPaipu();
+  const next=rmSeries.matches[n-1];
+  if(!next)throw Error('戦番号不正');
+  rmSeries.selectedMatch=n;
+  showPaipu(next.record,replayReturn,null);
+ }catch(e){rmSeries.selectedMatch=old;$('rmSeriesMatch').value=String(old);$('shareSize').textContent=e.message;}
+};
+function showPaipu(p,fromResult,displayName){
+ const review=readReview(p);
+ replayCursor=null;replaySettlementView=null;
+ if(rmSeries){
+  const n=rmSeries.selectedMatch,r=rmSeries.matches[n-1];
+  $('rmSeriesMatch').value=String(n);
+  $('rmSeriesScore').textContent=`今戦 ${r.matchRanksByPlayer.YOU}位 ／ ${rmPt(r.points10ByPlayer.YOU)}pt ｜ 累積 ${rmPt(r.cumulative10ByPlayer.YOU)}pt`;
+ }
+ rmReplayDisplayName=displayName===null&&typeof p.ltRMDisplayName!=='string'?null:LTRotationCommentary.cleanName(displayName??p.ltRMDisplayName);viewing=p;replayReturn=fromResult;replayReveal=$('optReplayReveal').checked;replayDiscards=$('optReplayDiscards').checked;replayHuman=p.player.indexOf('YOU');const sel=$('replayHand');sel.replaceChildren();p.log.forEach((h,i)=>{const q=h[0].qipai,o=el('option','',`${i+1}: ${winds[q.zhuangfeng]}${q.jushu+1}局 ${q.changbang}本場`);o.value=String(i);o.title=o.textContent;o.textContent=`${winds[q.zhuangfeng]}${q.jushu+1}局${q.changbang}本`;sel.append(o);});seekPaipu(review?.position?.hand??0,review?.position?.index??0);$('sharePosition').checked=!!review?.position;$('shareComment').value=review?.comment??'';$('reviewSaveOptions').open=!!(review?.position||review?.comment);$('reviewImported').hidden=!review?.comment;$('reviewImported').textContent=review?.comment?'共有コメント：'+review.comment:'';$('shareSize').textContent='REPLAYから読み込み・共有できます。';clearTimeout(timer);$('setup').hidden=true;$('play').classList.add('replay-mode');$('rmLive').hidden=true;$('rmNavWrap').hidden=true;$('rmCommentary').hidden=true;$('play').hidden=false;$('replayView').hidden=false;$('replayView').closest('.action-scroll').scrollTop=0;$('replayExit').textContent=fromResult?'最終結果に戻る':'メニューへ戻る';message('');
+ if(rmSeries){
+  $('shareSize').textContent=`終了済みの${rmSeries.matches.length}戦をまとめて保存します。`;
+  if(fromResult)$('replayExit').textContent=rmSeries.matches.length===4?'RM最終結果に戻る':`MATCH ${rmSeries.matches.length} 結果に戻る`;
+ }
+}
 $('paipuInput').onchange=async()=>{if(busy)return;busy=true;try{openPaipu(await inputJSON($('paipuInput')));if(selectedMenu!=='dev')LTAnalytics.share('import');$('replayStatus').textContent='';}catch(e){$('replayStatus').textContent=e.message;stopPaipu();releaseReplay();releaseMatch();$('replayView').hidden=true;$('play').classList.remove('replay-mode');$('play').hidden=true;$('setup').hidden=false;}finally{busy=false;$('paipuInput').value='';}};
 function safeSeek(h,i,automatic=false){try{seekPaipu(h,i,automatic);message('');return true;}catch(e){stopPaipu();message('牌譜閲覧エラー：'+e.message);return false;}}
 function movePaipu(delta,automatic=false){if(!viewing)return false;let h=+$('replayHand').value,i=+$('replayIndex').value;if(delta>0){if(i<viewing.log[h].length-1)return safeSeek(h,i+1,automatic);if(h<viewing.log.length-1)return safeSeek(h+1,0,automatic);}else{if(i>0)return safeSeek(h,i-1);if(h>0)return safeSeek(h-1,viewing.log[h-1].length-1);}return false;}
