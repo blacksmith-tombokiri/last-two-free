@@ -78,3 +78,24 @@ test('autosave still writes normally after a restore',async()=>{
  assert.equal(f.data.get('LAST-TWO.cpu-speed'),'40');assert.equal(f.data.get('LAST-TWO.rm.show-conditions'),'1');
  assert.equal(JSON.parse(f.data.get('last-two.rm.bgm.v1')).volume,44);assert.equal(JSON.parse(f.data.get(commentKey)).live,true);
 });
+test('all legacy settings combinations and individual option values',()=>{
+ const result=vm.runInContext(`(()=>{
+  let total=0,values=0;
+  for(const version of [1,2,3]){
+   const keys=Object.keys(optionDefaults).filter(k=>version===3||(!['se','seVolume'].includes(k)&&(version===2||k!=='motion')));
+   function walk(i,o){if(i===keys.length){
+    const actual=parseOptionsBackup(JSON.stringify({format:'LAST-TWO-options',version,options:o}));
+    if(JSON.stringify(actual)!==JSON.stringify({...optionDefaults,...o}))throw Error('legacy settings mismatch');
+    total++;return;
+   }for(const v of optionAllowed[keys[i]])walk(i+1,{...o,[keys[i]]:v});}
+   walk(0,{});
+  }
+  for(const [key,options] of Object.entries(optionAllowed))for(const v of options){
+   const expected={...optionDefaults,[key]:v};applyOptionsBackup(expected);
+   if(JSON.stringify(optionSnapshot())!==JSON.stringify(expected))throw Error('settings value mismatch');
+   values++;
+  }
+  return {total,values};
+ })()`,fixture().c);
+ assert.equal(result.total,39072);assert.equal(result.values,118);
+});

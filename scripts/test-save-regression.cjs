@@ -15,3 +15,21 @@ for(const [rule,origin,seed] of [['m-league',25000,0x524d4000],['network',30000,
  console.log('persistence-long',JSON.stringify(r));assert.equal(r.pass,true);assert.equal(r.matches.length,4);
  assert.equal(r.rejections,8);assert.equal(r.matches[3].policy,'rotation-v3.5');
 });
+test('ordinary reproduction and thought-log opt-in yield identical decisions and final scores',async()=>{
+ const r=await vm.runInContext(`(async()=>{
+  const F=await init(),scenario={round:4,scores:[36000,32000,21000,11000],origin:25000,rule:'network',network:{uma:'10-20'}};
+  const a=new F(scenario,1,{seed:2217200017,cpuPolicy:'condition-v16',thoughtLog:false});
+  const b=new F(scenario,1,{seed:2217200017,cpuPolicy:'condition-v16',thoughtLog:true});
+  let x=a.state(),y=b.state(),steps=0;
+  while(!x.final){
+   if(++steps>10000||signature(x)!==signature(y))throw Error('thought logging altered state');
+   const choice=verificationChoice(x.choices);
+   x=a.advance(x.serial,choice);y=b.advance(y.serial,choice);
+  }
+  if(!y.final||JSON.stringify(a.record())!==JSON.stringify(b.record())||signature(x)!==signature(y)||!b.thoughtLog.length||a.thoughtLog!==null)throw Error('thought logging altered result');
+  const saved=exportReplay(a),restored=await restoreReplay(F,JSON.parse(JSON.stringify(saved)));
+  if(JSON.stringify(a.record())!==JSON.stringify(restored.record()))throw Error('ordinary reproduction mismatch');
+  return {steps,hands:a.record().log.length,legacyVersion:saved.ltReplay.version,pass:true};
+ })()`,context);
+ console.log('ordinary',JSON.stringify(r));assert.equal(r.pass,true);assert.equal(r.legacyVersion,'0.04.5');
+});

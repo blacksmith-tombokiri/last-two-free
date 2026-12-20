@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     ev("()=>{paused=true;clearTimeout(timer);render()}")
     assert ev("()=>!game.thoughtLog&&$('devRail').hidden")
     ordinary = ev("""()=>{let n=0;while(!state.final){if(++n>10000)throw Error('step limit');state=game.advance(state.serial,verificationChoice(state.choices));}render();return game.record();}""")
-    button('#final','REPLAY／牌譜再生・保存').click()
+    button('#progressDock','REPLAY／牌譜再生・保存').click()
     wait("()=>!!viewing&&!$('replayView').hidden")
     name, normal = download(page.locator('#sharePaipu'))
     assert name == 'LAST-TWO-paipu.json' and normal['log'] == ordinary['log']
