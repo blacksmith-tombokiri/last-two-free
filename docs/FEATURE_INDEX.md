@@ -21,6 +21,7 @@
 | OPTIONS・操作 | src/ui/config-options.js, live-controls.js, navigation.js, render.js | scripts/test-compatibility.py |
 | 開発用保存・RM再現検証 | src/index.template.html, src/ui/render.js, src/ui/rotation/persistence.js | scripts/test-dev-tools.cjs, scripts/test-rotation-persistence.py |
 | 保存・読み込みの表記とHELP | src/index.template.html, src/ui/rotation/persistence.js | scripts/test-dev-tools.cjs |
+| 保存機能の統合回帰 | scripts/test-save-regression.cjs, scripts/test-save-regression-browser.py | CI・素材付きローカルHTML指定可 |
 | 戦績・設定バックアップ | src/ui/navigation.js, src/ui/rotation/career-view.js, src/modes/rotation/career-store.js | scripts/test-backup.cjs, scripts/test-rotation-career.py |
 | 耐久・診断 | src/diagnostics/, scripts/test-endurance.py, tests/endurance/ | scripts/test-endurance.py lifecycle/regression |
 

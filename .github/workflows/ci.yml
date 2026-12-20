@@ -30,6 +30,7 @@ jobs:
       - run: node --test scripts/test-paipu-export.cjs
       - run: node --test scripts/test-backup.cjs
       - run: node --test scripts/test-dev-tools.cjs
+      - run: node --test scripts/test-save-regression.cjs
       - run: node --test scripts/test-analytics-core.cjs scripts/test-analytics-events.cjs scripts/test-analytics-consent.cjs
       - run: node scripts/validate-analytics-live.cjs
       - run: node scripts/test-audio-mix.cjs
@@ -45,7 +46,7 @@ jobs:
 
   privacy-fixture:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,3 +63,4 @@ jobs:
           fi
           python scripts/test-privacy-preview.py
           python scripts/test-analytics-browser.py
+          python scripts/test-save-regression-browser.py
