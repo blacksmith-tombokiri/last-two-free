@@ -26,7 +26,7 @@ with sync_playwright() as p:
  page.locator('#rmReplayMatch').select_option('1');page.locator('#progressDock button').filter(has_text='REPLAY / 選択').click();assert page.evaluate('!!viewing');page.locator('#replayExit').click();assert page.evaluate('!viewing&&RMUI.session.completedCount===4');log('replay return')
  with page.expect_download() as dl:page.locator('#progressDock button').filter(has_text='選択した戦の再現JSON').click()
  data=json.loads(Path(dl.value.path()).read_text());assert data['ltRMReplay']['matchNo']==1;log('selected replay download')
- with page.expect_download() as dl:page.locator('#progressDock button').filter(has_text='RMセーブJSONを保存').click()
+ with page.expect_download() as dl:page.locator('#progressDock button').filter(has_text='セーブデータを保存').click()
  savefile=out/'test-save.json';dl.value.save_as(savefile);assert json.loads(savefile.read_text())==final;log('save download')
  page.evaluate("$('new').click()");page.locator('[data-menu=rotation]').click();page.locator('#rmSaveImport').set_input_files(str(savefile));page.wait_for_function('()=>RMUI.active&&RMUI.session.completedCount===4',timeout=120000);log('manual import')
  page.evaluate("$('new').click()");page.locator('[data-menu=dev]').click();replayfile=out/'test-replay.json';replayfile.write_text(json.dumps(data,ensure_ascii=False));page.locator('#rmReplayImport').set_input_files(str(replayfile));page.wait_for_function('()=>!!viewing',timeout=120000);log('external replay import');page.locator('#replayExit').click()

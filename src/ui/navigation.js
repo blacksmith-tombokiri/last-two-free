@@ -29,7 +29,7 @@ const optionDefaults=Object.freeze({discard:'one',speed:'180',standings:'1',cond
 const optionAllowed=Object.freeze({discard:['one','two'],speed:['40','180','450'],standings:['0','1'],conditions:['0','1'],reveal:['0','1'],discards:['0','1'],motion:['0','1'],se:['0','1'],seVolume:seLevels});
 function optionSnapshot(){return Object.fromEntries(Object.entries(optionKeys).map(([name,key])=>[name,optionValues.get(key)??optionDefaults[name]]));}
 function parseOptionsBackup(raw){
- const d=JSON.parse(raw);if(!d||d.format!=='LAST-TWO-options'||![1,2,3].includes(d.version)||!d.options||typeof d.options!=='object'||Array.isArray(d.options))throw Error('LAST-TWOの設定JSON（形式1・2・3）を選択してください。');
+ const d=JSON.parse(raw);if(!d||d.format!=='LAST-TWO-options'||![1,2,3].includes(d.version)||!d.options||typeof d.options!=='object'||Array.isArray(d.options))throw Error('対応する設定ファイルを選択してください。');
  const keys=Object.keys(optionDefaults).filter(k=>d.version===3||(!['se','seVolume'].includes(k)&&(d.version===2||k!=='motion')));if(Object.keys(d.options).length!==keys.length||keys.some(k=>!Object.hasOwn(d.options,k)||!optionAllowed[k].includes(d.options[k])))throw Error('設定項目が不足しているか、設定値が不正です。');
  return {...optionDefaults,...Object.fromEntries(keys.map(k=>[k,d.options[k]]))};
 }
