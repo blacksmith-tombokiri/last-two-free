@@ -33,3 +33,24 @@ test('ordinary reproduction and thought-log opt-in yield identical decisions and
  })()`,context);
  console.log('ordinary',JSON.stringify(r));assert.equal(r.pass,true);assert.equal(r.legacyVersion,'0.04.5');
 });
+test('ordinary compatibility cases across free, random, training and miracle modes',async()=>{
+ const ui=read('src/ui/config-options.js'),audit=read('src/diagnostics/endurance.js');
+ const lines=ui.split('\n'),prefixes=['function validateModeMeta','const SHARE_CPU','const SHARE_THEMES','function shareCRC','function shareB64','function encodeScenario','function decodeScenario','function generateMatch','function readReview','function makeShareRecord'];
+ Object.assign(context,{atob,btoa});
+ vm.runInContext(prefixes.map(p=>{const line=lines.find(x=>x.startsWith(p));assert.ok(line,p);return line;}).join('\n')+'\n'+audit.slice(audit.indexOf('function auditMatch'),audit.indexOf('let endurance=')),context);
+ const run=vm.runInContext('('+read('tests/compatibility/match.js')+')',context);
+ const cases=[];
+ for(const [j,[rule,origin]] of [['network',25000],['network',30000],['m-league',25000]].entries()){
+  cases.push({kind:'normal',rule,origin,round:3+j%2,seat:j,flags:j},{kind:'free',rule,origin,round:4-j%2,seat:j,flags:j});
+ }
+ for(const [i,theme] of ['PROTECT','BALANCE','ADAPT','ROUTE','DIVIDE','RELATION'].entries()){
+  const rule=i%2?'m-league':'network',origin=i===2?30000:25000;
+  cases.push({kind:'training',theme,rule,origin,round:3+i%2,seat:theme==='DIVIDE'?0:i%4,flags:i});
+ }
+ cases.push({kind:'miracle',rule:'m-league',origin:25000,round:4,seat:3,flags:0});
+ const results=[];
+ for(const [i,c] of cases.entries()){
+  const r=await run({i,c});assert.equal(r.pass,true,JSON.stringify(r));results.push(r);
+ }
+ console.log('ordinary compatibility',JSON.stringify({matches:results.length,hands:results.reduce((n,r)=>n+r.hands,0),frames:results.reduce((n,r)=>n+r.frames,0),assertions:results.reduce((n,r)=>n+r.checks+r.audit,0)}));
+});
