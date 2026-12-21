@@ -152,6 +152,9 @@ with sync_playwright() as pw:
             wait(f'()=>!busy&&game?.ltRotation?.number==={n+1}')
             ev("()=>{paused=true;clearTimeout(timer);render()}")
     passed('RM four games, four cumulative downloads, production CPU and no debug export')
+    assert page.locator('#progressDock > *').count() == 7
+    assert '自動保存済み' not in page.locator('#rmFinalDialog').inner_text()
+    assert '旧版の牌譜' not in page.locator('#setup').text_content()
     standings = ev('RMUI.session.standings')
     saved_state = ev('RMUI.session.snapshot()')
     old_rm_replay = ev('LTRotationReplay.exportMatch(RMUI.session,2)')

@@ -1,5 +1,7 @@
 # Changelog
 
+PA-09.7.4 — REPLAYの旧版案内を削除。最終結果の通常操作は3・2・2の7項目。自動保存の再試行は失敗時のみ。
+
 ## PA-09.7.3 — HOW TO PLAY の段落整理・戦略6テーマの集約、ROTATION MATCH の表示名とダウンロード名の統一。JSON形式と局面コードは維持。
 
 ## 0.10.11 / PA-08.2 — TERMS & RIGHTS REPORTING
