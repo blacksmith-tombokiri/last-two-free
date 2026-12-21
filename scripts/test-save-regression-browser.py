@@ -99,9 +99,41 @@ with sync_playwright() as pw:
     wait('()=>!busy&&!!game')
     ev("()=>{paused=true;clearTimeout(timer);render()}")
     assert ev("()=>!game.thoughtLog&&$('devRail').hidden")
+    def check_rivers():
+        ev("""()=>{
+          const rivers = [...document.querySelectorAll('#table .seat .river')];
+          if(rivers.length!==4) throw Error('expected four rivers');
+          const box = node => node.getBoundingClientRect();
+          const obstacles = [...document.querySelectorAll('#table .seat-rack .tile, #table .center')].map(box);
+          for(const river of rivers){
+            const original = [...river.children];
+            river.replaceChildren();
+            try {
+              for(let n=1;n<=18;n++) appendRiverTile(river,tile(n===9?'m1*':'m1'));
+              const first = river.querySelector('.tile');
+              const initial = box(first);
+              if(!initial.width) throw Error('hidden river');
+              for(let n=19;n<=24;n++){
+                const next = tile('p2');
+                appendRiverTile(river,next);
+                for(const node of [first,next]){
+                  const r = box(node);
+                  if(Math.abs(initial.width-r.width)>.1 || Math.abs(initial.height-r.height)>.1)
+                    throw Error('river resized '+river.parentNode.id+' '+n);
+                  if(obstacles.some(o=>Math.min(o.right,r.right)-Math.max(o.left,r.left)>1 &&
+                        Math.min(o.bottom,r.bottom)-Math.max(o.top,r.top)>1))
+                    throw Error('river overlap '+river.parentNode.id+' '+n);
+                }
+              }
+            } finally { river.replaceChildren(...original); }
+          }
+        }""")
+    check_rivers()
     ordinary = ev("""()=>{let n=0;while(!state.final){if(++n>10000)throw Error('step limit');state=game.advance(state.serial,verificationChoice(state.choices));}render();return game.record();}""")
     button('#progressDock','REPLAY／牌譜再生・保存').click()
     wait("()=>!!viewing&&!$('replayView').hidden")
+    check_rivers()
+    passed("four full-size river rows on all seats in play and replay")
     name, normal = download(page.locator('#sharePaipu'))
     assert name == 'LAST-TWO-paipu.json' and normal['log'] == ordinary['log']
     assert normal['ltReview']['position'] is None and 'ltReplay' not in normal
