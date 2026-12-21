@@ -19,12 +19,13 @@ test('normal rail hidden until requested, CPU log independent, RM uses results o
   assert.equal(nodes.devRail.hidden,hidden);assert.equal(nodes.saveCpuLog.hidden,!log);
  }
 });
-test('RM save always available, reproduction opt-in exports selected match',()=>{
- const src=rm.split('\n').find(l=>l.startsWith('function rmPersistenceActions'));
- for(const checked of [false,true]){
+test('RM intermediate save and conditional retry, reproduction opt-in exports selected match',()=>{
+ const src=rm.slice(rm.indexOf('function rmPersistenceActions'),rm.indexOf('// Setup controls'));
+ for(const checked of [false,true])for(const completedCount of [1,2,3,4])for(const rmSaveFailed of [false,true]){
   const buttons=[],saved=[];
-  vm.runInNewContext(src+';rmPersistenceActions(root,dock,session)',{root:{append(){}},dock:{append:(...b)=>buttons.push(...b)},session:{completedCount:4},rmCodePanel(){},rmSaveStatus:'',el(){},rmButton:(label,click)=>({label,click}),$:id=>id==='devExports'?{checked}:{value:'2'},LTRotationReplay:{exportMatch:(s,n)=>n},saveJSON:n=>saved.push(n)});
-  assert.ok(buttons.some(b=>b.label==='セーブデータを保存'));
+  vm.runInNewContext(src+';rmPersistenceActions(root,dock,session)',{root:{append(...items){buttons.push(...items.filter(Boolean))}},rmSaveFailed,dock:{append:(...b)=>buttons.push(...b)},session:{completedCount},rmCodePanel(){},rmSaveStatus:'',el(){},rmButton:(label,click)=>({label,click}),$:id=>id==='devExports'?{checked}:{value:'2'},LTRotationReplay:{exportMatch:(s,n)=>n},saveJSON:n=>saved.push(n)});
+  assert.equal(buttons.some(b=>b.label==='セーブデータを保存'),completedCount<4);
+  assert.equal(buttons.some(b=>b.label==='自動保存を再試行'),rmSaveFailed);
   const dev=buttons.find(b=>b.label.includes('再現JSON'));assert.equal(!!dev,checked);
   if(dev){dev.click();assert.deepEqual(saved,[2]);}
  }

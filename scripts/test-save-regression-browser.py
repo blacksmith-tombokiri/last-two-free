@@ -74,6 +74,10 @@ with sync_playwright() as pw:
     mute()
     assert ev("()=>!$('devExports').checked&&!$('cpuLogEnabled').checked&&$('saveError').hidden")
     menu('help')
+    help_text = page.locator('#menuHelp').inner_text()
+    assert '横向きの河' not in help_text and '（RM）' not in help_text
+    assert page.locator('#menuHelp .training-help section').count() == 6
+    assert help_text.index('6つの戦略テーマに沿った') < help_text.index('PROTECT') < help_text.index('RELATION') < help_text.index('保存と読み込み')
     assert all(x in page.locator('#menuHelp').inner_text() for x in ('牌譜を保存','セーブデータを保存','バックアップを作成'))
     passed('UI boot, HELP and development defaults')
 
@@ -95,9 +99,41 @@ with sync_playwright() as pw:
     wait('()=>!busy&&!!game')
     ev("()=>{paused=true;clearTimeout(timer);render()}")
     assert ev("()=>!game.thoughtLog&&$('devRail').hidden")
+    def check_rivers():
+        ev("""()=>{
+          const rivers = [...document.querySelectorAll('#table .seat .river')];
+          if(rivers.length!==4) throw Error('expected four rivers');
+          const box = node => node.getBoundingClientRect();
+          const obstacles = [...document.querySelectorAll('#table .seat-rack .tile, #table .center')].map(box);
+          for(const river of rivers){
+            const original = [...river.children];
+            river.replaceChildren();
+            try {
+              for(let n=1;n<=18;n++) appendRiverTile(river,tile(n===9?'m1*':'m1'));
+              const first = river.querySelector('.tile');
+              const initial = box(first);
+              if(!initial.width) throw Error('hidden river');
+              for(let n=19;n<=24;n++){
+                const next = tile('p2');
+                appendRiverTile(river,next);
+                for(const node of [first,next]){
+                  const r = box(node);
+                  if(Math.abs(initial.width-r.width)>.1 || Math.abs(initial.height-r.height)>.1)
+                    throw Error('river resized '+river.parentNode.id+' '+n);
+                  if(obstacles.some(o=>Math.min(o.right,r.right)-Math.max(o.left,r.left)>1 &&
+                        Math.min(o.bottom,r.bottom)-Math.max(o.top,r.top)>1))
+                    throw Error('river overlap '+river.parentNode.id+' '+n);
+                }
+              }
+            } finally { river.replaceChildren(...original); }
+          }
+        }""")
+    check_rivers()
     ordinary = ev("""()=>{let n=0;while(!state.final){if(++n>10000)throw Error('step limit');state=game.advance(state.serial,verificationChoice(state.choices));}render();return game.record();}""")
     button('#progressDock','REPLAY／牌譜再生・保存').click()
     wait("()=>!!viewing&&!$('replayView').hidden")
+    check_rivers()
+    passed("four full-size river rows on all seats in play and replay")
     name, normal = download(page.locator('#sharePaipu'))
     assert name == 'LAST-TWO-paipu.json' and normal['log'] == ordinary['log']
     assert normal['ltReview']['position'] is None and 'ltReplay' not in normal
@@ -123,7 +159,7 @@ with sync_playwright() as pw:
     initial = ev("()=>game.initialSignature")
     ev("()=>{state=RMUI.advance(state.serial,verificationChoice(state.choices));render()}")
     name, intermediate = download(button('#rmLive','セーブデータを保存'))
-    assert name == 'RM-save.json' and intermediate['completedCount']==0
+    assert name == 'ROTATION-MATCH-save.json' and intermediate['completedCount']==0
     page.reload()
     menu('rotation')
     page.locator('#rmPersistence button.primary').click()
@@ -137,7 +173,7 @@ with sync_playwright() as pw:
         ev("""n=>{if(game.ltRotation.number!==n)throw Error('match number');if(game.cpuPolicy!==(n===4?'rotation-v3.5':'condition-v16'))throw Error('CPU policy');let steps=0;while(!state.final){if(++steps>10000)throw Error('step limit');state=RMUI.advance(state.serial,verificationChoice(state.choices));}render();}""", n)
         wait('()=>!busy&&!!state?.final')
         name, bundle = download(button('#progressDock',f'牌譜を保存（全{n}戦）'))
-        assert name == f'LAST-TWO-RM-{n}-paipu.json'
+        assert name == f'LAST-TWO-ROTATION-MATCH-{n}-paipu.json'
         assert len(bundle['matches']) == n
         assert bundle['standings'] == ev('RMUI.session.standings')
         assert all('ltRMReplay' not in x['record'] and 'ltReplay' not in x['record'] for x in bundle['matches'])
@@ -148,6 +184,9 @@ with sync_playwright() as pw:
             wait(f'()=>!busy&&game?.ltRotation?.number==={n+1}')
             ev("()=>{paused=true;clearTimeout(timer);render()}")
     passed('RM four games, four cumulative downloads, production CPU and no debug export')
+    assert page.locator('#progressDock > *').count() == 7
+    assert '自動保存済み' not in page.locator('#rmFinalDialog').inner_text()
+    assert '旧版の牌譜' not in page.locator('#setup').text_content()
     standings = ev('RMUI.session.standings')
     saved_state = ev('RMUI.session.snapshot()')
     old_rm_replay = ev('LTRotationReplay.exportMatch(RMUI.session,2)')

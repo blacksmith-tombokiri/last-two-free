@@ -22,7 +22,7 @@ function savePaipu(p){
  const series=p.format===RMPaipu.format;
  const bytes=new Blob([JSON.stringify(p,null,2)]).size;
  if(bytes>32*1024*1024)throw Error('読み込み上限の32MBを超えています');
- saveJSON(p,series?`LAST-TWO-RM-${p.matches.length}-paipu.json`:'LAST-TWO-paipu.json');
+ saveJSON(p,series?`LAST-TWO-ROTATION-MATCH-${p.matches.length}-paipu.json`:'LAST-TWO-paipu.json');
  if(!analyticsExcludedLaunch&&selectedMenu!=='dev')LTAnalytics.share('export');
  return bytes;
 }
@@ -61,6 +61,6 @@ function releaseMatch(keepRotation=false){
  for(const id of ['right','opposite','left','score-self','score-right','score-opposite','score-left','dora','final','result','actions','progressDock'])$(id).replaceChildren();
  $('saveError').hidden=true;
 }
-$('new').onclick=()=>{if(busy){deferMotionAction(()=>$('new').click());return;}LTMotion.cancel('menu');if(viewing){$('replayExit').click();if(!$('setup').hidden)return;}if(RMUI.active&&RMUI.session.completedCount<4){if(!confirm('RMを中断しますか？ 自動保存済みなら未完了戦の開始時点から同じ牌山で再開できます。戦途中の操作は保存されません。'))return;}else if(state&&!state.final&&!confirm('現在の対局を中断しますか？'))return;if(RMUI.session?.completedCount===4&&!rmRecordCareer(RMUI.session)&&!confirm('未反映の累積戦績があります。必要なら先にセーブデータを保存してください。メニューへ戻りますか？'))return;LTAnalytics.abandon(game,state);releaseMatch();$('replayView').hidden=true;$('play').hidden=true;$('setup').hidden=false;$('saveError').hidden=true;$('seedInput').value='';syncMode();message('');if(selectedMenu==='rotation')rmRefreshPersistence();};
+$('new').onclick=()=>{if(busy){deferMotionAction(()=>$('new').click());return;}LTMotion.cancel('menu');if(viewing){$('replayExit').click();if(!$('setup').hidden)return;}if(RMUI.active&&RMUI.session.completedCount<4){if(!confirm('ROTATION MATCHを中断しますか？ 自動保存済みなら未完了戦の開始時点から同じ牌山で再開できます。戦途中の操作は保存されません。'))return;}else if(state&&!state.final&&!confirm('現在の対局を中断しますか？'))return;if(RMUI.session?.completedCount===4&&!rmRecordCareer(RMUI.session)&&!confirm('未反映の累積戦績があります。必要なら先にセーブデータを保存してください。メニューへ戻りますか？'))return;LTAnalytics.abandon(game,state);releaseMatch();$('replayView').hidden=true;$('play').hidden=true;$('setup').hidden=false;$('saveError').hidden=true;$('seedInput').value='';syncMode();message('');if(selectedMenu==='rotation')rmRefreshPersistence();};
 
 $('pause').onclick=()=>{paused=!paused;if(paused){stopLiveSE('pause');LTMotion.cancel('pause');}else LTSE.prepare();if(busy){$('pause').textContent=paused?'再開':'一時停止';return;}render();};$('liveSpeed').onchange=()=>{if(!busy)render();};

@@ -594,7 +594,6 @@ body:has(#play:not([hidden])) #saveError:not([hidden]){position:fixed;z-index:41
 #table .seat-rack .cpu-hand .tile{--lt-cpu-w:3.05cqw;width:var(--lt-cpu-w);height:calc(var(--lt-cpu-w) * var(--lt-tile-ratio));aspect-ratio:var(--lt-tile-aspect)}
 #table .seat-rack:has(.meld:nth-child(3)) .cpu-hand .tile{--lt-cpu-w:2.7cqw;width:var(--lt-cpu-w)}
 #table .river{--lt-rw:3cqw;--lt-rh:calc(var(--lt-rw) * var(--lt-tile-ratio));--lt-c1:var(--lt-rw);--lt-c2:var(--lt-rw);--lt-c3:var(--lt-rw);--lt-c4:var(--lt-rw);--lt-c5:var(--lt-rw);--lt-c6:var(--lt-rw);grid-template-columns:var(--lt-c1) var(--lt-c2) var(--lt-c3) var(--lt-c4) var(--lt-c5) var(--lt-c6);grid-auto-rows:var(--lt-rh);gap:.14cqw;align-items:center;justify-items:center}
-#table .river:has(> :nth-child(19)){--lt-rw:2.1cqw}
 #table .river:has(> :nth-child(25)){--lt-rw:1.7cqw;grid-auto-rows:var(--lt-rh)}
 #table .river:has(> :nth-child(31)){--lt-rw:1.4cqw}
 #table .river:has(> :nth-child(37)){--lt-rw:1.2cqw}
@@ -640,7 +639,7 @@ body:has(#play:not([hidden])) #saveError:not([hidden]){position:fixed;z-index:41
 /* 0.10.2.2: independent six-tile rows, edge to edge. A riichi tile
    uses a real horizontal slot only in its own row. */
 #table .river{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:calc(6 * var(--lt-rw));overflow:visible}
-#table .river:has(> .river-row:nth-child(4)){--lt-rw:2.1cqw}
+/* Keep rows 1–4 at normal size in live play and replay. */
 #table .river:has(> .river-row:nth-child(5)){--lt-rw:1.7cqw}
 #table .river:has(> .river-row:nth-child(6)){--lt-rw:1.4cqw}
 #table .river:has(> .river-row:nth-child(7)){--lt-rw:1.2cqw}
@@ -688,7 +687,6 @@ input,select,button,textarea{font-family:inherit}
  #table .left .river{left:38.5%}
  #table .right .river{left:61.5%}
  #table .river{--lt-rw:3.15cqw}
- #table .river:has(> .river-row:nth-child(4)){--lt-rw:2.25cqw}
  #table .river:has(> .river-row:nth-child(5)){--lt-rw:1.8cqw}
  #table .river:has(> .river-row:nth-child(6)){--lt-rw:1.5cqw}
  #table .river:has(> .river-row:nth-child(7)){--lt-rw:1.28cqw}
@@ -891,3 +889,9 @@ input,select,button,textarea{font-family:inherit}
 .rm-ura-tiles .rm-ura-tile.revealed{background:#233744;opacity:1;cursor:default}
 .rm-ura-tiles .rm-ura-tile .tile{width:100%;height:100%;font-size:24px;pointer-events:none}
 .rm-ura-progress{color:#edcb78;font-size:13px}
+
+#menuHelp{line-height:1.7;overflow-wrap:anywhere}
+#menuHelp h3:not(:first-child){margin:1.4em 0 .5em}
+#menuHelp p{margin:.45em 0}
+#menuHelp .training-help{margin-top:12px;gap:12px}
+#menuHelp .training-help h4{line-height:1.45}

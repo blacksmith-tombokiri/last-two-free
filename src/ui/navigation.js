@@ -70,7 +70,7 @@ function parseBackup(raw){
  if(d?.format!=='LAST-TWO-backup'||d.version!==1)throw Error('未対応のバックアップ形式です。');
  const {bgm,rotation:r}=d;
  if(typeof bgm?.enabled!=='boolean'||!Number.isInteger(bgm.volume)||bgm.volume<0||bgm.volume>100||
-    !['nav','live','analysis'].every(k=>typeof r?.[k]==='boolean')||!['FULL','STANDARD','SIMPLE'].includes(r.frequency))throw Error('BGM・RM設定が不正です。');
+    !['nav','live','analysis'].every(k=>typeof r?.[k]==='boolean')||!['FULL','STANDARD','SIMPLE'].includes(r.frequency))throw Error('BGM・ROTATION MATCH設定が不正です。');
  const options=parseOptionsBackup(JSON.stringify({format:'LAST-TWO-options',version:3,options:d.options}));
  return {options,bgm:{enabled:bgm.enabled,volume:bgm.volume},rotation:{nav:r.nav,live:r.live,analysis:r.analysis,frequency:r.frequency},
   career:d.settingsOnly===true&&!Object.hasOwn(d,'career')?null:LTRotationCareerStore.parse(JSON.stringify(d.career))};
@@ -87,7 +87,7 @@ function prepareBackup(d){
  }
  if(d.options){
   for(const [name,key] of Object.entries(optionKeys))stage(key,d.options[name]);
-  notes.push(d.rotation?'設定：共通9項目・BGM・RMの表示と実況を上書き':'設定：共通9項目を上書き');
+  notes.push(d.rotation?'設定：共通9項目・BGM・ROTATION MATCHの表示と実況を上書き':'設定：共通9項目を上書き');
  }
  if(d.rotation){
   const {nav,live,analysis,frequency}=d.rotation;
