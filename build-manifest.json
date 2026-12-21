@@ -1,4 +1,6 @@
 {
+  "public_version": "1.00",
+  "public_date": "2026.12.22",
   "source_version": "0.10.11",
   "foundation_version": "0.10.8.5-foundation-1",
   "baseline_sha256": "5f7a1d1e4672b6988367f256554c0187eefe9fcc2555ecc247c02f32805e4b76",

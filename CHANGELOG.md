@@ -1,5 +1,7 @@
 # Changelog
 
+PA-09.8.2 — 公開版は build-manifest.json の public_version / public_date を表示。開発用メニューはオフライン開発ビルド限定。規約・フッターの著作権表示と素材表記を整理。
+
 PA-09.8.1 — 正方形の卓とCPU手牌・副露牌のサイズ統一。
 
 PA-09.7.5 — 対局・REPLAYの全席で河を4段目まで通常サイズに統一。
