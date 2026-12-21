@@ -101,6 +101,19 @@ with sync_playwright() as pw:
     assert ev("()=>!game.thoughtLog&&$('devRail').hidden")
     def check_rivers():
         ev("""()=>{
+          const board = document.querySelector('#table').getBoundingClientRect();
+          if(Math.abs(board.width-board.height)>1) throw Error('not square '+board.width+'x'+board.height);
+          for(const rack of document.querySelectorAll('#table .seat:not(.self) .seat-rack')){
+            const hand=rack.querySelector('.cpu-hand'), calls=rack.querySelector('.melds');
+            const oldHand=[...hand.childNodes], oldCalls=[...calls.childNodes];
+            try {
+              hand.replaceChildren(tile('m1')); calls.replaceChildren();
+              const size=hand.firstChild.offsetWidth;
+              appendMelds(calls,['z555-','p333=','p444+']);
+              if(!size || hand.firstChild.offsetWidth!==size || calls.querySelector('.tile').offsetWidth!==size)
+                throw Error('three calls resized CPU tiles');
+            } finally { hand.replaceChildren(...oldHand); calls.replaceChildren(...oldCalls); }
+          }
           const rivers = [...document.querySelectorAll('#table .seat .river')];
           if(rivers.length!==4) throw Error('expected four rivers');
           const box = node => node.getBoundingClientRect();

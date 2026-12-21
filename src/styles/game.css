@@ -895,3 +895,22 @@ input,select,button,textarea{font-family:inherit}
 #menuHelp p{margin:.45em 0}
 #menuHelp .training-help{margin-top:12px;gap:12px}
 #menuHelp .training-help h4{line-height:1.45}
+
+
+/* Square felt. Reserve enough space for sideways calls without shrinking the rack. */
+#table{aspect-ratio:1 / 1;height:auto;min-height:0}
+#table::before{clip-path:none;inset:0}
+#table::after{clip-path:none;inset:14%}
+#table .center{top:48%;left:50%;width:22%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+#table .self .river{top:59.6%}
+#table .opposite .river{top:36.4%}
+#table .left .river{left:38.4%;top:48%}
+#table .right .river{left:61.6%;top:48%}
+#table .seat:not(.self) .seat-rack{width:58cqw;--rack-tile:3.35cqw}
+#table .left .seat-rack,#table .right .seat-rack{top:48%}
+#table .opposite .seat-name,#table .opposite .seat-name.draw-status-name{left:80%;max-width:10cqw}
+#table .seat:not(.self) .seat-rack .cpu-hand .tile,
+#table .seat:not(.self) .seat-rack:has(.meld:nth-child(3)) .cpu-hand .tile{--lt-cpu-w:var(--rack-tile)}
+#table .seat:not(.self) .seat-rack .melds .meld{--mw:var(--rack-tile)}
+#table .seat:not(.self) .seat-rack:has(.meld[data-kind$="kan"]):has(.meld:nth-child(3)){width:62cqw}
+@media(min-width:900px){#table{width:100%;max-width:calc(100dvh - 60px);margin-inline:auto}}
