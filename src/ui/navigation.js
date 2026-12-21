@@ -1,5 +1,13 @@
 // 0.09.6: navigation moves existing controls, not match logic.
 const menuDefinitions={rotation:['ROTATION MATCH','4戦総合競技','menuRotation'],free:['FREE PLAY','自由対局','menuGame'],random:['RANDOM MATCH','ランダム対局','menuGame'],training:['STRATEGY TRAINING','戦略トレーニング','menuGame'],share:['SCENARIO SHARE','局面コード','menuShare'],replay:['REPLAY','牌譜再生','menuReplay'],options:['OPTIONS','各種設定','menuOptions'],help:['HOW TO PLAY','遊び方','menuHelp'],dev:['DEVELOPER TOOLS','開発用ツール','menuDeveloper']};
+// Public shell keeps DOM references for the shared engine but disables developer input.
+if(!$('menuDev')){
+ delete menuDefinitions.dev;
+ for(const control of $('menuDeveloper').querySelectorAll('input,button,select,textarea')){
+  control.disabled=true;
+  if(control.type==='checkbox')control.checked=false;
+ }
+}
 let selectedMenu='free';
 function selectMenu(key){if(busy||!menuDefinitions[key])return;if(key!=='options')stopSEPreview('menu');const [title,sub,pane]=menuDefinitions[key];selectedMenu=key;for(const n of document.querySelectorAll('#setup [data-menu]'))n.setAttribute('aria-pressed',String(n.dataset.menu===key));for(const p of document.querySelectorAll('#setup .menu-pane'))p.hidden=p.id!==pane;$('menuTitle').textContent=title;$('menuSubtitle').textContent=sub;$('replayStatus').hidden=key!=='replay'&&key!=='dev';if(['free','random','training'].includes(key)&&$('playMode').value!==key){$('playMode').value=key;$('playMode').dispatchEvent(new Event('change'));}message('');if(key==='rotation')rmRefreshPersistence();if(key!=='rotation'&&$('rmPersistence')){$('rmPersistence').replaceChildren();rmStore.expected=undefined;}}
 for(const b of document.querySelectorAll('#setup [data-menu]'))b.onclick=e=>{if(busy)return;selectMenu(b.dataset.menu);if(e.isTrusted&&selectedMenu===b.dataset.menu)LTAnalytics.menu(selectedMenu);};

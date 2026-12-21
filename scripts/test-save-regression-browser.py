@@ -70,7 +70,34 @@ with sync_playwright() as pw:
         page.wait_for_function(code, timeout=timeout)
     def mute():
         ev("()=>{setMotion('0');setSE('0','0');rmSetBgm(false,0)}")
+    if not args.html:
+        import runpy
+        edition = runpy.run_path(str(ROOT/'scripts/build-offline.py'))['edition']
+        public = edition(read(manifest['template']),manifest).replace('__LT_JS__',js).replace('__LT_CSS__',css)
+        public = public.replace('<script>', '<script type="text/plain" id="ltGatedGame">',1)
+        public = public.replace('</body>', '<pre hidden id="ltTermsLicenses"></pre><script>'+read('src/ui/terms-preview.js')+'</script></body>')
+        dev_html,html = html,public
+        preview = context.new_page()
+        preview.on('pageerror', lambda e: errors.append(str(e)))
+        preview.goto(url)
+        assert preview.title().endswith('Ver.'+manifest['public_version'])
+        assert '© 2026 blacksmith-tombokiri.' in preview.locator('#ltTerms').inner_text()
+        preview.check('#ltAgreeCheck')
+        preview.click('#ltAgree')
+        preview.click('[data-menu="options"]')
+        assert preview.locator('#productVersion').is_visible()
+        assert not preview.locator('#menuDev').count()
+        assert preview.evaluate("()=>{selectMenu('dev');return $('menuDeveloper').hidden && $('devExports').disabled}")
+        assert not preview.locator('#libstatus').is_visible()
+        preview.click('footer [data-lt-terms]')
+        assert preview.locator('#ltTerms').is_visible()
+        preview.close()
+        html = dev_html
+        passed('public version, credits, developer controls disabled')
     page.goto(url)
+    if args.html and page.locator('#ltAgreeCheck').is_visible():
+        page.check('#ltAgreeCheck')
+        page.click('#ltAgree')
     mute()
     assert ev("()=>!$('devExports').checked&&!$('cpuLogEnabled').checked&&$('saveError').hidden")
     menu('help')
@@ -101,6 +128,19 @@ with sync_playwright() as pw:
     assert ev("()=>!game.thoughtLog&&$('devRail').hidden")
     def check_rivers():
         ev("""()=>{
+          const board = document.querySelector('#table').getBoundingClientRect();
+          if(Math.abs(board.width-board.height)>1) throw Error('not square '+board.width+'x'+board.height);
+          for(const rack of document.querySelectorAll('#table .seat:not(.self) .seat-rack')){
+            const hand=rack.querySelector('.cpu-hand'), calls=rack.querySelector('.melds');
+            const oldHand=[...hand.childNodes], oldCalls=[...calls.childNodes];
+            try {
+              hand.replaceChildren(tile('m1')); calls.replaceChildren();
+              const size=hand.firstChild.offsetWidth;
+              appendMelds(calls,['z555-','p333=','p444+']);
+              if(!size || hand.firstChild.offsetWidth!==size || calls.querySelector('.tile').offsetWidth!==size)
+                throw Error('three calls resized CPU tiles');
+            } finally { hand.replaceChildren(...oldHand); calls.replaceChildren(...oldCalls); }
+          }
           const rivers = [...document.querySelectorAll('#table .seat .river')];
           if(rivers.length!==4) throw Error('expected four rivers');
           const box = node => node.getBoundingClientRect();
@@ -262,11 +302,12 @@ with sync_playwright() as pw:
     assert ev('rmCareerStore.read().data') == backup['career']
     passed('backup shared by both screens, restore, dedup, legacy career, native reload')
 
-    menu('dev')
-    upload('#rmReplayImport', old_rm_replay)
-    wait('()=>!busy&&!!viewing',120000)
-    assert ev('viewing.log') == old_rm_replay['record']['log']
-    page.locator('#replayExit').click()
+    if page.locator('#menuDev').count():
+        menu('dev')
+        upload('#rmReplayImport', old_rm_replay)
+        wait('()=>!busy&&!!viewing',120000)
+        assert ev('viewing.log') == old_rm_replay['record']['log']
+        page.locator('#replayExit').click()
     menu('rotation')
     upload('#rmSaveImport', saved_state)
     wait('()=>!busy&&RMUI.active&&RMUI.session.completedCount===4',120000)
