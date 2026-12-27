@@ -1,0 +1,56 @@
+
+#extra84,#close84,#event84,#replayDock .replay-dock-head>b,#resume84,#result84{display:none}
+#play.partial84 :is(#sharePaipu,#reviewSaveOptions,#reviewShare){display:none!important}
+@media(max-width:1000px),(max-height:550px){
+#result84:not([hidden]){position:fixed;inset:0;z-index:2000;background:radial-gradient(ellipse at top left,#183a55,#071421 70%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px max(12px,2vw);color:#f3f7ff;font:14px/1.35 system-ui;text-align:left;overflow:auto}
+#rmFinalDialog:has(#result84:not([hidden])){width:100vw!important;max-width:none!important;height:100dvh!important;max-height:none!important;padding:0!important;border:0}
+#rmFinalDialog:has(#result84:not([hidden]))>:not(#result84){display:none!important}
+#result84 .head84,#result84 .foot84{display:flex;align-items:center;gap:8px;overflow:auto;white-space:nowrap}
+#result84 .head84 strong{color:#ffda90;letter-spacing:.06em;margin-right:auto}
+#result84 .main84{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:10px;min-height:0}
+#result84 .main84>div{padding:clamp(10px,2vw,24px);overflow:auto;background:#102539;border:1px solid #35516a;border-radius:12px}
+#result84 :is(h2,h3,p){margin:5px 0;font-size:clamp(13px,2vw,20px)}
+#result84 :is(.final-own-rank,.rm-own-rank,.resultbox h3){font-size:clamp(19px,3.6vw,36px);font-weight:bold;color:#ffdb8f;margin:6px 0}
+#result84 table{width:100%;font-size:clamp(11px,1.65vw,17px);border-collapse:collapse;white-space:nowrap;table-layout:auto}
+#result84 :is(th,td){padding:clamp(5px,1.8vh,12px) 5px;border-bottom:1px solid #395164}
+#result84 button,#result84 select,#resume84,#close84{min-height:42px;border-radius:8px;padding:5px 12px;flex:1 0 auto;font-size:14px}
+#result84 .head84 button{flex:none}
+#resume84:not([hidden]){display:block!important;background:#f5cf84;color:#142434}
+#play.lt82play.replay-mode:not(.more84) .action-rail>:not(#replayDock){display:none!important}
+#play.lt82play.replay-mode .action-rail #replayDock{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:5px;padding:7px;height:100dvh;max-height:none!important;overflow:auto!important}
+#play.replay-mode #replayDock .replay-dock-head{flex-direction:row;justify-content:space-between;align-items:center;color:#ffda90}
+#replayDock .replay-dock-head>b,#event84{display:block;font-size:12px}
+#replayExit{display:none!important}
+#play.lt82play.replay-mode #replayDock .replay-controls{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+#replayDock .replay-controls label{font-size:0;min-width:0}
+#replayDock .replay-controls select{width:100%;font-size:12px;height:36px}
+#event84,.replay-seek,#replayDock .replay-buttons{grid-column:1/-1}
+#event84{grid-row:2;align-self:center}
+#replayDock .replay-seek{grid-row:3}
+#play #replayDock .replay-buttons{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px}
+#play #replayDock .replay-buttons button{grid-column:span 2;white-space:nowrap;font-size:11px}
+#play #replayDock :is(#replayFirst,#replayLast){grid-row:2;grid-column:span 3}
+#extra84{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#extra84 button{min-height:clamp(34px,11vh,55px);padding:2px}
+#extra84 [aria-pressed=true]{background:#205779;border-color:#70bce6}
+#play.lt82play.replay-mode.more84 .action-rail #replayDock{display:none!important}
+#play.replay-mode.more84 #close84{display:block!important}
+@media(orientation:portrait){#result84 .main84{grid-template-columns:1fr;overflow:auto}#result84 .main84>div{overflow:visible}}
+}
+@media(max-width:1000px),(max-height:550px){
+#result84 .foot84 button{margin:0!important}
+#play #replayDock .rail-kicker,#play #replayDock .replay-buttons button{font-size:0!important;min-width:0!important;padding:0!important;margin:0!important}
+#play #replayDock .rail-kicker:after{content:"REPLAY";font-size:14px;letter-spacing:.05em}
+#play #replayDock .replay-buttons button{grid-row:1!important;grid-column:span 2!important;height:clamp(32px,10vh,50px)}
+#play #replayDock .replay-buttons :is(#replayFirst,#replayLast){grid-row:2!important;grid-column:span 3!important}
+#play #replayDock .replay-buttons button:after{font-size:14px}
+#replayFirst:after{content:"配牌"}#replayLast:after{content:"局末"}#replayPrev:after{content:"◀"}#replayNext:after{content:"▶"}#replayToggle:after{content:"▶︎"}#replayToggle[aria-pressed=true]:after{content:"Ⅱ"}
+#play #replayDock .replay-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:3px!important}
+#play #replayDock select{padding:0 2px}
+#play #replayDock .replay-buttons{margin:0!important}
+#extra84 button{margin:0!important}
+#play #replayDock #event84{max-height:36px;overflow:auto}
+#play #replayDock .replay-dock-head b{white-space:nowrap}
+#play #replayDock #replayToggle[aria-pressed=false]:after{content:"再生";font-size:12px}
+}
+@media(max-width:760px){#result84 .foot84{gap:4px}#result84 .foot84 :is(button,select){padding-inline:6px;font-size:12px}#result84 .head84 strong{white-space:normal;font-size:12px}}

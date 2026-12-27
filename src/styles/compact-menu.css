@@ -1,0 +1,12 @@
+
+body.lt83{margin:0!important;padding:0!important;background:#071422}
+body.lt83>header,body.lt83>footer,body.lt83 #setup .menu-nav,body.lt83 #setup .menu-heading,body.lt83.home83 #setup .menu-layout{display:none!important}
+body.lt83 main,body.lt83 #setup,body.lt83 #setup .menu-layout,body.lt83 #setup .menu-content{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+body.lt83 main,body.lt83 #setup{padding:0!important;border:0!important}
+body.lt83:not(.home83) #setup .menu-layout{display:block!important}
+body.lt83 #setup .menu-content{padding:10px max(12px,3vw)!important}
+#lt83bar{display:flex;position:sticky;top:0;z-index:100;background:#0b1e2f;align-items:center;justify-content:space-between;padding:4px 2vw;border-bottom:1px solid #32516a;color:#ffda89}
+#lt83bar button{height:42px;font-size:13px}
+#lt83bar strong{font-size:clamp(12px,2.3vw,20px)}
+#lt83home{display:block;min-height:100dvh}
+#lt83home[hidden],#lt83bar[hidden]{display:none!important}

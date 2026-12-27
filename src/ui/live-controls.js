@@ -20,12 +20,12 @@ function writeOption(key,value){optionValues.set(key,value);if(applyingStoredBac
 function retryOptionStorage(){optionStorageOK=probeOptionStorage();for(const [key,value] of optionValues)writeOption(key,value);optionStorageStatus();}
 optionStorageOK=probeOptionStorage();
 const discardModeKey=optionKeys.discard;
-discardMode=readOption(discardModeKey,['one','two'],'one');
+discardMode=readOption(discardModeKey,['one','two'],globalThis.matchMedia?.('(pointer:coarse)')?.matches?'two':'one');
 function syncDiscardMode(){for(const id of ['discardMode','liveDiscardMode'])$(id).value=discardMode;}
 function setDiscardMode(v,redraw=true){discardMode=v==='two'?'two':'one';selectedDiscard=null;syncDiscardMode();writeOption(discardModeKey,discardMode);if(redraw&&state&&!busy&&!viewing&&!$('play').hidden)render();}
 syncDiscardMode();for(const id of ['discardMode','liveDiscardMode'])$(id).onchange=()=>setDiscardMode($(id).value);
 // Only presentation changes: the original choice buttons, handlers and order are retained.
-function layoutLiveActions(){
+function layoutLiveActions(){if(window.LT82?.active){window.LT82.paint();return}
  const strip=$('liveActionStrip'),a=$('actions'),hint=$('actionLocationHint');
  const focused=a.contains(document.activeElement)?document.activeElement:null;
  // Measure in the original strip using its original typography, even after resizing.

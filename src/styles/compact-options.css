@@ -1,0 +1,58 @@
+
+@media(max-width:1000px),(max-height:550px){
+body.lt83 #setup .menu-content:has(#menuOptions:not([hidden])){padding:0!important}
+#optionsDialog[open]{display:flex;flex-direction:column;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;border-radius:0;background:#081829;color:#eef7ff;overflow:hidden}
+#optionsDialog>.options-dialog-head{display:flex;align-items:center;justify-content:space-between;background:#0b1e2f;border-bottom:1px solid #32516a;padding:4px 2vw;margin:0;flex:none}
+#optionsDialogTitle{font-size:16px;color:#ffda89;margin:0}
+#closeOptions{height:42px;margin:0;font-size:14px;min-width:80px}
+#optionsDialogBody{min-height:0;flex:1;padding:0;margin:0;overflow:hidden}
+#optionsDialog>[data-lt-terms],#optionsContent>p,#panel85>[hidden]{display:none!important}
+#menuOptions:not([hidden]){margin:0;padding:0}
+#optionsContent{display:grid!important;grid-template-columns:clamp(138px,23vw,255px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;height:calc(100dvh - 51px);box-sizing:border-box;padding:9px max(2vw,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(2vw,env(safe-area-inset-left));margin:0;background:radial-gradient(ellipse at top left,#153652,#071421 80%);color:#eef6fc;font:14px/1.45 system-ui}
+#optionsDialogBody #optionsContent{height:100%}
+#nav85,#panel85{overflow:auto;overscroll-behavior:contain;min-width:0}
+#nav85{display:grid;grid-template-rows:repeat(6,minmax(40px,1fr));gap:5px;align-content:start}
+#nav85 button,#panel85 button{margin:0;border-radius:8px;border:1px solid #436079;background:#142b41;color:#eaf5ff;padding:5px 9px;font-size:clamp(13px,1.7vw,17px)}
+#nav85 button{text-align:left;padding-inline:10%;font-weight:600}
+#nav85 button:after{content:"›";float:right}
+#nav85 button[aria-pressed=true]{background:#ffda90;color:#102338;border-color:#ffda90}
+#panel85{background:#10263a;border:1px solid #375671;border-radius:12px;padding:0 clamp(12px,2vw,26px)}
+#panel85 .option-section{border:0;background:none;margin:0;padding:12px 0;display:block}
+#panel85 .option-section+.option-section:not([hidden]){border:0}
+#panel85 h3{color:#ffda90;font-size:clamp(16px,2vw,20px);margin:0 0 6px}
+#panel85 p,#panel85 summary{margin:6px 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#panel85 .muted{color:#b5cbdd}
+#panel85 .settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#panel85 label{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:43px;font-size:14px;margin:0;border-bottom:1px solid #29435a}
+#panel85 .settings label{display:block;border:0;min-width:0}
+#panel85 select,#panel85 input:not([type]){font-size:16px;min-height:40px;padding:4px 7px;max-width:58%;min-width:0;background:#0a1d2e;border:1px solid #43617b;border-radius:7px;color:#fff}
+#panel85 .settings select{margin-top:4px;width:100%;max-width:none;font-size:14px}
+#panel85 input[type=checkbox]{order:1;appearance:none;flex:none;width:44px;height:25px;border-radius:20px;padding:0;margin:0;background:#425970;border:1px solid #638097}
+#panel85 input[type=checkbox]:before{display:block;content:'';width:17px;height:17px;margin:3px;background:white;border-radius:50%}
+#panel85 input[type=checkbox]:checked{background:#ffd585;border-color:#ffd585}
+#panel85 input[type=checkbox]:checked:before{transform:translateX(19px);background:#142a40}
+#panel85 input[type=range]{accent-color:#ffda90;min-height:32px;min-width:0;max-width:100%}
+#panel85 #rmBgmVolume{width:60%}
+#panel85 .actions{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+#panel85 button{min-height:41px;flex:1 0 auto}
+#panel85 button:disabled{opacity:.5}
+#panel85 #resetOptions{color:#ffbbac}
+#panel85 :is(output,#rmBgmVolumeValue){color:#ffda90}
+@media(max-width:530px){#optionsContent{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#nav85{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,42px)}#nav85 button{padding:0;text-align:center}#nav85 button:after{display:none}#panel85 .settings{grid-template-columns:1fr}}
+}
+@media(max-width:1000px),(max-height:550px){
+#panel85 label{flex-direction:row}
+#panel85 #seOptions label[for=seVolume]{min-height:32px;border:none}
+#panel85 #seOptions .actions button{min-height:40px}
+#panel85 input[type=checkbox]{cursor:pointer}
+#nav85 button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#panel85 p:empty{display:none}
+#panel85 .settings label{margin-bottom:5px}
+#panel85 .option-section:first-of-type:after{content:"自動保存の状態は「保存・復元」で確認できます。";display:block;color:#a9c4d7;font-size:12px;margin-top:12px}
+}
+@media(max-height:340px) and (orientation:landscape){
+#nav85{gap:3px;grid-template-rows:repeat(6,minmax(36px,1fr))}
+#optionsContent{padding-block:6px}
+#panel85 .option-section{padding-block:7px}
+#panel85 .option-section:first-of-type:after{display:none}
+}

@@ -111,14 +111,8 @@ function animateReplayMotion(v){
   const effects=[],reach=v.code.includes('*'),target=[...root.querySelectorAll('.river .tile')].at(-1),source=v.source;
   if(reach){const badge=motionDeclaration(l,'リーチ',defer,own);if(badge)effects.push({element:badge,frames:[{opacity:.4},{opacity:1}]});const stick=$('score-'+liveSeatId(l,own)).querySelector('.score-riichi');if(stick)effects.push({element:stick,frames:[{opacity:.45,scale:'.86'},{opacity:1,scale:'1'}]});}
   if(target&&source&&target.dataset.art===v.code.slice(0,2)){
-   const b=target.getBoundingClientRect(),w=target.offsetWidth,h=target.offsetHeight;
-   if(b.width&&b.height&&w&&h){
-    const angle=[0,-90,180,90][(l-own+4)%4],endAngle=angle+(reach?90:0),ghost=tile(v.code.slice(0,2));ghost.classList.add('discard-flight');ghost.setAttribute('aria-hidden','true');
-    const style=getComputedStyle(target);for(const prop of ['borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','borderRadius','boxShadow'])ghost.style[prop]=style[prop];
-    Object.assign(ghost.style,{left:(source.x-w/2)+'px',top:(source.y-h/2)+'px',width:w+'px',height:h+'px'});
-    document.body.append(ghost);defer(()=>ghost.remove());target.classList.add('discard-flight-source');defer(()=>target.classList.remove('discard-flight-source'));
-    effects.push({element:ghost,frames:[{transform:`translate(0px,0px) rotate(${angle}deg) scale(${source.w/w},${source.h/h})`},{transform:`translate(${b.left+b.width/2-source.x}px,${b.top+b.height/2-source.y}px) rotate(${endAngle}deg) scale(1)`}]});
-   }
+   const flight=tileFlight862(target,source,reach?-90:0,defer);
+   if(flight)effects.push(flight);
   }
   if(!effects.length&&target)effects.push({element:target,frames:[{opacity:.5},{opacity:1}]});
   return effects.length?{effects}:null;
