@@ -28,25 +28,38 @@ function animateLiveDraw(event){
   return {element:target,frames:[{opacity:.5,translate:'0 -3px'},{opacity:1,translate:'0 0'}],easing:'ease-out'};
  });
 }
+// Use the public destination canvas, already oriented for its seat.
+// Never copy the concealed source. Only the relative turn is animated.
+function tileFlight862(target,source,turn,defer,call=false){
+ if(!target.querySelector('canvas'))LT82.paint();
+ const cv=target.querySelector('canvas');if(!cv)return null;
+ const b=cv.getBoundingClientRect(),box=target.getBoundingClientRect();
+ if(!b.width||!box.width||!box.height)return null;
+ const ghost=document.createElement('canvas');
+ ghost.width=cv.width;ghost.height=cv.height;
+ ghost.getContext('2d').drawImage(cv,0,0);
+ ghost.className='discard-flight'+(call?' lt-call-flight':'');
+ ghost.setAttribute('aria-hidden','true');
+ Object.assign(ghost.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px',maxWidth:'none',maxHeight:'none',pointerEvents:'none'});
+ const dx=source.x-b.left-b.width/2,dy=source.y-b.top-b.height/2;
+ const scale=Math.min(source.w,source.h)/Math.min(box.width,box.height);
+ const angle=((turn%360+540)%360)-180;
+ document.body.append(ghost);defer(()=>ghost.remove());
+ target.classList.add('discard-flight-source');defer(()=>target.classList.remove('discard-flight-source'));
+ return {element:ghost,frames:[
+ {transform:'translate('+dx+'px,'+dy+'px) rotate('+angle+'deg) scale('+scale+')'},
+ {transform:'translate(0px,0px) rotate(0deg) scale(1)'}],easing:'ease-out'};
+}
 async function animateLiveDiscard(event,clicked){
  return LTMotion.run('discard',defer=>{
   const source=liveDiscardSource(event,clicked);if(!source)return null;
   if(event.p.includes('*'))motionDeclaration(event.l,'リーチ',defer);
   const river=$(liveSeatId(event.l,state.seat)).querySelector('.river');if(!river)return null;
   const a=source.getBoundingClientRect(),sw=source.offsetWidth,sh=source.offsetHeight;
-  const placeholder=tile(event.p);placeholder.style.visibility='hidden';defer(appendRiverTile(river,placeholder));
-  const b=placeholder.getBoundingClientRect(),w=placeholder.offsetWidth,h=placeholder.offsetHeight;
-  if(!a.width||!a.height||!b.width||!b.height||!sw||!sh||!w||!h)return null;
-  const angle=[0,-90,180,90][(event.l-state.seat+4)%4];
-  const endAngle=angle+(event.p.includes('*')?90:0);
-  const ax=a.left+a.width/2,ay=a.top+a.height/2,bx=b.left+b.width/2,by=b.top+b.height/2;
-  const ghost=tile(event.p.slice(0,2));ghost.classList.add('discard-flight');ghost.setAttribute('aria-hidden','true');
-  const style=getComputedStyle(placeholder);
-  for(const prop of ['borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','borderRadius','boxShadow'])ghost.style[prop]=style[prop];
-  Object.assign(ghost.style,{left:(ax-w/2)+'px',top:(ay-h/2)+'px',width:w+'px',height:h+'px'});
-  document.body.append(ghost);defer(()=>ghost.remove());source.classList.add('discard-flight-source');defer(()=>source.classList.remove('discard-flight-source'));
-  // Use the unrotated destination box and the exact centers, not rotated AABB sizes.
-  return {element:ghost,frames:[{transform:`translate(0px,0px) rotate(${angle}deg) scale(${sw/w},${sh/h})`},{transform:`translate(${bx-ax}px,${by-ay}px) rotate(${endAngle}deg) scale(1)`}],easing:'ease-out'};
+  const placeholder=tile(event.p);placeholder.style.visibility='hidden';defer(appendRiverTile(river,placeholder));LT82.paint();
+  if(!a.width||!a.height)return null;
+  source.classList.add('discard-flight-source');defer(()=>source.classList.remove('discard-flight-source'));
+  return tileFlight862(placeholder,{x:a.left+a.width/2,y:a.top+a.height/2,w:sw,h:sh},event.p.includes('*')?-90:0,defer);
  });
 }
 // 0.10.5.3: all inputs to the visual layer are public events or visible DOM geometry.
@@ -74,15 +87,9 @@ function animateLiveCall(v,context='live',own=state.seat){
   motionDeclaration(event.l,label,defer,own);
   const target=meldNode.querySelector('.called-slot .tile.called:not(.added-tile)');
   if(source&&target){
-   const b=target.getBoundingClientRect(),w=target.offsetWidth,h=target.offsetHeight;
-   if(b.width&&b.height&&w&&h){
-    const bx=b.left+b.width/2,by=b.top+b.height/2,angle=[0,-90,180,90][(event.l-own+4)%4]-90;
-    const ghost=tile(source.code);ghost.classList.add('discard-flight','lt-call-flight');ghost.setAttribute('aria-hidden','true');const css=getComputedStyle(target);
-    for(const prop of ['borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','borderRadius','boxShadow'])ghost.style[prop]=css[prop];
-    Object.assign(ghost.style,{left:(source.x-w/2)+'px',top:(source.y-h/2)+'px',width:w+'px',height:h+'px'});
-    document.body.append(ghost);defer(()=>ghost.remove());target.classList.add('discard-flight-source');defer(()=>target.classList.remove('discard-flight-source'));
-    return {element:ghost,frames:[{transform:`translate(0px,0px) rotate(${source.angle}deg) scale(${source.w/w},${source.h/h})`},{transform:`translate(${bx-source.x}px,${by-source.y}px) rotate(${angle}deg) scale(1)`}],easing:'ease-out'};
-   }
+   const end=[0,-90,180,90][(event.l-own+4)%4]+90;
+   const flight=tileFlight862(target,source,source.angle-end,defer,true);
+   if(flight)return flight;
   }
   // Ankan exposes only the already-rendered public two faces; kakan emphasizes the added tile.
   const focus=kind==='kakan'?meldNode.querySelector('.added-tile')||meldNode:meldNode;

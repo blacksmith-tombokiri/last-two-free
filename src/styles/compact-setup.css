@@ -1,0 +1,94 @@
+
+body.lt83 #setup .menu-content:has(:is(#menuGame,#menuRotation):not([hidden])){padding:0!important}
+body.lt83 :is(#menuGame,#menuRotation){padding:0!important;margin:0!important}
+body.lt83 :is(#form,#rmConfig,#rmPreview):not([hidden]){
+ display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);grid-template-rows:minmax(0,1fr) auto;gap:8px 10px;box-sizing:border-box;height:calc(100dvh - 51px);padding:9px max(12px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));margin:0;background:linear-gradient(120deg,#133149,#081624);font:14px/1.4 system-ui}
+body.lt83 .pane87{background:#102539;border:1px solid #34516a;border-radius:11px;padding:12px;min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scroll-padding:8px}
+body.lt83 .fields87,body.lt83 #rmConfig .pane87{grid-row:1/3}
+body.lt83 .scores87{grid-column:2}
+body.lt83 #form>button{grid-area:2/2}
+body.lt83 #form:has(#manualScores[hidden]) .scores87,body.lt83 #menuRotation>h3{display:none}
+body.lt83 #form:has(#manualScores[hidden]) .fields87{grid-area:1/1/2/3}
+body.lt83 #form:has(#manualScores[hidden])>button{grid-column:1/3}
+body.lt83 .pane87 .settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+body.lt83 #form:has(#manualScores[hidden]) .settings:not(.mode-select){grid-template-columns:repeat(4,minmax(0,1fr))}
+body.lt83 .pane87 .mode-select{grid-template-columns:1fr}
+body.lt83 .pane87 .mode-select:not(:has(label:not([hidden]))){display:none}
+body.lt83 .pane87 .settings[hidden]{display:none}
+body.lt83 .pane87 :is(h3,p){margin:0 0 8px;font-size:13px;line-height:1.45}
+body.lt83 .pane87 h3,body.lt83 #total{color:#ffda90;font-weight:bold}
+body.lt83 .pane87 label{font-size:13px;min-width:0;gap:3px;color:#caddec}
+body.lt83 .pane87 :is(input:not([type=checkbox]),select){width:100%;max-width:100%;min-width:0;min-height:36px;padding:4px 6px;font-size:14px;border-radius:6px}
+body.lt83 .pane87 label.check{min-height:35px;display:flex;align-items:center;gap:6px}
+body.lt83 .pane87 summary{padding:7px 0;color:#ffda90}
+body.lt83 .pane87 .resultbox{background:transparent;border:none;border-top:1px solid #34516a;border-radius:0;padding:9px 0 0;margin:9px 0 0}
+body.lt83 .pane87 button,body.lt83 #form>button,body.lt83 .go87 button{margin:0;min-height:41px;border-radius:8px;padding:5px 8px;font-size:14px;width:100%}
+body.lt83 .pane87 button.primary,body.lt83 #form>button,body.lt83 .go87 button.primary{background:#ffda90;color:#112436;border-color:#ffda90;font-weight:bold}
+body.lt83 .pane87 :is(button+button,input+button){margin-top:6px}
+body.lt83 #rmPersistence button.primary{background:#214f70;border-color:#76bee4;color:white}
+body.lt83 #rmPreview:not([hidden]){grid-template-columns:1fr}
+body.lt83 .go87{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.lt83 #rmPreview table{margin:0 0 6px;width:100%;font-size:13px}
+body.lt83 #rmPreview :is(td,th){padding:4px}
+body.lt83 #rmStatus:not(:empty){position:relative;margin:0;padding:6px 14px;color:#ffdc94;background:#102539}
+body.lt83 #menuRotation:has(#rmStatus:not(:empty)) :is(#rmConfig,#rmPreview){height:calc(100dvh - 94px)}
+body.lt83 #rmStatus:empty{display:none}
+@media(max-width:1000px),(max-height:550px){
+#rmCareerDialog,#ltTerms:has(#ltTermsClose:not([hidden])){padding:0 14px 14px!important;background:#102539!important;color:#f0f5fa!important;max-height:calc(100dvh - 16px)!important;scroll-padding-top:62px}
+#rmCareerDialog .rm-career-head,.legal87:has(#ltTermsClose:not([hidden])){display:flex;position:sticky;top:0;z-index:4;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;background:#0b1d2e;border-bottom:1px solid #405e72;padding:6px 14px;margin:0 -14px 10px}
+#rmCareerDialog .rm-career-head h2,.legal87:has(#ltTermsClose:not([hidden])) h2{font-size:clamp(14px,2.1vw,19px);margin:0;color:#ffda90}
+#rmCareerDialog .rm-career-head button,#ltTermsClose{margin:0;min-height:40px;flex:none;font-size:14px}
+}
+@media(max-width:680px),(max-height:350px){
+body.lt83 .pane87{padding:8px}
+body.lt83 .pane87 :is(p,label,h3){font-size:12px;margin-bottom:4px}
+body.lt83 .pane87 .settings{gap:4px}
+body.lt83 .pane87 button,body.lt83 .go87 button{font-size:13px}
+body.lt83 #form:has(#manualScores[hidden]) .settings:not(.mode-select){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:portrait) and (max-width:620px){
+body.lt83 :is(#form,#rmConfig):not([hidden]){grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr) auto}
+body.lt83 #form .pane87,body.lt83 #rmConfig .pane87,body.lt83 #form>button{grid-area:auto!important}
+body.lt83 #form:has(#manualScores[hidden]) .fields87{grid-row:1/3!important}
+body.lt83 .go87{grid-template-columns:1fr}
+}
+body.lt83 .pane87 .resultbox :is(button,input){display:block;margin-inline:0;box-sizing:border-box}
+body.lt83 .launch87{display:flex;flex-direction:column;gap:7px}
+body.lt83 .launch87 #rmPersistence{display:contents}
+body.lt83 .launch87 .resultbox,body.lt83 .launch87 #rmPersistence>*{margin:0}
+body.lt83 .launch87 #rmPersistence button:not(.primary){order:4}
+body.lt83 .launch87 #rmPersistence button:nth-last-child(2):not(.primary){order:5;color:#ffc5b6}
+body.lt83 .launch87 #rmGenerate,body.lt83 #rmPreview .go87 button.primary{background:#ffda90!important;border:1px solid #ffda90;color:#102438!important}
+body.lt83 .launch87 button{flex-shrink:0}
+body.lt83 #manualScores{margin-top:0}
+body.lt83 #form:not(:has(#manualScores[hidden])) .fields87>.settings:not(.mode-select){grid-template-columns:repeat(3,minmax(0,1fr))}
+body.lt83 .fields87 label:has(#qijia){grid-column:span 2}
+body.lt83 .pane87 :is(label,button)[hidden]{display:none!important}
+@media(min-width:740px){
+body.lt83 .config87>.settings:not(#rmNetwork){grid-template-columns:1.55fr 1fr .9fr}
+body.lt83 #rmNetwork{grid-template-columns:1fr 1fr 1fr}
+body.lt83 .config87 #rmNetwork label:first-child{grid-row:span 2}
+}
+@media(max-width:680px){
+body.lt83 .fields87>.settings:not(.mode-select) label{font-size:11px;white-space:nowrap}
+body.lt83 .fields87>.settings:not(.mode-select) select{font-size:12px;padding-inline:1px}
+body.lt83 .launch87 button{font-size:12px;padding-inline:3px}
+body.lt83 #form:not(:has(#manualScores[hidden])) .fields87 #modeHelp{display:none}
+}
+@media(max-height:350px){
+body.lt83 .scores87 #manualScores h3,body.lt83 .scores87 #total{margin:0 0 3px;font-size:11px}
+body.lt83 .scores87 .scores{margin-bottom:3px}
+}
+@media(min-height:370px){
+body.lt83 .launch87{gap:5px;padding-block:8px}
+body.lt83 .launch87 .resultbox{padding-top:5px}
+body.lt83 .launch87 button{min-height:39px}
+}
+
+@media (orientation:portrait) and (max-width:1000px){
+#play.lt82play .match-stage{grid-template-columns:100%!important;grid-template-rows:min(100vw,65dvh) minmax(0,1fr)!important}
+#play.lt82play #table{height:100%!important;width:min(100vw,65dvh)!important;justify-self:center}
+#play.lt82play .action-rail{grid-area:2/1!important;height:100%!important;max-height:100%!important;padding:0 6px!important}
+#play.lt82play.replay-mode .action-rail #replayDock{height:auto!important;min-height:295px}
+#play.lt82play .action-rail #lt82info{position:sticky;top:0;background:#071520;z-index:5}
+}

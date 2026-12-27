@@ -1,5 +1,11 @@
 # 機能索引（Ver.0.10.11）
 
+PA-10.11 — PC・スマホ共通卓
+
+- `src/ui/table-25d.js` で既存の牌面と卓布を読み、表示用DOMから描画。手牌の入力は元のボタンに返す。打牌・副露は `src/ui/live-flow.js`、再生は `src/replay/viewer.js`。
+- 幅1000px以下または高さ550px以下では `src/ui/compact-{menu,setup,options,results}.js`、それ以外は `src/ui/desktop-panel.js`。対応するCSSは `src/styles/`。入力の初期値は画面幅と独立し、保存設定を優先。
+- 最終戦開始時は `src/ui/config-options.js` の releaseMatch で旧結果を閉じる。通常・スキップ・演出なしの確認は素材付きローカルHTMLに対して `python scripts/test-responsive-table.py HTML_PATH --intro play` を実行し、play を skip / off に替えて繰り返す。Playwright Chromiumを使用。
+
 PA-09.8.2 — 公開版は build-manifest.json の public_version / public_date を表示。開発用メニューはオフライン開発ビルド限定。規約・フッターの著作権表示と素材表記を整理。
 
 PA-09.8.1 — 正方形の卓とCPU手牌・副露牌のサイズ統一。

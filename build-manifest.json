@@ -101,6 +101,12 @@
     "src/ui/rotation/bgm.js",
     "src/ui/rotation/ura-drama.js",
     "src/ui/rotation/final-presentation.js",
+    "src/ui/table-25d.js",
+    "src/ui/compact-menu.js",
+    "src/ui/compact-results.js",
+    "src/ui/compact-options.js",
+    "src/ui/desktop-panel.js",
+    "src/ui/compact-setup.js",
     "src/analytics/boot.js"
   ],
   "assets": {
@@ -327,6 +333,12 @@
   },
   "css_parts": [
     "src/styles/rotation-final.css",
+    "src/styles/table-25d.css",
+    "src/styles/compact-menu.css",
+    "src/styles/compact-results.css",
+    "src/styles/compact-options.css",
+    "src/styles/desktop-panel.css",
+    "src/styles/compact-setup.css",
     "src/styles/brand-menu.css"
   ]
 }

@@ -52,6 +52,8 @@ $('form').onsubmit=async e=>{e.preventDefault();await launchMatch();};
 // Release only after leaving the match, never while reviewing the final result.
 function releaseMatch(keepRotation=false){
  rmCancelUraDrama();rmFinishIntro();rmCloseFinalWindow();
+ // Retire result UI before clearing its children. The next render may await FINAL MATCH.
+ for(const id of ['final','result','progressDock','tableReview'])$(id).hidden=true;
  if(!keepRotation)RMUI.close();
  stopLiveSE('menu');stopPaipu();LTMotion.cancel('menu');generation++;++liveScheduleEpoch;clearTimeout(timer);timer=null;
  state=null;game=null;controlGame=null;controlHand=-1;controlSerial=-1;tableReviewGame=null;tableReviewHand=-1;tableReviewData=null;priorSettlementView=null;
