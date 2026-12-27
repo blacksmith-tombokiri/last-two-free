@@ -198,6 +198,8 @@ with sync_playwright() as pw:
     ev("()=>{paused=true;clearTimeout(timer);render()}")
     initial = ev("()=>game.initialSignature")
     ev("()=>{state=RMUI.advance(state.serial,verificationChoice(state.choices));render()}")
+    if page.locator("#pc86").is_visible():
+        button("#pc86 nav","総合").click()
     name, intermediate = download(button('#rmLive','セーブデータを保存'))
     assert name == 'ROTATION-MATCH-save.json' and intermediate['completedCount']==0
     page.reload()
