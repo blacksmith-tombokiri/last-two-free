@@ -23,8 +23,12 @@
    move($('rmGenerate'),actions);move($('rmPersistence'),actions);move(career,actions);move(code,settings);
    move($('rmStatus').nextElementSibling,settings);
    cfg.append(settings,actions);
-   const head=el('div','legal87');$('ltTermsTitle').before(head);
-   move($('ltTermsTitle'),head);move($('ltTermsClose'),head);extras.push(head);
+   // Only the terms-gated build includes the legal dialog.
+   const title=$('ltTermsTitle'),close=$('ltTermsClose');
+   if(title&&close){
+    const head=el('div','legal87');title.before(head);
+    move(title,head);move(close,head);extras.push(head);
+   }
    updatePreview();reset()
   }else{
    for(const [slot,e] of saved.splice(0))slot.replaceWith(e);
